@@ -16,27 +16,20 @@ This proof of concept uses plain HTML/CSS/JavaScript so it can be hosted later o
 ## Branding
 The current 5167 text treatment is provisional; it is not an official logo. Save the actual team logo as `assets/logo.png` and it will replace the temporary 5167 mark automatically. Add official team photos only where helpful, rather than decorative imagery on every page.
 
-## Real screenshot capture list
-Use the approved, clearly identified WPILib season; capture each interface using the actual training laptop. PNG files should be at a readable resolution. Crop unrelated windows, accounts, tokens, personal/school identifiers and network details.
+## Real screenshots — 2026 legacy workflow
+The 22 original mentor-supplied captures are stored as `assets/Screenshot 2026-12-30 HHMMSS.png`. The selected 19 are referenced directly in `content.js`, with explanatory captions and full-size links; the other three are alternate captures retained for reference. No screenshot pixels were modified. Screens show the 2026 WPILib VS Code legacy roboRIO workflow, not a validated 2027 workflow. The timestamps identify the captures, not dependency versions.
 
-| File in assets/ | Capture |
+| Lesson | Captures (HHMMSS) |
 |---|---|
-| 01-start-menu.png | Windows Start menu showing assigned WPILib VS Code |
-| 02-vscode-open.png | VS Code immediately after opening |
-| 03-wpilib-commands.png | WPILib commands in command palette |
-| 04-create-command.png | WPILib: Create a new project command |
-| 05-template.png | Project template/language selector |
-| 06-project-settings.png | Name, folder, team number, desktop support settings |
-| 07-open-project.png | Created FirstMotor project open in Explorer |
-| 08-build-result.png | Successful WPILib build output |
-| 09-source-control.png | Source Control before initialization |
-| 10-initialize-repository.png | Source Control after initialization |
-| 11-review-changes.png | Changed files before staging |
-| 12-first-commit.png | Initial working commit |
-| 13-publish-github.png | Publish dialog with account details removed |
-| 14-robot-java.png | Robot.java and Explorer |
+| Open WPILib VS Code | 111817, 112046, 112132 |
+| Create project | 112204, 112227, 112241, 112251, 112454, 112604 |
+| Open and build | 112639, 113612, 112718, 113208 |
+| Initialize Git | 113134, 113208; parent-repo troubleshooting 112753 |
+| First commit | 113208, 113322, 113336, 113523; unsaved-file troubleshooting 113511 |
+| GitHub | 113523 (publish entry point only) |
+| Robot anatomy | 113612 (source tree only) |
 
-The pages show a labeled placeholder when an actual asset is missing. No simulated or invented screenshots.
+Remaining helpful captures: File → Open Folder picker for an existing project; clear close-up of the Terminal's BUILD SUCCESSFUL output; GitHub private publish destination/confirmation (no identifying account details or secrets); editor with Robot.java code and Explorer visible. The actual GitHub publish confirmation is still a labeled placeholder. Capture the official team logo separately. Before broader sharing, review screenshots for incidental account and organization names, school identifiers, tokens and network information. Use the approved, clearly identified WPILib season and actual training laptop.
 
 ## Validation / next work
 This is a page design prototype, not a completed Getting Started objective. The project setup and Git workflow were checked against 2026 WPILib project creation documentation and VS Code source-control quickstart. The first motor pages are illustrative and haven't been built on a physical rig. 2027 Systemcore creation/deployment, Driver Station, connecting, safety onboarding, simulation, and later motor initialization/run tasks still require validated lessons. Follow matching hardware/season profiles, mentor approvals and school's account rules. Avoid treating the draft progress count as completion of the full objectives.
