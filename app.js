@@ -30,5 +30,16 @@ document.addEventListener('pointerover',e=>{const btn=e.target.closest?.('[data-
 const toggle=document.getElementById('nav-toggle');toggle.onclick=()=>{const open=side.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));};
 function render(){closePop();const id=location.hash.slice(1)||'home';renderSide(id);side.classList.remove('open');toggle.setAttribute('aria-expanded','false');document.querySelectorAll('.top-nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id));if(lookup[id])pageLesson(lookup[id]);else if(id==='glossary')pageGlossary();else pageHome();if(returnTo&&returnTo!==id&&lookup[returnTo]){const bar=document.createElement('div');bar.className='crumb';bar.innerHTML='<a href="#'+returnTo+'">← Return to '+esc(lookup[returnTo].title)+'</a>';main.prepend(bar);}else if(returnTo===id)returnTo=null;window.scrollTo(0,0);}
 const logo=new Image();logo.onload=()=>{logo.alt='Vi-Bots Team 5167 logo';document.querySelector('.mark').replaceChildren(logo);};logo.src=team.logo;
+// Preview-only mentor/testing control. Remove the header button for student rollout.
+const resetButton=document.getElementById('mentor-reset');
+if(resetButton)resetButton.onclick=()=>{
+  if(!window.confirm('Reset all Academy lesson progress saved in this browser? This cannot be undone. Your robot code and Git repositories will not be changed.'))return;
+  completed.clear();
+  try{localStorage.removeItem(key);storageOK=true;}
+  catch{storageOK=false;window.alert('Progress was reset for this session, but browser storage could not be cleared. It may reappear on reload.');}
+  returnTo=null;
+  if(location.hash==='#home'||location.hash==='')render();
+  else location.hash='#home';
+};
 window.addEventListener('hashchange',render);render();
 })();
