@@ -37,3 +37,20 @@
 /* Official team artwork: don't skew or stretch the logo as with the text fallback. */
 .mark.has-logo{transform:none;padding:4px;width:100px}.mark.has-logo img{width:100%;height:auto;max-height:100%;object-fit:contain;display:block}
 @media(max-width:760px){.mark.has-logo{width:67px;padding:3px}}
+
+/* Reusable screenshot callouts: coordinates are percentages of original image size. */
+.shot .shot-open{position:relative;display:inline-block;vertical-align:top;max-width:100%;margin:0;line-height:0;cursor:zoom-in;border-radius:8px}
+.shot .shot-open:hover{outline:2px solid var(--orange);outline-offset:2px}
+.shot-region{position:absolute;border:2px solid #ffad64;background:#ff9f4212;border-radius:3px;pointer-events:none}
+.shot-number,.annotation-number{display:grid;place-items:center;background:#ffb271;color:#171719;border-radius:50%;font-weight:800;line-height:1;font-size:12px;width:20px;height:20px;flex:0 0 20px}
+.shot-number{position:absolute;top:0;left:calc(100% + 3px);transform:translateY(-1px);box-shadow:0 0 0 1px #292929}
+.shot-notes{list-style:none;padding:0;margin:12px 0 4px;display:grid;gap:8px}
+.shot-notes li{display:flex;align-items:baseline;gap:9px;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.shot-notes li strong{font-size:14px}.shot-notes li p{font-size:14px;margin:2px 0 0}
+.codebox pre{padding:13px 0}
+.codebox .code-line{display:block;white-space:pre;min-height:1.6em;padding:0 19px;min-width:max-content}
+.codebox .code-highlight{background:#ff9e4828;box-shadow:inset 4px 0 #ff9e48}
+.code-comment{color:#99ce89}
+.code-legend{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.code-legend span{width:17px;height:12px;flex:0 0 17px;border-left:3px solid var(--orange);background:#ff9e4830}
+@media(max-width:480px){.shot-region{border-width:1px}.shot-number{width:15px;height:15px;font-size:10px}.shot-notes li p{font-size:13px}}
