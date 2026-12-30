@@ -33,3 +33,7 @@
 .mentor-reset{color:#e9e9e9;background:transparent;border:1px solid #66676a;border-radius:6px;font-size:12px;font-weight:650;white-space:nowrap;padding:7px 12px;flex-shrink:0}
 .mentor-reset:hover{background:#3a3a3d;border-color:var(--orange);color:#fff}
 @media(max-width:760px){.top:has(.mentor-reset){display:grid;grid-template-columns:minmax(0,1fr) auto;height:auto;min-height:65px;padding:8px 13px;gap:5px 10px}.top:has(.mentor-reset) .top-nav{margin-left:0;justify-self:end;gap:10px}.mentor-reset{grid-column:2;justify-self:end;padding:4px 9px}#main section[id]{scroll-margin-top:115px}}
+
+/* Official team artwork: don't skew or stretch the logo as with the text fallback. */
+.mark.has-logo{transform:none;padding:4px;width:100px}.mark.has-logo img{width:100%;height:auto;max-height:100%;object-fit:contain;display:block}
+@media(max-width:760px){.mark.has-logo{width:67px;padding:3px}}
