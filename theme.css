@@ -25,3 +25,6 @@
 .git-reminder ul{margin:5px 0;padding-left:20px}
 .git-reminder li{padding:2px 0}
 .git-reminder-links{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:8px;font-size:12px}
+
+/* Tutorial captures: preserve their original scale and offer the full-resolution asset. */
+.shot img{width:auto;max-width:100%;height:auto}.shot-open{white-space:nowrap;margin-left:5px;font-weight:650}.accordion .shot{margin:0 14px 14px}
