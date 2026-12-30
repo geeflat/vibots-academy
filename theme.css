@@ -18,3 +18,10 @@
 .completion-list li{padding:3px 0}
 .completion-list li::marker{color:var(--green)}
 .context a.step-anchor{padding-left:10px}
+
+/* Git habits at exercise boundaries; reminders are not required quiz items. */
+.git-reminder{margin:21px 0;padding:14px 17px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:0 8px 8px 0;font-size:14px}
+.git-reminder h3{margin-bottom:5px}
+.git-reminder ul{margin:5px 0;padding-left:20px}
+.git-reminder li{padding:2px 0}
+.git-reminder-links{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:8px;font-size:12px}
