@@ -28,3 +28,8 @@
 
 /* Tutorial captures: preserve their original scale and offer the full-resolution asset. */
 .shot img{width:auto;max-width:100%;height:auto}.shot-open{white-space:nowrap;margin-left:5px;font-weight:650}.accordion .shot{margin:0 14px 14px}
+
+/* Temporary mentor/testing control for the curriculum preview. */
+.mentor-reset{color:#e9e9e9;background:transparent;border:1px solid #66676a;border-radius:6px;font-size:12px;font-weight:650;white-space:nowrap;padding:7px 12px;flex-shrink:0}
+.mentor-reset:hover{background:#3a3a3d;border-color:var(--orange);color:#fff}
+@media(max-width:760px){.top:has(.mentor-reset){display:grid;grid-template-columns:minmax(0,1fr) auto;height:auto;min-height:65px;padding:8px 13px;gap:5px 10px}.top:has(.mentor-reset) .top-nav{margin-left:0;justify-self:end;gap:10px}.mentor-reset{grid-column:2;justify-self:end;padding:4px 9px}#main section[id]{scroll-margin-top:115px}}
