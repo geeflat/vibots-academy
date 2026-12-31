@@ -1526,8 +1526,12 @@ window.CURRICULUM = {
             "text": "@Override\npublic void teleopExit() {\n    motor.stopMotor();\n}",
             "parts": [
               [
+                "set(0.0)",
+                "Requests zero motor output, as in normal motor control."
+              ],
+              [
                 "stopMotor()",
-                "Requests neutral output. The empty parentheses mean this method takes no arguments. It does not guarantee that a spinning motor stops instantly."
+                "Explicitly requests motor stop/neutral until another control request is sent. Here it makes our intent clear when leaving Teleop. It takes no arguments and does not guarantee an immediate physical stop; neither call replaces Driver Station Disable."
               ]
             ]
           }
@@ -2826,7 +2830,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Test press and release",
-          "text": "Keep the rig disabled while editing. Use only the secured, unloaded single-motor rig, with the mentor confirming the configured CAN ID, direction, approved output limit, clear area and physical cutoff. Start with controls released. Save, build and deploy while disabled; verify the correct program and healthy communication, then enable only briefly under mentor supervision. Disable immediately if behavior is unexpected, and disable again before changing code or approaching the rig. Zero output is not a safety stop. With A released, check that the motor requests zero. Hold A briefly and release it. Movement should be driven only while A is held; it may coast after release. Do not deliberately unplug or reconnect a live controller to test a fault."
+          "text": "**Before testing:**\n\n- Keep the rig disabled while editing.\n- Use only the secured, unloaded single-motor rig. Have the mentor confirm CAN ID, direction, approved limit, clear test area and physical cutoff.\n- After mentor inspection, save, build and deploy while disabled.\n- Start with controls released. Verify the correct program and healthy communication.\n- Enable only briefly under mentor supervision. Disable immediately for unexpected behavior, and disable before changing code or approaching the rig.\n\nZero output is not a safety stop.\n\n**Test the response:**\n\n- With A released, check that the motor requests zero.\n- Hold A briefly and release it. Movement should be driven only while A is held; it may coast after release.\n- Disable. Do not deliberately unplug or reconnect a live controller to test a fault."
         },
         {
           "title": "Choose another button",
@@ -2916,7 +2920,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Predict what happens with both buttons",
-          "text": "If A and B are held, A wins because it appears first. If neither is held, the final else runs. Try predicting all four button combinations. Keep the rig disabled while editing. Use only the secured, unloaded single-motor rig, with the mentor confirming the configured CAN ID, direction, approved output limit, clear area and physical cutoff. Start with controls released. Save, build and deploy while disabled; verify the correct program and healthy communication, then enable only briefly under mentor supervision. Disable immediately if behavior is unexpected, and disable again before changing code or approaching the rig. Zero output is not a safety stop. Test one button at a time only, after the mentor confirms the permitted direction.",
+          "text": "If A and B are held, A wins because it appears first. If neither is held, the final else runs. Try predicting all four button combinations.\n\n**Before testing:**\n\n- Keep the rig disabled while editing.\n- Use only the secured, unloaded single-motor rig. Have the mentor confirm CAN ID, direction, approved limit, clear test area and physical cutoff.\n- After mentor inspection, save, build and deploy while disabled.\n- Start with controls released. Verify the correct program and healthy communication.\n- Enable only briefly under mentor supervision. Disable immediately for unexpected behavior, and disable before changing code or approaching the rig.\n\nZero output is not a safety stop.\n\n**Test the response:**\n\n- Test one button at a time only, after the mentor confirms the permitted direction.\n- Disable.",
           "hints": [
             {
               "title": "Challenge: what if both buttons should request zero?",
@@ -3162,7 +3166,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Try a different threshold",
-          "text": "Keep the rig disabled while editing. Use only the secured, unloaded single-motor rig, with the mentor confirming the configured CAN ID, direction, approved output limit, clear area and physical cutoff. Start with controls released. Save, build and deploy while disabled; verify the correct program and healthy communication, then enable only briefly under mentor supervision. Disable immediately if behavior is unexpected, and disable again before changing code or approaching the rig. Zero output is not a safety stop. Slowly move the assigned stick beyond the threshold and back to center. Try making the motor respond earlier or later in the stick's movement. Change the threshold, not the CAN ID or the permitted motor output. A stick at exactly 0.5 does not pass a strict > comparison.",
+          "text": "**Before testing:**\n\n- Keep the rig disabled while editing.\n- Use only the secured, unloaded single-motor rig. Have the mentor confirm CAN ID, direction, approved limit, clear test area and physical cutoff.\n- After mentor inspection, save, build and deploy while disabled.\n- Start with controls released. Verify the correct program and healthy communication.\n- Enable only briefly under mentor supervision. Disable immediately for unexpected behavior, and disable before changing code or approaching the rig.\n\nZero output is not a safety stop.\n\n**Test the response:**\n\n- Slowly move the assigned stick beyond the threshold and back to center.\n- Disable before editing. Try making the motor respond earlier or later in the stick’s movement by changing the threshold, not the CAN ID or permitted motor output.\n- A stick at exactly 0.5 does not pass a strict > comparison.",
           "hints": [
             {
               "title": "Hint",
@@ -3364,7 +3368,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Try controlling the motor",
-          "text": "Keep the rig disabled while editing. Use only the secured, unloaded single-motor rig, with the mentor confirming the configured CAN ID, direction, approved output limit, clear area and physical cutoff. Start with controls released. Save, build and deploy while disabled; verify the correct program and healthy communication, then enable only briefly under mentor supervision. Disable immediately if behavior is unexpected, and disable again before changing code or approaching the rig. Zero output is not a safety stop. Check that the centered stick requests zero before slowly moving it within the approved range. Return to center, then try the other direction if permitted. Disable. Try adjusting the deadband so the stick feels responsive without unintended centered output.",
+          "text": "**Before testing:**\n\n- Keep the rig disabled while editing.\n- Use only the secured, unloaded single-motor rig. Have the mentor confirm CAN ID, direction, approved limit, clear test area and physical cutoff.\n- After mentor inspection, save, build and deploy while disabled.\n- Start with controls released. Verify the correct program and healthy communication.\n- Enable only briefly under mentor supervision. Disable immediately for unexpected behavior, and disable before changing code or approaching the rig.\n\nZero output is not a safety stop.\n\n**Test the response:**\n\n- Check that the centered stick requests zero.\n- Move it slowly within the approved range. Return to center, then try the other direction if permitted.\n- Disable before editing. Try adjusting the deadband so the stick feels responsive without unintended centered output.",
           "hints": [
             {
               "title": "Hint: two numbers, two jobs",
@@ -3466,18 +3470,23 @@ window.CURRICULUM = {
         "mc-controller",
         "mc-boolean",
         "mc-else-if",
+        "mm-output",
         "mm-deploy"
       ],
       "sections": [
         {
           "title": "Identify the two drive sides",
-          "text": "Ask your mentor to identify the front, the left and right drive motors, their actual CAN IDs, and their CAN bus. Our example uses one Talon FX per side on the roboRIO built-in CAN bus. If the old tank bot uses different controllers or multiple independently controlled motors per side, ask the mentor for a compatible setup rather than guessing. Use only a mentor-approved tank-drive training chassis with wheels securely clear of the floor, secured on suitable rated supports, and no loose objects near moving parts. A mentor must confirm motor IDs, output/current limits, direction, E-stop/physical cutoff, clear test area and code before enabling. Keep the robot disabled while editing or deploying; start with controls centered or released. Test briefly under supervision, then disable. Disable immediately for unexpected motion; do not approach until motion stops and the rig is made safe.",
+          "text": "Our example uses one Talon FX per side on the roboRIO built-in CAN bus. Ask your mentor to identify:\n\n- The front of the chassis.\n- The left and right drive motors.\n- Each motor's actual CAN ID and CAN bus.\n\nIf your chassis uses different controllers or multiple independently controlled motors per side, ask the mentor for a compatible setup."
+        },
+        {
+          "title": "Prepare the supported chassis",
+          "text": "**Before enabling, check with your mentor:**\n\n- Approved training chassis secured on rated supports, all wheels clear of the floor.\n- Clear test area; no loose objects near moving parts.\n- Verified motor IDs, output/current limits, direction, code and emergency stop/physical cutoff.\n- Robot disabled during editing and deployment; controls centered or released before testing.\n\n**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe.",
           "image": "lessons/TD/TD-01-01.png",
           "caption": "Mentor-approved tank chassis with front and left/right drive sides identified, supported with wheels clear of the floor."
         },
         {
           "title": "Create a separate practice project",
-          "text": "Create a Java Timed Robot project named TankDrive using the same assigned WPILib season. Follow the previous project creation, vendor dependency and Git instructions; do not edit the competition program or overwrite FirstMotor. Verify Phoenix 6 is installed in the project, then add the imports alongside the existing ones.",
+          "text": "Use a separate practice project so the competition program and FirstMotor stay unchanged.\n\n- Create a Java Timed Robot project named TankDrive with the assigned WPILib season.\n- Follow the previous project creation, vendor dependency and Git instructions.\n- Verify Phoenix 6 is installed in this project.\n- Add the imports alongside the existing ones.",
           "code": {
             "file": "Robot.java · imports (excerpt)",
             "copy": true,
@@ -3509,7 +3518,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Initialize all three objects",
-          "text": "Add these lines to the existing Robot() constructor. IDs 1 and 2 and controller slot 0 are examples ONLY. Enter the actual verified IDs and Driver Station slot before any build or deployment. Do not reassign a motor's hardware CAN ID in this exercise.",
+          "text": "Add these lines to the existing Robot() constructor.\n\nBefore building or deploying:\n\n- Replace the example CAN IDs 1 and 2 with the verified left and right motor IDs.\n- Replace the example USB slot 0 with the verified Driver Station slot.\n\nDo not reassign a motor's hardware CAN ID.",
           "code": {
             "file": "Robot.java · constructor (excerpt)",
             "copy": false,
@@ -3525,7 +3534,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Request neutral when Teleop ends",
-          "text": "If teleopExit() already exists, add the two stop requests inside it; otherwise add the complete method inside the class, outside other methods. Leave other robot modes unmodified.",
+          "text": "Remember the single-motor example in MM-06. We used motor.set(0.0) to request zero output during normal control, and motor.stopMotor() when leaving Teleop.\n\n- set(0.0) sends a zero-valued motor output request.\n- stopMotor() explicitly requests motor stop/neutral until another control request is sent. We use it here to make the intent clear when Teleop ends.\n\nNeither guarantees an immediate physical stop or replaces Driver Station Disable. The configured neutral behavior and mechanical load affect how the motor slows.\n\nIf teleopExit() already exists, add both stop requests inside it. Otherwise add the complete method inside the class and outside other methods. Leave other robot modes unchanged.",
           "code": {
             "file": "Robot.java · teleopExit()",
             "copy": false,
@@ -3541,7 +3550,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Combine three Boolean conditions",
-          "text": "In MC-03 we learned AND (&&) and NOT (!). Here we need three answers at once: is the controller connected, is A held, and is B NOT held? Think of them as three Boolean values named connected, a and b. The expression connected && a && !b is true only when all three checks pass, including the NOT B check. The right-side condition swaps A and B. If neither complete condition passes, the final else requests zero on both sides.",
+          "text": "Remember AND (&&) and NOT (!) from MC-03. To move the left side we need three answers:\n\n- Is the controller connected?\n- Is A held?\n- Is B NOT held?\n\nThink of those values as connected, a and b. The expression `connected && a && !b` is true only when all three checks pass.\n\nJava evaluates the operands of && from left to right. It stops as soon as one is false (short-circuit evaluation). NOT applies to the value immediately after it. Without parentheses, NOT binds before AND, and AND before OR.\n\nParentheses group expressions. For example, `a && (b || c)` requires A and at least one of B or C. Parentheses control how the expression is grouped, but do not override short-circuit evaluation. Our three AND checks need no additional grouping.\n\nFor the right side, swap A and B. If neither condition passes, the final else requests zero on both sides.",
           "parts": [
             [
               "true && true && !false",
@@ -3559,7 +3568,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Test one side at a time",
-          "text": "Replace the body of the existing teleopPeriodic() method with the following. A alone requests movement on the left; B alone requests movement on the right. Both held, neither held or no connected gamepad requests zero. Remember that ! means NOT. 0.10 is an example output ceiling, not a safe default. Use only the lower or otherwise explicitly approved limit for both sides of this particular supported rig.",
+          "text": "Replace the body of the existing teleopPeriodic() method with the following code.\n\nWith a connected controller:\n\n- A only → left side moves.\n- B only → right side moves.\n- Both held or neither held → both sides request zero.\n\nWithout a connected controller, both sides request zero.\n\n0.10 is an example output ceiling, not a safe default. Use only the mentor-approved limit for both sides of this rig.",
           "code": {
             "file": "Robot.java · teleopPeriodic()",
             "copy": false,
@@ -3575,7 +3584,24 @@ window.CURRICULUM = {
         },
         {
           "title": "Observe and verify",
-          "text": "Save, build and deploy while disabled after mentor inspection. With the robot secured and the mentor's permission, enable briefly and test A alone and B alone, releasing between tests. Confirm that only the expected side is driven. Disable. We are identifying each motor here, not assuming that both positive requests already point the robot forward."
+          "text": "Follow the supported-chassis safety checks above. We are identifying each motor, not yet assuming that both positive requests point the robot forward.",
+          "steps": [
+            {
+              "text": "Save, build and deploy while disabled after mentor inspection."
+            },
+            {
+              "text": "With the mentor's permission, enable briefly. Press A alone and observe the left side. Release A."
+            },
+            {
+              "text": "Press B alone and observe the right side. Release B."
+            },
+            {
+              "text": "Confirm that only the expected side moves and the other receives zero output."
+            },
+            {
+              "text": "Disable."
+            }
+          ]
         }
       ],
       "errors": [
@@ -3640,12 +3666,30 @@ window.CURRICULUM = {
       ],
       "sections": [
         {
+          "title": "Prepare the supported chassis",
+          "text": "**Before enabling, check with your mentor:**\n\n- Approved training chassis secured on rated supports, all wheels clear of the floor.\n- Clear test area; no loose objects near moving parts.\n- Verified motor IDs, output/current limits, direction, code and emergency stop/physical cutoff.\n- Robot disabled during editing and deployment; controls centered or released before testing.\n\n**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe."
+        },
+        {
           "title": "Choose what forward means",
-          "text": "On our supported chassis, imagine it rolling toward its front. The top of each wheel's tread should move toward the front relative to the chassis. With wheels clear of the floor, observe the direction during brief, separate positive-output tests using TD-01. The direction of each motor shaft depends on its mounting and gearbox, not just which side it is on. Use only a mentor-approved tank-drive training chassis with wheels securely clear of the floor, secured on suitable rated supports, and no loose objects near moving parts. A mentor must confirm motor IDs, output/current limits, direction, E-stop/physical cutoff, clear test area and code before enabling. Keep the robot disabled while editing or deploying; start with controls centered or released. Test briefly under supervision, then disable. Disable immediately for unexpected motion; do not approach until motion stops and the rig is made safe."
+          "text": "Imagine the chassis rolling toward its front. The top of each wheel's tread should move toward the front relative to the chassis.\n\nThe direction of each motor shaft depends on its mounting and gearbox, not just which side it is on.",
+          "steps": [
+            {
+              "text": "Identify the front of the supported chassis."
+            },
+            {
+              "text": "With mentor approval, briefly test the left side using A from TD-01. Observe which direction its tread moves, then release A."
+            },
+            {
+              "text": "Test the right side using B. Observe its direction, then release B."
+            },
+            {
+              "text": "Disable. Note which side or sides need their positive direction changed."
+            }
+          ]
         },
         {
           "title": "Choose the correct direction in code",
-          "text": "The [[inversion]] setting tells a motor controller what a positive output request means. We want positive output to drive each side toward the front of the robot. Which motor shaft direction is needed depends on how the motor and gearbox are installed. Ask your mentor to identify the direction required for each side from the TD-01 tests. Do not change device settings in Phoenix Tuner X for this lesson.\n\nPhoenix 6 version 26.x uses MotorOutputConfigs.Inverted rather than the old setInverted() method. Add these imports near the top of Robot.java.",
+          "text": "The [[inversion]] setting tells a motor controller which direction a positive output request means.\n\nFrom the tests you just performed, identify the required positive direction for each side with your mentor.\n\nPhoenix 6 uses MotorOutputConfigs.Inverted to specify that direction. Add these imports near the top of Robot.java.",
           "code": {
             "file": "Robot.java · imports",
             "copy": true,
@@ -3670,7 +3714,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Set inversion during initialization",
-          "text": "Add the following code to the existing Robot() constructor AFTER both motor objects have been initialized. In this example the mentor has determined that the right side needs Clockwise_Positive. Use the verified motor name and direction for your rig, not these example choices. We read the existing Motor Output settings, change just Inverted, then apply the updated group. This preserves the other settings rather than applying factory defaults. If either operation fails, stop startup and ask your mentor; do not enable the robot.",
+          "text": "Add the following code to the existing Robot() constructor, **after both motor objects have been initialized**.\n\nIn this example the right side needs Clockwise_Positive. Use the verified motor name and direction for your rig.\n\nThe code does three things:\n\n- Reads the motor's existing Motor Output settings.\n- Changes only Inverted.\n- Applies the updated settings.\n\nThis preserves the other settings. If reading or applying fails, the program stops during initialization. Ask your mentor and keep the robot disabled.",
           "code": {
             "file": "Robot.java · inside the existing constructor",
             "copy": false,
@@ -3712,11 +3756,25 @@ window.CURRICULUM = {
         },
         {
           "title": "Record the setting",
-          "text": "Configure the intended sides only. If both require explicit direction settings, repeat the read, change and apply sequence for each side using a separate configuration object and the mentor-verified choices. This is a one-time configuration during program initialization, not something to send every time teleopPeriodic() runs. The setting can persist on the motor controller, so keep a record of the prior settings and have the mentor restore them when needed."
+          "text": "Configure the intended sides only.\n\n- If both sides require explicit directions, repeat the read, change and apply sequence for each side. Use a separate configuration object and the mentor-verified choices.\n- Keep this code in initialization, so it runs once rather than every time teleopPeriodic() runs.\n- Record the previous settings before applying changes. The controller may retain the settings; have your mentor restore the previous settings when needed."
         },
         {
           "title": "Recheck both sides",
-          "text": "Save, build and deploy while disabled. After the mentor has verified that startup succeeded, the configured directions and the existing limits, repeat the single-side A/B tests on supports. Each side's positive output should now move the top of the tread toward the front. Disable and record the left/right configuration in your practice project notes. We will assume this convention in the next lessons; do not negate right-side commands to compensate again."
+          "text": "Both sides should now use the same convention: positive means robot-forward. We will use that convention in the next lessons.",
+          "steps": [
+            {
+              "text": "Save, build and deploy while disabled."
+            },
+            {
+              "text": "Ask the mentor to verify startup succeeded, the configured directions and the existing limits."
+            },
+            {
+              "text": "Repeat the supported-chassis A/B tests. Check that the top of each tread moves toward the front on a positive request."
+            },
+            {
+              "text": "Disable and record the left/right configuration in your practice project notes."
+            }
+          ]
         }
       ],
       "errors": [
@@ -3815,7 +3873,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Reuse proportional input and deadband",
-          "text": "Replace only the contents of the existing teleopPeriodic() method in the TankDrive practice project. Keep the controller setup and both motors' teleopExit() neutral requests. Each side uses the same logic from our one-motor objective. 0.10 is an example output ceiling, not a safe default. Use only the lower or otherwise explicitly approved limit for both sides of this particular supported rig.",
+          "text": "Each side uses the same logic from our one-motor objective.\n\n- Replace only the contents of teleopPeriodic() in TankDrive.\n- Keep controller setup and both motors' teleopExit() neutral requests.\n- Use only the mentor-approved output limit for both sides. The example 0.10 is not a safe default.",
           "code": {
             "file": "Robot.java · teleopPeriodic()",
             "copy": false,
@@ -3831,7 +3889,24 @@ window.CURRICULUM = {
         },
         {
           "title": "Try tank steering",
-          "text": "Use only a mentor-approved tank-drive training chassis with wheels securely clear of the floor, secured on suitable rated supports, and no loose objects near moving parts. A mentor must confirm motor IDs, output/current limits, direction, E-stop/physical cutoff, clear test area and code before enabling. Keep the robot disabled while editing or deploying; start with controls centered or released. Test briefly under supervision, then disable. Disable immediately for unexpected motion; do not approach until motion stops and the rig is made safe. With the chassis on supports, start from centered sticks. Try moving just the left stick, just the right stick, both forward, then opposite directions. Observe wheel movement, not actual chassis travel. Disable after the test.",
+          "text": "**Before enabling, check with your mentor:**\n\n- Approved training chassis secured on rated supports, all wheels clear of the floor.\n- Clear test area; no loose objects near moving parts.\n- Verified motor IDs, output/current limits, direction, code and emergency stop/physical cutoff.\n- Robot disabled during editing and deployment; controls centered or released before testing.\n\n**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe.",
+          "steps": [
+            {
+              "text": "Save, build and deploy while disabled after mentor inspection."
+            },
+            {
+              "text": "Start from centered sticks with the chassis on supports."
+            },
+            {
+              "text": "Move just the left stick, then just the right stick."
+            },
+            {
+              "text": "Try both sticks forward, then opposite directions. Observe wheel movement, not actual chassis travel."
+            },
+            {
+              "text": "Disable."
+            }
+          ],
           "hints": [
             {
               "title": "Try a gentler response",
@@ -3927,7 +4002,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Write the calculation — build only",
-          "text": "Replace only the contents of the existing teleopPeriodic() method in the TankDrive practice project. Keep the controller setup and both motors' teleopExit() neutral requests. This intermediate example has a deliberate limitation: combined requests can exceed 1.0 and therefore exceed our approved software output ceiling after scaling. Build only. Do not deploy or enable this example on the chassis. The next lesson adds the required normalization.",
+          "text": "In TankDrive:\n\n- Replace only the contents of teleopPeriodic().\n- Keep controller setup and both motors' teleopExit() neutral requests.\n\n**Build only.** Combined requests can exceed 1.0 and therefore exceed the approved software output ceiling after scaling. Do not deploy or enable this intermediate example.\n\nThe next lesson adds the required normalization.",
           "code": {
             "file": "Robot.java · teleopPeriodic() — build only",
             "copy": false,
@@ -4031,7 +4106,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Add normalization before scaling",
-          "text": "Replace only the contents of the existing teleopPeriodic() method in the TankDrive practice project. Keep the controller setup and both motors' teleopExit() neutral requests. 0.10 is an example output ceiling, not a safe default. Use only the lower or otherwise explicitly approved limit for both sides of this particular supported rig. Divide before multiplying by the approved limit. The disconnected and centered cases still request zero.",
+          "text": "In TankDrive:\n\n- Replace only the contents of teleopPeriodic().\n- Keep controller setup and both motors' teleopExit() neutral requests.\n- Use only the mentor-approved output limit for both sides; 0.10 is an example, not a safe default.\n\nDivide by the largest magnitude before multiplying by the limit. The disconnected and centered cases still request zero.",
           "code": {
             "file": "Robot.java · teleopPeriodic()",
             "copy": false,
@@ -4047,7 +4122,18 @@ window.CURRICULUM = {
         },
         {
           "title": "Check the output before moving",
-          "text": "On paper, test forward = -0.8, turn = -0.6. Predict both mixed outputs, then normalize them and apply the ceiling. Neither final magnitude should exceed the permitted limit. With the mentor, save, build and deploy the complete corrected program while disabled. Use only a mentor-approved tank-drive training chassis with wheels securely clear of the floor, secured on suitable rated supports, and no loose objects near moving parts. A mentor must confirm motor IDs, output/current limits, direction, E-stop/physical cutoff, clear test area and code before enabling. Keep the robot disabled while editing or deploying; start with controls centered or released. Test briefly under supervision, then disable. Disable immediately for unexpected motion; do not approach until motion stops and the rig is made safe. Test forward, turn, and a combined request briefly on supports; disable after testing.",
+          "text": "On paper, test forward = -0.8 and turn = -0.6.\n\n- Calculate both mixed outputs.\n- Normalize both and apply the ceiling.\n- Check that neither final magnitude exceeds the permitted limit.\n\n**Before enabling, check with your mentor:**\n\n- Approved training chassis secured on rated supports, all wheels clear of the floor.\n- Clear test area; no loose objects near moving parts.\n- Verified motor IDs, output/current limits, direction, code and emergency stop/physical cutoff.\n- Robot disabled during editing and deployment; controls centered or released before testing.\n\n**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe.",
+          "steps": [
+            {
+              "text": "With the mentor, save, build and deploy the corrected program while disabled."
+            },
+            {
+              "text": "On supports, test forward, turn and a combined request briefly."
+            },
+            {
+              "text": "Disable."
+            }
+          ],
           "hints": [
             {
               "title": "Why not just clamp each output separately?",
@@ -4114,7 +4200,7 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Name the two tuning values",
-          "text": "Put these fields inside the Robot class, outside its methods. A [[constant]] is a programming term for a value that stays fixed while the program runs. Java commonly declares shared numeric constants with the keywords static and final. They have different jobs: final prevents reassignment, static makes the field belong to the class rather than each separate Robot object. Java does not use a constant keyword for this declaration. DRIVE_LIMIT is a motor output ceiling; TURN_SCALE adjusts turning input before mixing.",
+          "text": "A [[constant]] is a programming term for a value that stays fixed while the program runs. Java commonly declares shared numeric constants with static final.\n\n- final prevents reassignment.\n- static makes the field belong to the class, rather than each separate Robot object.\n\nPut the two fields below inside the Robot class, outside its methods. DRIVE_LIMIT is the motor output ceiling; TURN_SCALE adjusts turning input before mixing.",
           "code": {
             "file": "Robot.java · fields",
             "copy": false,
@@ -4174,13 +4260,13 @@ window.CURRICULUM = {
         },
         {
           "title": "Shape the input",
-          "text": "A linear joystick response (y = x) can feel sensitive near the center. Multiplying the input by its absolute value (y = x * abs(x)) squares the magnitude while keeping its original sign. Squaring x by itself would make negative inputs positive, losing reverse direction. For example 0.5 becomes 0.25, -0.5 becomes -0.25, and 1.0 stays 1.0. The curved response is gentler near center but still reaches full input at either end. The graph compares normalized values before deadband, mixing and the output ceiling; it is not a measured speed curve.",
+          "text": "A linear joystick response (y = x) can feel sensitive near center. Multiplying the input by its absolute value (y = x * abs(x)) squares the magnitude while preserving its sign.\n\n- 0.5 becomes 0.25.\n- -0.5 becomes -0.25.\n- 1.0 remains 1.0.\n\nSquaring x by itself would lose the negative sign. The signed-square curve is gentler near center but reaches full input at either end. The graph shows normalized values before deadband, mixing and the output ceiling, not measured speed.",
           "image": "lessons/TD/TD-06-01.png",
           "caption": "Linear and sign-preserving squared response from -1 to +1. At x = 0.5, linear output is 0.5 and shaped output is 0.25. Negative inputs retain their sign."
         },
         {
           "title": "Shape, mix, normalize, scale",
-          "text": "Replace only the contents of the existing teleopPeriodic() method in the TankDrive practice project. Keep the controller setup and both motors' teleopExit() neutral requests. Preserve the connection check and deadband from before. Apply the response curve, reduce the turn input, mix the two requests, normalize and then multiply by DRIVE_LIMIT.",
+          "text": "Replace only the contents of teleopPeriodic() in TankDrive. Keep controller setup and both motors' teleopExit() neutral requests.\n\nAfter the connection check and deadband, we:",
           "code": {
             "file": "Robot.java · teleopPeriodic()",
             "copy": false,
@@ -4192,11 +4278,45 @@ window.CURRICULUM = {
             ],
             "highlightLabel": "New response-curve and turn-scale lines.",
             "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = -controller.getLeftY();\n        double turn = controller.getLeftX();\n    \n        if (forward >= -0.10 && forward <= 0.10) {\n            forward = 0.0;\n        }\n        if (turn >= -0.10 && turn <= 0.10) {\n            turn = 0.0;\n        }\n    \n        forward = forward * Math.abs(forward);\n        turn = turn * Math.abs(turn) * TURN_SCALE;\n    \n        double left = forward + turn;\n        double right = forward - turn;\n        double largest = Math.max(Math.abs(left), Math.abs(right));\n        if (largest > 1.0) {\n            left = left / largest;\n            right = right / largest;\n        }\n        leftMotor.set(left * DRIVE_LIMIT);\n        rightMotor.set(right * DRIVE_LIMIT);\n    } else {\n        leftMotor.set(0.0);\n        rightMotor.set(0.0);\n    }\n}"
-          }
+          },
+          "steps": [
+            {
+              "text": "Shape the inputs using the signed-square curve."
+            },
+            {
+              "text": "Reduce the turn input using TURN_SCALE."
+            },
+            {
+              "text": "Mix the two requests."
+            },
+            {
+              "text": "Normalize both outputs."
+            },
+            {
+              "text": "Multiply by DRIVE_LIMIT."
+            }
+          ]
         },
         {
           "title": "Experiment with control feel",
-          "text": "Use only a mentor-approved tank-drive training chassis with wheels securely clear of the floor, secured on suitable rated supports, and no loose objects near moving parts. A mentor must confirm motor IDs, output/current limits, direction, E-stop/physical cutoff, clear test area and code before enabling. Keep the robot disabled while editing or deploying; start with controls centered or released. Test briefly under supervision, then disable. Disable immediately for unexpected motion; do not approach until motion stops and the rig is made safe. Try a gentle joystick movement and compare its behavior to the previous linear version. With the mentor, try making the steering more or less sensitive by changing TURN_SCALE within zero to one; keep DRIVE_LIMIT within the approved bound. A smaller setting should request less turning. Disable before editing.",
+          "text": "**Before enabling, check with your mentor:**\n\n- Approved training chassis secured on rated supports, all wheels clear of the floor.\n- Clear test area; no loose objects near moving parts.\n- Verified motor IDs, output/current limits, direction, code and emergency stop/physical cutoff.\n- Robot disabled during editing and deployment; controls centered or released before testing.\n\n**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe.",
+          "steps": [
+            {
+              "text": "Save, build and deploy while disabled after mentor inspection."
+            },
+            {
+              "text": "Try gentle joystick movement and compare with the previous linear version."
+            },
+            {
+              "text": "Disable before editing."
+            },
+            {
+              "text": "With mentor approval, try changing TURN_SCALE between zero and one to make steering more or less sensitive. Keep DRIVE_LIMIT within the approved bound."
+            },
+            {
+              "text": "Save, build and deploy while disabled after mentor inspection. Compare the turning response under the same supported-chassis checks, then disable."
+            }
+          ],
           "hints": [
             {
               "title": "Where do we tune the response?",
@@ -4267,7 +4387,7 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Decide what a method gives back",
-          "text": "We already used methods that return information, such as getAButton() and getLeftY(), and methods that do something without returning information, such as motor.set(...). A method's return type tells Java what kind of value the calling code receives. In Java a function inside a class is called a method. A [[return_value]] is the result a method gives back to the code that called it. The method declaration's type appears immediately before its name. A method returning double must provide a compatible numeric value on every path that completes normally. A void method may use return; to exit early, but it cannot return a value.",
+          "text": "In Java, a function inside a class is called a method. A [[return_value]] is the result a method gives back to its caller.\n\n- getAButton() returns a Boolean.\n- getLeftY() returns a double.\n- motor.set(...) performs an action and does not return a value.\n\nThe return type appears immediately before the method name. A method returning double must return a compatible numeric value on every path that completes normally. A void method can use return; to exit early but cannot return a value.",
           "parts": [
             [
               "double",
@@ -4293,7 +4413,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Remove repeated deadband code",
-          "text": "We used almost identical deadband logic for the forward and turn axes. Create a method named centered inside the Robot class, outside teleopPeriodic() and all other methods. A [[parameter]] is a named variable declared inside the parentheses of a method. When we call this method, Java supplies the argument's value to input. The Java keyword return sends a compatible value back to the caller and immediately exits the method. Here the return type is double, so the caller receives a number.",
+          "text": "We used almost identical deadband logic for the forward and turn axes. Create a method named centered inside Robot, outside teleopPeriodic() and all other methods.\n\nA [[parameter]] is a named input declared inside a method's parentheses. When calling centered, Java supplies the argument's value to input.\n\nThe keyword return immediately exits the method and gives a compatible value back to the caller. Here the return type is double.",
           "code": {
             "file": "Robot.java · helper method",
             "copy": true,
@@ -4331,11 +4451,11 @@ window.CURRICULUM = {
         },
         {
           "title": "Follow a returned value",
-          "text": "Suppose we call centered(0.05). The condition inside the method is true, so return 0.0 exits the method immediately. The calling expression becomes 0.0. In double forward = centered(0.05);, Java assigns 0.0 to forward. Now try centered(-0.5). It skips the first return, returns -0.5, and the caller receives that number. The method does not print anything just because it returns a value."
+          "text": "Suppose we call `centered(0.05)`.\n\n- The condition inside the method is true.\n- return 0.0 exits immediately.\n- The calling expression becomes 0.0.\n- In `double forward = centered(0.05);`, Java assigns 0.0 to forward.\n\nNow try centered(-0.5). It skips the first return and returns -0.5. Returning a value does not print it."
         },
         {
           "title": "Extract the driving calculation",
-          "text": "Create a second new method inside the Robot class, outside the other methods. Move the response curve, turn scaling, mixing, normalization and bounded output requests into it. This method has two parameters. The word void means it does not return a value; instead it sends motor requests. We call drive(forward, turn); as an action, not as a value to assign to a variable. Keep the same previously approved DRIVE_LIMIT and TURN_SCALE fields.",
+          "text": "Create a second new method inside the Robot class, outside the other methods. Move the response curve, turn scaling, mixing, normalization and bounded output requests into it. Keep the approved DRIVE_LIMIT and TURN_SCALE fields.\n\nThis method has two parameters. The word void means it does not return a value; instead it sends motor requests. We call drive(forward, turn); as an action, not as a value to assign to a variable.",
           "code": {
             "file": "Robot.java · drive helper",
             "copy": true,
@@ -4361,7 +4481,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Call the helpers from teleopPeriodic()",
-          "text": "Replace only the contents of the existing teleopPeriodic() method in the TankDrive practice project. Keep the controller setup and both motors' teleopExit() neutral requests. Only teleopPeriodic() reads the controller. The centered() method handles deadband; drive() handles the math and motor requests. If disconnected, call drive(0.0, 0.0), which requests zero on both sides. Keep both stopMotor() calls in teleopExit().",
+          "text": "Replace only the contents of teleopPeriodic() in TankDrive. Keep controller setup and both stopMotor() calls in teleopExit().\n\n- teleopPeriodic() reads the controller.\n- centered() handles deadband.\n- drive() handles the math and motor requests.\n- If disconnected, call drive(0.0, 0.0) to request zero on both sides.",
           "code": {
             "file": "Robot.java · teleopPeriodic()",
             "copy": false,
@@ -4377,11 +4497,26 @@ window.CURRICULUM = {
         },
         {
           "title": "Verify the same behavior",
-          "text": "We have reorganized the program without intending to change how it drives. Predict results for centered, forward, right turn and combined input before testing. Use only a mentor-approved tank-drive training chassis with wheels securely clear of the floor, secured on suitable rated supports, and no loose objects near moving parts. A mentor must confirm motor IDs, output/current limits, direction, E-stop/physical cutoff, clear test area and code before enabling. Keep the robot disabled while editing or deploying; start with controls centered or released. Test briefly under supervision, then disable. Disable immediately for unexpected motion; do not approach until motion stops and the rig is made safe. Under the mentor's supervision, verify the supported chassis behaves like the previous version. Only if the mentor separately authorizes a controlled floor-driving session, with a clear bounded test area, safety spotter, verified limits and no people in the path, may you drive the tank on the floor. Otherwise the supported-wheel test completes this learning objective."
+          "text": "We reorganized the program without intending to change how it drives. Predict the results for centered, forward, right turn and combined input before testing.\n\n**Before enabling, check with your mentor:**\n\n- Approved training chassis secured on rated supports, all wheels clear of the floor.\n- Clear test area; no loose objects near moving parts.\n- Verified motor IDs, output/current limits, direction, code and emergency stop/physical cutoff.\n- Robot disabled during editing and deployment; controls centered or released before testing.\n\n**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe.",
+          "steps": [
+            {
+              "text": "Save, build and deploy while disabled after mentor inspection."
+            },
+            {
+              "text": "Under mentor supervision, verify on supports that the chassis behaves like the previous version."
+            },
+            {
+              "text": "Disable."
+            }
+          ]
+        },
+        {
+          "title": "Optional floor test",
+          "text": "Only if the mentor separately authorizes it may you drive on the floor. Confirm a clear bounded test area, safety spotter, verified limits and no people in the path before any floor-driving session. Otherwise the supported-wheel test completes this objective."
         },
         {
           "title": "Recognize what the library offers",
-          "text": "WPILib provides a DifferentialDrive helper for the same family of drivetrains, with tankDrive(), arcadeDrive() and curvatureDrive() methods. We implemented a simple mix ourselves to understand it first. The library may use a different rotation sign convention, deadband and input shaping; do not paste its method into this program alongside our existing output code. When you need a production drivetrain, look at the matching-season documentation with a mentor."
+          "text": "WPILib provides a DifferentialDrive helper for the same family of drivetrains, with tankDrive(), arcadeDrive() and curvatureDrive() methods. We implemented our own mix to understand it first.\n\nWhen you need a production drivetrain, review the matching-season documentation with a mentor for rotation signs, deadband and input shaping. Use the library’s control code in place of the existing output code, not alongside it."
         },
         {
           "title": "Save your working project",

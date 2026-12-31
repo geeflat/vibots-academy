@@ -80,8 +80,17 @@
 .catalog-search-label{display:block;font-weight:700;font-size:13px;margin-bottom:5px}
 .catalog-search{display:block;width:100%;padding:12px 14px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid #bfc0bd;border-radius:7px;margin-bottom:8px}
 .catalog-search:focus{outline:2px solid var(--orange);outline-offset:2px}
-.catalog-group{margin:24px 0 28px}
-.catalog-group h2{font-size:19px;margin-bottom:8px}
+.catalog-group{margin:10px 0;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
+.catalog-group summary{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;list-style:none;font-weight:700}
+.catalog-group summary::-webkit-details-marker{display:none}
+.catalog-group summary:hover{background:var(--soft)}
+.catalog-chevron{flex:0 0 10px;width:10px;height:10px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);transition:transform .15s}
+.catalog-group[open] .catalog-chevron{transform:rotate(45deg)}
+.catalog-heading{flex:1;min-width:0;font-size:16px}
+.catalog-count{font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap}
+.catalog-group[open] summary{border-bottom:1px solid var(--line)}
+.catalog-group .catalog-list{border:0;border-radius:0}
+@media(max-width:480px){.catalog-group summary{padding:11px;gap:8px}.catalog-heading{font-size:14px}.catalog-count{font-size:11px}}
 .catalog-list{list-style:none;padding:0;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .catalog-list li+li{border-top:1px solid var(--line)}
 .catalog-link{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 13px;color:var(--ink);font-size:14px}
@@ -102,3 +111,11 @@
 .lesson-nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 19px}
 .lesson-nav .button{font-size:13px;min-height:36px;padding:6px 11px;font-weight:650}
 @media(max-width:420px){.lesson-nav .button{flex:1;min-width:0;font-size:12px;padding:6px 8px}}
+
+/* Short, scannable action/check lists inside lesson prose. */
+.lesson-bullets{margin:9px 0 14px;padding-left:23px;list-style:disc}
+.lesson-bullets li{padding:3px 0}
+.lesson-bullets li::marker{color:var(--accent)}
+.lesson-bullets+p,.step-list+p{margin-top:10px}
+.lesson-step p+.step-list,.lesson-step p+.lesson-bullets{margin-top:8px}
+.accordion .lesson-bullets{margin:0 14px 14px;padding-left:23px;color:var(--muted);font-size:14px}

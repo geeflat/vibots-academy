@@ -27,7 +27,10 @@ Explain how this helps the student achieve their current objective.
 
 ### Introduce the element
 
-Explain what the student will do and where it belongs in their program.
+Use a short paragraph to explain what the student will do and why.
+
+- Put distinct checks or choices on their own lines.
+- Use a numbered list if actions must happen in order.
 
 ### Add or change the code
 

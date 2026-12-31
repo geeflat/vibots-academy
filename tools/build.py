@@ -33,8 +33,25 @@ def trim(lines):
     return lines
 
 def prose(lines):
-    # Soft-wrapped Markdown lines form one paragraph; preserve paragraph breaks.
-    return '\n\n'.join(' '.join(p.splitlines()) for p in re.split(r'\n\s*\n', '\n'.join(trim(lines))) if p)
+    # Preserve paragraph breaks and flat Markdown bullet lists as distinct blocks.
+    # Soft-wrapped lines form one paragraph; each bullet is one source line.
+    blocks, current, kind = [], [], None
+    def flush():
+        if current:
+            blocks.append(('\n' if kind == 'list' else ' ').join(current))
+            current.clear()
+    for line in trim(lines):
+        if not line.strip():
+            flush()
+            kind = None
+            continue
+        next_kind = 'list' if line.startswith('- ') else 'paragraph'
+        if kind != next_kind:
+            flush()
+            kind = next_kind
+        current.append(line.strip())
+    flush()
+    return '\n\n'.join(blocks)
 
 def split_headings(lines, level):
     """Split exact heading level; fenced Java remains opaque."""
