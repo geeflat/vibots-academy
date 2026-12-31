@@ -1,0 +1,293 @@
+{
+  "team": {
+    "name": "Vi-Bots",
+    "number": "5167",
+    "logo": "assets/logo.svg"
+  },
+  "gitReminders": {
+    "before": {
+      "title": "Before you change code",
+      "items": [
+        "Open the correct project and branch. Check Source Control for unsaved changes.",
+        "If this repository is connected to GitHub, pull the latest changes (get new commits from GitHub) before you begin. If you have uncommitted changes or Git reports a conflict, ask your mentor before pulling or discarding anything."
+      ],
+      "links": [
+        "gs-git-init",
+        "gs-github"
+      ]
+    },
+    "after": {
+      "title": "Stopping for today?",
+      "items": [
+        "Save your files. Build or test your code when appropriate, then commit a meaningful checkpoint with a short message.",
+        "If your project has an approved GitHub repository, push your commits (send your local commits to GitHub) so the online copy is up to date. If the project is local-only, a local commit is enough."
+      ],
+      "links": [
+        "gs-first-commit",
+        "gs-github"
+      ]
+    }
+  },
+  "objectives": [
+    {
+      "id": "gs",
+      "requires": [],
+      "recommendedNext": "mm",
+      "title": "Getting started",
+      "goal": "Open the tools, create your first project, and save a working version of your code.",
+      "lessons": [
+        "gs-tools",
+        "gs-open-editor",
+        "gs-project",
+        "gs-open-project",
+        "gs-git-init",
+        "gs-first-commit",
+        "gs-github"
+      ]
+    },
+    {
+      "id": "mm",
+      "requires": [
+        "gs"
+      ],
+      "recommendedNext": "mc",
+      "title": "Make a motor move",
+      "goal": "Write and deploy Java code that moves a real motor, then experiment with its output.",
+      "lessons": [
+        "mm-anatomy",
+        "mm-hardware",
+        "mm-import",
+        "mm-declare",
+        "mm-init",
+        "mm-output",
+        "mm-connect",
+        "mm-deploy",
+        "mm-test",
+        "mm-experiment"
+      ]
+    },
+    {
+      "id": "bg",
+      "requires": [
+        "gs"
+      ],
+      "recommendedNext": "mm",
+      "title": "Basic Git",
+      "goal": "Save, share and recover your practice code using Git.",
+      "lessons": [
+        "bg-diff",
+        "bg-sync",
+        "bg-history"
+      ]
+    },
+    {
+      "id": "dbg",
+      "requires": [
+        "gs"
+      ],
+      "recommendedNext": "mm",
+      "title": "Basic Debugging",
+      "goal": "Find and fix common beginner programming mistakes.",
+      "lessons": [
+        "dbg-read",
+        "dbg-syntax",
+        "dbg-scope"
+      ]
+    },
+    {
+      "id": "mc",
+      "requires": [
+        "mm"
+      ],
+      "recommendedNext": "td",
+      "title": "Control a motor with a controller",
+      "goal": "Use buttons and joystick inputs to control a motor.",
+      "lessons": [
+        "mc-usb",
+        "mc-controller",
+        "mc-boolean",
+        "mc-if",
+        "mc-else",
+        "mc-else-if",
+        "mc-axis",
+        "mc-relational",
+        "mc-proportional",
+        "mc-deadband"
+      ]
+    },
+    {
+      "id": "td",
+      "requires": [
+        "mc"
+      ],
+      "title": "Drive a tank robot",
+      "goal": "Combine two motors into a controllable drivetrain.",
+      "lessons": []
+    },
+    {
+      "id": "bd",
+      "requires": [
+        "mc"
+      ],
+      "title": "See what your robot is doing",
+      "goal": "Send live feedback to a dashboard.",
+      "lessons": []
+    },
+    {
+      "id": "am",
+      "requires": [
+        "mc"
+      ],
+      "title": "Automate motor movement",
+      "goal": "Use timing and code to create repeatable movement.",
+      "lessons": []
+    }
+  ],
+  "terms": {
+    "editor": {
+      "name": "Code editor",
+      "definition": "An application where you write, read and change source code.",
+      "lesson": "gs-tools"
+    },
+    "project": {
+      "name": "Project",
+      "definition": "A folder of related files that together make up your robot program.",
+      "lesson": "gs-project"
+    },
+    "wpilib": {
+      "name": "WPILib",
+      "definition": "A collection of tools and code libraries designed for programming FIRST Robotics Competition robots.",
+      "lesson": "gs-tools"
+    },
+    "build": {
+      "name": "Build",
+      "definition": "Turn source code into a form the computer can run and check for errors that prevent it from building.",
+      "lesson": "gs-open-project"
+    },
+    "git": {
+      "name": "Git",
+      "definition": "A version control tool that records changes, lets you recover earlier versions, and helps multiple people work on and combine changes to the same project.",
+      "lesson": "gs-git-init"
+    },
+    "repo": {
+      "name": "Repository",
+      "definition": "A project folder whose file history is managed by Git.",
+      "lesson": "gs-git-init"
+    },
+    "commit": {
+      "name": "Commit",
+      "definition": "A saved snapshot of selected changes in Git, with a short description of what changed.",
+      "lesson": "gs-first-commit"
+    },
+    "github": {
+      "name": "GitHub",
+      "definition": "An online service that hosts Git repositories so team members can share code, work from different computers, and review proposed changes. It is separate from Git itself.",
+      "lesson": "gs-github"
+    },
+    "class": {
+      "name": "Class",
+      "definition": "A description of a kind of object, containing code and data that belong together.",
+      "lesson": "mm-anatomy"
+    },
+    "method": {
+      "name": "Method",
+      "definition": "A named block of code that performs a task when it is called. Some methods are called automatically by the robot framework.",
+      "lesson": "mm-anatomy"
+    },
+    "import": {
+      "name": "Import",
+      "definition": "Lets Java refer to a class from another package by its shorter class name.",
+      "lesson": "mm-import"
+    },
+    "variable": {
+      "name": "Variable",
+      "definition": "A named place in code that can hold a value or a reference to an object.",
+      "lesson": "mm-declare"
+    },
+    "type": {
+      "name": "Type",
+      "definition": "Specifies what kind of value or object a variable can refer to and how it can be used.",
+      "lesson": "mm-declare"
+    },
+    "identifier": {
+      "name": "Identifier",
+      "definition": "A name used in code to identify something, such as a variable, class or method.",
+      "lesson": "mm-declare"
+    },
+    "private": {
+      "name": "private",
+      "definition": "Limits direct access to the field to code within its declaring class (with Java's nested-class access rules).",
+      "lesson": "mm-declare"
+    },
+    "semicolon": {
+      "name": "Semicolon",
+      "definition": "Marks the end of many Java statements, including the field declaration in this lesson.",
+      "lesson": "mm-declare"
+    },
+    "controller": {
+      "name": "Motor controller",
+      "definition": "Hardware that regulates the electrical power sent to a motor. A software object can communicate with that controller.",
+      "lesson": "mm-hardware"
+    },
+    "library": {
+      "name": "Library",
+      "definition": "A collection of reusable software that a program can use instead of writing everything from scratch.",
+      "lesson": "mm-hardware"
+    },
+    "can": {
+      "name": "CAN bus",
+      "definition": "A communication network that allows the robot controller and connected devices to exchange messages.",
+      "lesson": "mm-init"
+    },
+    "canid": {
+      "name": "CAN ID",
+      "definition": "A configured identification number for a device on a CAN bus. Verify it against the actual physical hardware.",
+      "lesson": "mm-init"
+    },
+    "initialize": {
+      "name": "Initialization",
+      "definition": "Giving a variable its initial useful value or preparing an object for use.",
+      "lesson": "mm-init"
+    },
+    "argument": {
+      "name": "Argument",
+      "definition": "Information supplied inside the parentheses when calling a method or constructor.",
+      "lesson": "mm-init"
+    },
+    "teleop": {
+      "name": "Teleop",
+      "definition": "The robot operating mode intended for driver control.",
+      "lesson": "mm-output"
+    },
+    "output": {
+      "name": "Motor output",
+      "definition": "A request for motor controller output; a normalized output value does not promise a particular measured speed.",
+      "lesson": "mm-output"
+    },
+    "boolean": {
+      "name": "Boolean",
+      "definition": "A value that has only two possibilities: true or false.",
+      "lesson": "mc-boolean"
+    },
+    "condition": {
+      "name": "Condition",
+      "definition": "An expression that produces true or false, used to decide whether a block of code should run.",
+      "lesson": "mc-if"
+    },
+    "axis": {
+      "name": "Axis",
+      "definition": "A numeric input representing movement of one part of a controller, such as up and down on a stick.",
+      "lesson": "mc-axis"
+    },
+    "deadband": {
+      "name": "Deadband",
+      "definition": "A range around zero that is treated as zero, so small unwanted inputs do not request movement.",
+      "lesson": "mc-deadband"
+    },
+    "deploy": {
+      "name": "Deploy",
+      "definition": "Transfer the built robot program to the robot controller so it can run there.",
+      "lesson": "mm-deploy"
+    }
+  }
+}

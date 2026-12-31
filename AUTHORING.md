@@ -1,0 +1,77 @@
+# Editing Vi-Bots Academy lessons
+
+## Find and edit a lesson
+
+The source of truth is the Markdown in `lessons/<OBJECTIVE>/`. Open the folder in VS Code, choose the lesson and edit the text. The first few lines identify the lesson. The rest is ordinary Markdown organized with headings.
+
+Example:
+
+```text
+lessons/
+  GS/
+    GS-03.a.md
+    GS-03.a-01.png
+  MM/
+    MM-07.a.md
+    MM-07.a-01.png
+  MC/
+    MC-01.md
+    MC-01-01.png
+    MC-02.md
+```
+
+One objective folder, no individual lesson subfolders. The letter suffixes on existing lesson codes are intentional. The stable lower-case ID in front matter is what the website uses for progress and deep links; **do not change an existing ID** simply to rename or reorder a lesson.
+
+## View your edits
+
+The repository includes the generated content.js so the website opens without any installation. Only authors need Python 3.10 or newer. No third-party packages are required.
+
+1. Edit and save the Markdown in VS Code.
+2. From the repository root in a terminal on Windows, run `build.cmd` or `py -3 tools/build.py`. On macOS/Linux, run `python3 tools/build.py`.
+3. Open or refresh index.html in the browser.
+4. Check that the intended change appears. Commit both the edited sources and regenerated content.js (and any new screenshots).
+5. Push to the approved GitHub repository.
+
+To validate without writing, use `build.cmd --check` on Windows or `python3 tools/build.py --check` elsewhere. A stale generated file is an error, as are unknown recap IDs, invalid prerequisites, missing non-pending screenshot files, and malformed required markup. You can edit Markdown directly on GitHub, but the page will not show the edits until an author rebuilds and commits content.js.
+
+## Standard lesson structure
+
+Copy LESSON_TEMPLATE.md into the objective folder. Change the ID, label, objective and title. Register the ID in the objective's ordered `lessons` array in curriculum.json. Add a new objective there if required; provide its direct prerequisites and optional recommended next objective. Keep all lesson IDs unique. Add/update glossary entries in curriculum.json.
+
+Required headings: **What you'll learn**, **Why we're learning this**, **Tools you'll use**, **Steps in this lesson**, **Ready to move on?**. Use the exact headings in the template. Optional headings: **Remember from previous lessons**, **Get an error?**, **Further reading**. The page renderer adds numbering, navigation, progress, expandable explanations and completion controls.
+
+The front matter is a simple YAML-compatible, one-key-per-line format. Use quoted strings or plain strings and JSON-style arrays/objects (as shown in the template). A lesson's maintenance flags belong here. To show Git reminders, use `gitReminder: ["before", "after"]`. The title is set by the single Markdown H1 below front matter.
+
+## Supported Markdown
+
+This is a deliberately small, structured Markdown format, not an arbitrary webpage editor. Use plain paragraphs, inline **bold**, inline code, safe HTTP(S) links and links to lesson IDs. The existing `[[boolean]]`-style glossary marker opens its definition and links back to the original lesson. Use `###` headings under Steps in this lesson. For numbered actions within a step use `1. ...`, `2. ...` with one action per line. Tools and completion use one bullet per line. Recap and further reading use one Markdown link per bullet. Leave optional headings out if they are not needed. Other Markdown constructs such as tables, raw HTML, nested lists, or custom heading levels aren't supported by the page renderer; use the template sections instead.
+
+### Screenshots
+
+Place new screenshots beside the associated Markdown file. Use `MC-01-01.png`, `MC-01-02.png` etc. Link them using standard Markdown image syntax, with the caption as alt text:
+
+```md
+![Driver Station USB Order with the gamepad selected.](MC-01-01.png)
+```
+
+For an image illustrating a numbered action, indent its image line by three spaces underneath that action. Reuse an existing screenshot using a relative link rather than copying it, e.g. `../GS/GS-03.c-04.png`. Clicking any rendered image opens its full-size original. Keep source pixels unmodified; optional overlay callouts can be configured immediately after an image with an HTML comment (also indented for numbered actions):
+
+```md
+<!-- annotations: [{"x": 10, "y": 20, "w": 30, "h": 15, "label": "Select this", "text": "Explanation"}] -->
+```
+
+Coordinates are percentages of the screenshot dimensions. Do not invent captures. If a screenshot is still pending, add its canonical path to image-inventory.json with `pending: true`; when supplied, put it at that path and set pending to false. Unassigned original captures live under assets/ until assigned to an objective.
+
+### Code
+
+A code metadata comment immediately precedes a fenced Java block. Specify the filename/location, 1-based inclusive line ranges to highlight, and optional explanation. Use `"copy": false` for illustrative or hardware-specific code; `"copy": "highlighted"` automatically derives the copyable excerpt from highlighted lines (no duplicate code to keep in sync); omit copy or set it true to copy the whole example. If the code changes, review its highlight ranges and file label.
+
+```md
+<!-- code: {"file": "Robot.java · fields", "copy": "highlighted", "highlights": [{"from": 2, "to": 2}]} -->
+```
+
+Use the `#### Code explained` subsection for individual code-part explanations, `#### Elements explained` for non-code parts, and `#### Hints` for expandable hints. Under each of those headings, use bullets in the format `- **Label** — Explanation`. Give each common error its own `###` heading under Get an error?. A standalone Markdown image may follow its explanation. For more than one code example or standalone screenshot, create another step.
+
+## Pedagogy and validation
+
+Assume a student knows only material already taught in the prerequisite path. Start with an observable goal, demonstrate the minimum working code, explain why, offer a meaningful change and finish with a clear completion criterion. Link back to earlier concepts and appropriate documentation. Mark library/hardware compatibility and test status in front matter. A successful website build is not proof that the Java examples compile or that the physical robot is safe; validate with the designated WPILib and vendor libraries, simulation where applicable, and mentor-supervised rigs.
