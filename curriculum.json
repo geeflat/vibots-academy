@@ -139,7 +139,15 @@
       ],
       "title": "See what your robot is doing",
       "goal": "Send live feedback to a dashboard.",
-      "lessons": []
+      "lessons": [
+        "bd-open",
+        "bd-boolean",
+        "bd-number",
+        "bd-labels",
+        "bd-update",
+        "bd-topics"
+      ],
+      "recommendedNext": "rs"
     },
     {
       "id": "am",
@@ -148,7 +156,50 @@
       ],
       "title": "Automate motor movement",
       "goal": "Use timing and code to create repeatable movement.",
-      "lessons": []
+      "lessons": [
+        "am-sequence",
+        "am-for",
+        "am-while",
+        "am-periodic",
+        "am-state",
+        "am-timer",
+        "am-pulse",
+        "am-trigger",
+        "am-phases",
+        "am-repeat",
+        "am-helper"
+      ]
+    },
+    {
+      "id": "rs",
+      "requires": [
+        "bd"
+      ],
+      "title": "Respond to sensors",
+      "goal": "Read a distance sensor, display feedback, and safely limit a motor request.",
+      "lessons": [
+        "rs-distance",
+        "rs-display",
+        "rs-valid",
+        "rs-threshold",
+        "rs-slow",
+        "rs-hysteresis",
+        "rs-motor"
+      ],
+      "recommendedNext": "rd"
+    },
+    {
+      "id": "rd",
+      "requires": [
+        "rs",
+        "td"
+      ],
+      "title": "Use distance feedback while driving",
+      "goal": "Apply the distance-based forward limit to the tank drive while preserving a deliberate reverse escape.",
+      "lessons": [
+        "rd-limit",
+        "rd-reverse"
+      ]
     }
   ],
   "terms": {
@@ -364,6 +415,96 @@
       "name": "Return value",
       "definition": "The result a method gives back to its caller. Its declared return type determines what type of value it can return; void means no value.",
       "lesson": "td-methods"
+    },
+    "loop": {
+      "name": "Loop",
+      "definition": "A block of code repeated while a condition permits it.",
+      "lesson": "am-for",
+      "section": "Trace the counter"
+    },
+    "iteration": {
+      "name": "Iteration",
+      "definition": "One repetition of a loop or recurring task.",
+      "lesson": "am-for",
+      "section": "Trace the counter"
+    },
+    "periodic": {
+      "name": "Periodic method",
+      "definition": "A method called repeatedly by the robot framework at a scheduled interval.",
+      "lesson": "am-periodic",
+      "section": "Use the existing robot loop"
+    },
+    "state": {
+      "name": "State",
+      "definition": "Information remembered by a program to describe what it is doing now.",
+      "lesson": "am-state",
+      "section": "Compare two places to declare a value"
+    },
+    "flag": {
+      "name": "Flag",
+      "definition": "A Boolean variable used to remember a yes/no condition.",
+      "lesson": "am-state",
+      "section": "Use a Boolean flag"
+    },
+    "timer": {
+      "name": "Timer",
+      "definition": "An object used to measure elapsed time; checking it need not block the robot loop.",
+      "lesson": "am-timer",
+      "section": "Start at program startup"
+    },
+    "trigger": {
+      "name": "Trigger",
+      "definition": "An event or condition that starts an action.",
+      "lesson": "am-trigger",
+      "section": "Trace the state"
+    },
+    "topic": {
+      "name": "Topic",
+      "definition": "A named NetworkTables data channel with an associated data type.",
+      "lesson": "bd-boolean",
+      "section": "Create a place for the value"
+    },
+    "publisher": {
+      "name": "Publisher",
+      "definition": "Code that sends values to a NetworkTables topic.",
+      "lesson": "bd-boolean",
+      "section": "Create a place for the value"
+    },
+    "networktables": {
+      "name": "NetworkTables",
+      "definition": "A network protocol and library for sharing named typed data between robot software and other devices.",
+      "lesson": "bd-topics",
+      "section": "Understand how the values travel"
+    },
+    "subscriber": {
+      "name": "Subscriber",
+      "definition": "A program or object receiving values published to a NetworkTables topic.",
+      "lesson": "bd-topics",
+      "section": "Understand how the values travel"
+    },
+    "measurement": {
+      "name": "Measurement",
+      "definition": "A numerical observation of a physical property, with a unit such as meters.",
+      "lesson": "rs-distance",
+      "section": "Recognize the unit"
+    },
+    "stale": {
+      "name": "Stale reading",
+      "definition": "An old measurement that may no longer represent the current situation.",
+      "lesson": "rs-valid",
+      "section": "Distinguish three checks"
+    },
+    "threshold": {
+      "name": "Threshold",
+      "definition": "A value used to decide when behavior should change.",
+      "lesson": "rs-threshold",
+      "section": "Decide what is allowed"
+    },
+    "hysteresis": {
+      "name": "Hysteresis",
+      "definition": "Using distinct transition thresholds so small fluctuations do not repeatedly switch state.",
+      "lesson": "rs-hysteresis",
+      "section": "Choose two thresholds"
     }
   }
 }

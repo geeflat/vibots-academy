@@ -223,5 +223,40 @@
     "profile": "roborio-2026",
     "reviewed": "2026-12-31",
     "kind": "diagram"
+  },
+  {
+    "path": "lessons/AM/AM-06-01.png",
+    "original": null,
+    "pending": true,
+    "profile": "roborio-2026",
+    "note": "Disabled or simulation console showing the timer example’s one-time message. Mentor photo/screenshot required."
+  },
+  {
+    "path": "lessons/BD/BD-01-01.png",
+    "original": null,
+    "pending": true,
+    "profile": "roborio-2026",
+    "note": "Team training network: connected Elastic settings and connection status. Mentor photo/screenshot required."
+  },
+  {
+    "path": "lessons/BD/BD-02-01.png",
+    "original": null,
+    "pending": true,
+    "profile": "roborio-2026",
+    "note": "Read-only AHeld Boolean widget in Elastic on the mentor-approved training robot. Mentor photo/screenshot required."
+  },
+  {
+    "path": "lessons/RS/RS-02-01.png",
+    "original": null,
+    "pending": true,
+    "profile": "roborio-2026",
+    "note": "Actual stationary distance sensor and flat test target positioned at a known distance. Mentor photo/screenshot required."
+  },
+  {
+    "path": "lessons/RS/RS-03-01.png",
+    "original": null,
+    "pending": true,
+    "profile": "roborio-2026",
+    "note": "Elastic showing the measured distance and validity indicator from the approved distance sensor. Mentor photo/screenshot required."
   }
 ]

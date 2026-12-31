@@ -6,7 +6,7 @@ Clone this private GitHub repository into your desktop Curriculum folder and dou
 
 ## Source organization and editing
 
-- `lessons/GS/`, `lessons/MM/`, `lessons/BG/`, `lessons/DBG/`, `lessons/MC/`, `lessons/TD/`: one folder per implemented objective. Each Markdown lesson and its screenshots live together. For example, `lessons/MC/MC-01.md` uses `MC-01-01.png` and `MC-01-02.png`. Preserve existing lesson labels and IDs, including GS-03.a / MM-07.a etc. A shared screenshot belongs to its first lesson and other lessons use relative links.
+- `lessons/GS/`, `lessons/MM/`, `lessons/BG/`, `lessons/DBG/`, `lessons/MC/`, `lessons/TD/`, `lessons/AM/`, `lessons/BD/`, `lessons/RS/`, `lessons/RD/`: one folder per implemented objective. Each Markdown lesson and its screenshots live together. For example, `lessons/MC/MC-01.md` uses `MC-01-01.png` and `MC-01-02.png`. Preserve existing lesson labels and IDs, including GS-03.a / MM-07.a etc. A shared screenshot belongs to its first lesson and other lessons use relative links.
 - `curriculum.json`: shared objective order, direct prerequisites, recommended paths, glossary and Git reminders.
 - `image-inventory.json`: migration map from original screenshot names to their new canonical paths and a record of pending captures.
 - `content.js`: **generated** static data. Do not edit by hand. It is committed so students can still open `index.html` directly after cloning or pulling.
@@ -98,3 +98,19 @@ Controller lesson review: MC-03 teaches Boolean expressions and NOT/AND/OR witho
 Tank-drive review: TD-01 reinforces multi-part Boolean conditions. TD-02 uses Phoenix 6 26.x code-based inversion with read/apply status checks; no student Tuner X changes. MM-04 introduces basic Java data types, TD-06 adds constants and naming conventions plus a sign-preserving response graph, and TD-07 makes typed return values and void explicit. Glossary links jump to the original explanation (including when it is on the current page). Actual toolchain/hardware validation remains pending.
 
 Instructional review: short paragraphs and flat Markdown bullets render as distinct semantic elements. Tank-drive and earlier controller hardware tests separate safety checks from ordered actions. All Lessons uses collapsible objective groups; search opens matching groups, and clearing it restores the previous manual expansion state. TD-01 revisits stopMotor() versus a zero output request and AND evaluation; TD-02 teaches the current code-based inversion workflow without legacy-method or Tuner X detours.
+
+### Automation and sensor branches
+
+- AM (11 lessons): print-only Java sequencing/loops, persistent fields and flags, WPILib timing, bounded button-triggered movement, cancellation, repetition and helper methods. Requires MC, not TD.
+- BD (6 lessons): Elastic read-only widgets and NetworkTables typed publishers, labels, live updates and topic browsing. Requires MC.
+- RS (7 lessons): stationary distance reading, telemetry, validity/freshness, threshold, proportional limiting, hysteresis, motor permission. Requires BD (which requires MC). CANrange is the documented Phoenix 6 example, not confirmed team inventory. If a different sensor is used, adapt RS-01 and RS-03 with the mentor and keep the remaining distance/validity interface.
+- RD (2 lessons): joins TD and RS for straight-ahead distance-limited driving and deliberate reverse escape. Supported-wheel testing first; additional approval and test planning required for any floor use. Not guaranteed collision prevention.
+
+All are draft lessons for the 2026 legacy roboRIO environment. The site build checks links and structure, not hardware correctness or compilation of Java excerpts. Verify installed Phoenix 6/WPILib versions, real hardware, actual limits, sensor freshness/health behavior and safe cancellation before student use. The 2027 port is a separate compatibility review.
+
+Additional real capture requests (do not fabricate):
+- `lessons/AM/AM-06-01.png`: disabled/simulation console showing the timer example’s one-time message.
+- `lessons/BD/BD-01-01.png`: connected Elastic configuration on the training network (no personal information).
+- `lessons/BD/BD-02-01.png`: read-only Boolean widget showing the actual button state.
+- `lessons/RS/RS-02-01.png`: stationary approved distance sensor and test target with a known distance.
+- `lessons/RS/RS-03-01.png`: Elastic distance and validity widgets from the tested sensor.

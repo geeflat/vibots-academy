@@ -140,7 +140,15 @@ window.CURRICULUM = {
       ],
       "title": "See what your robot is doing",
       "goal": "Send live feedback to a dashboard.",
-      "lessons": []
+      "lessons": [
+        "bd-open",
+        "bd-boolean",
+        "bd-number",
+        "bd-labels",
+        "bd-update",
+        "bd-topics"
+      ],
+      "recommendedNext": "rs"
     },
     {
       "id": "am",
@@ -149,7 +157,50 @@ window.CURRICULUM = {
       ],
       "title": "Automate motor movement",
       "goal": "Use timing and code to create repeatable movement.",
-      "lessons": []
+      "lessons": [
+        "am-sequence",
+        "am-for",
+        "am-while",
+        "am-periodic",
+        "am-state",
+        "am-timer",
+        "am-pulse",
+        "am-trigger",
+        "am-phases",
+        "am-repeat",
+        "am-helper"
+      ]
+    },
+    {
+      "id": "rs",
+      "requires": [
+        "bd"
+      ],
+      "title": "Respond to sensors",
+      "goal": "Read a distance sensor, display feedback, and safely limit a motor request.",
+      "lessons": [
+        "rs-distance",
+        "rs-display",
+        "rs-valid",
+        "rs-threshold",
+        "rs-slow",
+        "rs-hysteresis",
+        "rs-motor"
+      ],
+      "recommendedNext": "rd"
+    },
+    {
+      "id": "rd",
+      "requires": [
+        "rs",
+        "td"
+      ],
+      "title": "Use distance feedback while driving",
+      "goal": "Apply the distance-based forward limit to the tank drive while preserving a deliberate reverse escape.",
+      "lessons": [
+        "rd-limit",
+        "rd-reverse"
+      ]
     }
   ],
   "terms": {
@@ -365,6 +416,96 @@ window.CURRICULUM = {
       "name": "Return value",
       "definition": "The result a method gives back to its caller. Its declared return type determines what type of value it can return; void means no value.",
       "lesson": "td-methods"
+    },
+    "loop": {
+      "name": "Loop",
+      "definition": "A block of code repeated while a condition permits it.",
+      "lesson": "am-for",
+      "section": "Trace the counter"
+    },
+    "iteration": {
+      "name": "Iteration",
+      "definition": "One repetition of a loop or recurring task.",
+      "lesson": "am-for",
+      "section": "Trace the counter"
+    },
+    "periodic": {
+      "name": "Periodic method",
+      "definition": "A method called repeatedly by the robot framework at a scheduled interval.",
+      "lesson": "am-periodic",
+      "section": "Use the existing robot loop"
+    },
+    "state": {
+      "name": "State",
+      "definition": "Information remembered by a program to describe what it is doing now.",
+      "lesson": "am-state",
+      "section": "Compare two places to declare a value"
+    },
+    "flag": {
+      "name": "Flag",
+      "definition": "A Boolean variable used to remember a yes/no condition.",
+      "lesson": "am-state",
+      "section": "Use a Boolean flag"
+    },
+    "timer": {
+      "name": "Timer",
+      "definition": "An object used to measure elapsed time; checking it need not block the robot loop.",
+      "lesson": "am-timer",
+      "section": "Start at program startup"
+    },
+    "trigger": {
+      "name": "Trigger",
+      "definition": "An event or condition that starts an action.",
+      "lesson": "am-trigger",
+      "section": "Trace the state"
+    },
+    "topic": {
+      "name": "Topic",
+      "definition": "A named NetworkTables data channel with an associated data type.",
+      "lesson": "bd-boolean",
+      "section": "Create a place for the value"
+    },
+    "publisher": {
+      "name": "Publisher",
+      "definition": "Code that sends values to a NetworkTables topic.",
+      "lesson": "bd-boolean",
+      "section": "Create a place for the value"
+    },
+    "networktables": {
+      "name": "NetworkTables",
+      "definition": "A network protocol and library for sharing named typed data between robot software and other devices.",
+      "lesson": "bd-topics",
+      "section": "Understand how the values travel"
+    },
+    "subscriber": {
+      "name": "Subscriber",
+      "definition": "A program or object receiving values published to a NetworkTables topic.",
+      "lesson": "bd-topics",
+      "section": "Understand how the values travel"
+    },
+    "measurement": {
+      "name": "Measurement",
+      "definition": "A numerical observation of a physical property, with a unit such as meters.",
+      "lesson": "rs-distance",
+      "section": "Recognize the unit"
+    },
+    "stale": {
+      "name": "Stale reading",
+      "definition": "An old measurement that may no longer represent the current situation.",
+      "lesson": "rs-valid",
+      "section": "Distinguish three checks"
+    },
+    "threshold": {
+      "name": "Threshold",
+      "definition": "A value used to decide when behavior should change.",
+      "lesson": "rs-threshold",
+      "section": "Decide what is allowed"
+    },
+    "hysteresis": {
+      "name": "Hysteresis",
+      "definition": "Using distinct transition thresholds so small fluctuations do not repeatedly switch state.",
+      "lesson": "rs-hysteresis",
+      "section": "Choose two thresholds"
     }
   },
   "lessons": [
@@ -4719,6 +4860,3127 @@ window.CURRICULUM = {
           "WPILib DifferentialDrive Java API (2026)",
           "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/drive/DifferentialDrive.html"
         ]
+      ]
+    },
+    {
+      "id": "bd-open",
+      "label": "BD-01",
+      "objective": "bd",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
+          "Elastic (2026 WPILib tool)",
+          "2026 Driver Station"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "gitReminder": [
+        "before",
+        "after"
+      ],
+      "title": "Open Elastic and connect to the robot",
+      "learn": "Distinguish the dashboard, Driver Station and console.",
+      "why": "The robot can tell us what it thinks is happening. Instead of guessing whether a button or sensor works, we can display that information live.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Elastic"
+      ],
+      "recall": [
+        "gs-tools",
+        "mm-connect",
+        "mm-deploy"
+      ],
+      "sections": [
+        {
+          "title": "Recognize the three different displays",
+          "text": "- Driver Station: connects to the robot, selects modes and enables/disables it.\n- Console/log: messages and errors over time.\n- Elastic: customizable display of values sent by the robot.\n\nElastic is for observing data and setup in these lessons, not a replacement for Driver Station or a competition control board."
+        },
+        {
+          "title": "Open the dashboard",
+          "text": "The [official connection guide](https://frc-elastic.gitbook.io/docs/getting-started/connecting-to-your-robot) shows the settings for this version. An empty display is normal until we publish our own data.",
+          "image": "lessons/BD/BD-01-01.png",
+          "caption": "Team training network: connected Elastic settings and connection status.",
+          "steps": [
+            {
+              "text": "Keep the training robot disabled. Connect as in [Connect to the training robot](#mm-connect)."
+            },
+            {
+              "text": "In VS Code, open the WPILib command palette using the logo at the top right (or Ctrl+Shift+P and search WPILib)."
+            },
+            {
+              "text": "Choose Start Tool, then Elastic."
+            },
+            {
+              "text": "Open Elastic settings and choose the approved robot connection option for team 5167. Ask a mentor if the training network uses a different address."
+            },
+            {
+              "text": "Confirm Elastic reports a connection and Driver Station still shows Disabled."
+            }
+          ]
+        },
+        {
+          "title": "Create a separate dashboard practice project",
+          "steps": [
+            {
+              "text": "Create a Java Timed Robot project named DashboardPractice using the assigned legacy WPILib version."
+            },
+            {
+              "text": "Set up Git. Reuse the controller import, declaration and initialization from [Create a controller object](#mc-controller)."
+            },
+            {
+              "text": "Do not add motor calls to this project; this branch will first display values with the robot disabled."
+            }
+          ]
+        }
+      ],
+      "errors": [
+        [
+          "Elastic is disconnected",
+          "Check the approved network and connection settings. The dashboard must connect to the actual robot NetworkTables server. Do not enable just to make widgets appear."
+        ]
+      ],
+      "completion": [
+        "I can distinguish the dashboard from Driver Station.",
+        "I opened Elastic and verified its connection to the training robot."
+      ],
+      "refs": [
+        [
+          "WPILib 2026: Elastic",
+          "https://docs.wpilib.org/en/2026/docs/software/dashboards/elastic.html"
+        ],
+        [
+          "Elastic connection guide",
+          "https://frc-elastic.gitbook.io/docs/getting-started/connecting-to-your-robot"
+        ]
+      ]
+    },
+    {
+      "id": "bd-boolean",
+      "label": "BD-02",
+      "objective": "bd",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
+          "Elastic (2026 WPILib tool)",
+          "2026 Driver Station"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "title": "Display whether a button is held",
+      "learn": "Publish a Boolean value and add a read-only widget.",
+      "why": "We already know how to use a button in our code. Now we can see the value the code is reading, even when the robot is disabled.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Elastic"
+      ],
+      "recall": [
+        "bd-open",
+        "mc-boolean",
+        "mc-controller"
+      ],
+      "sections": [
+        {
+          "title": "Import the dashboard classes",
+          "text": "We will use NetworkTables rather than a season-specific dashboard API. Put these imports with the others.",
+          "code": {
+            "file": "Robot.java · imports",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 2
+              }
+            ],
+            "text": "import edu.wpi.first.networktables.NetworkTableInstance;\nimport edu.wpi.first.networktables.BooleanPublisher;"
+          }
+        },
+        {
+          "title": "Create a place for the value",
+          "text": "A [[topic]] is a named piece of data. A [[publisher]] sends values to it. Put this field in class Robot, outside the methods; it stays alive while the program runs. The topic path will be /Training/AHeld.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 5
+              }
+            ],
+            "text": "private BooleanPublisher aHeld =\n    NetworkTableInstance.getDefault()\n        .getTable(\"Training\")\n        .getBooleanTopic(\"AHeld\")\n        .publish();",
+            "parts": [
+              [
+                "BooleanPublisher",
+                "A publisher that sends only Boolean values."
+              ],
+              [
+                "getTable(\"Training\")",
+                "Groups our training values under one name."
+              ],
+              [
+                "getBooleanTopic(\"AHeld\")",
+                "Names this particular Boolean value."
+              ],
+              [
+                "publish()",
+                "Creates the publisher object."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Send the current button value",
+          "text": "Add this to the existing empty `robotPeriodic()` method (create it once if absent). Unlike teleopPeriodic(), it runs while disabled too. This project has no motor calls.",
+          "code": {
+            "file": "Robot.java · inside robotPeriodic()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 2
+              }
+            ],
+            "text": "aHeld.set(controller.isConnected()\n    && controller.getAButton());",
+            "parts": [
+              [
+                "aHeld.set(...)",
+                "Sends the latest Boolean result to the topic."
+              ],
+              [
+                "&&",
+                "The reading is false if the controller is disconnected."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Add the widget",
+          "text": "Use the [Elastic widget guide](https://frc-elastic.gitbook.io/docs/customizing-your-dashboard/adding-and-customizing-widgets) if you need help finding the widget.",
+          "image": "lessons/BD/BD-02-01.png",
+          "caption": "Read-only AHeld Boolean widget in Elastic on the mentor-approved training robot.",
+          "steps": [
+            {
+              "text": "Build and deploy while disabled."
+            },
+            {
+              "text": "In Elastic choose Add Widget."
+            },
+            {
+              "text": "Expand Training or search for AHeld. Drag the Boolean display to the dashboard."
+            },
+            {
+              "text": "Press and release A. Watch the read-only indicator change."
+            },
+            {
+              "text": "Verify no motors move. Save your dashboard layout if desired."
+            }
+          ]
+        }
+      ],
+      "errors": [
+        [
+          "AHeld does not appear",
+          "Check connection, build/deploy, capitalization, topic path and whether robotPeriodic() is running."
+        ]
+      ],
+      "completion": [
+        "I can explain what a publisher does.",
+        "I can see a Boolean value change in Elastic while disabled."
+      ],
+      "refs": [
+        [
+          "WPILib 2026: publishing and subscribing",
+          "https://docs.wpilib.org/en/2026/docs/software/networktables/publish-and-subscribe.html"
+        ],
+        [
+          "Elastic widget guide",
+          "https://frc-elastic.gitbook.io/docs/customizing-your-dashboard/adding-and-customizing-widgets"
+        ]
+      ]
+    },
+    {
+      "id": "bd-number",
+      "label": "BD-03",
+      "objective": "bd",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
+          "Elastic (2026 WPILib tool)",
+          "2026 Driver Station"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "title": "Display a numeric motor request",
+      "learn": "Publish a double and observe joystick changes.",
+      "why": "A Boolean tells us yes or no. A number can tell us how much power the driver is requesting, or how far away a target is.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Elastic"
+      ],
+      "recall": [
+        "bd-boolean",
+        "mc-proportional",
+        "mc-deadband"
+      ],
+      "sections": [
+        {
+          "title": "Import the numeric publisher",
+          "text": "Add one more import, leaving the existing NetworkTables imports in place.",
+          "code": {
+            "file": "Robot.java · imports",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "import edu.wpi.first.networktables.DoublePublisher;"
+          }
+        },
+        {
+          "title": "Create a numeric topic",
+          "text": "Add this field alongside aHeld.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 5
+              }
+            ],
+            "text": "private DoublePublisher requestedOutput =\n    NetworkTableInstance.getDefault()\n        .getTable(\"Training\")\n        .getDoubleTopic(\"RequestedOutput\")\n        .publish();",
+            "parts": [
+              [
+                "DoublePublisher",
+                "Publishes a numeric double."
+              ],
+              [
+                "RequestedOutput",
+                "A descriptive topic name. The value is a fraction, not a measured speed."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Calculate and publish the request",
+          "text": "Add these lines below the existing aHeld.set(...) call inside robotPeriodic(). No motor receives this value. The disabled-only exercise calculates the output we would ask for.",
+          "code": {
+            "file": "Robot.java · inside robotPeriodic()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 9
+              }
+            ],
+            "text": "double request = 0.0;\nif (controller.isConnected()) {\n    request = controller.getLeftY();\n    if (request >= -0.10 && request <= 0.10) {\n        request = 0.0;\n    }\n    request = request * 0.10;\n}\nrequestedOutput.set(request);",
+            "parts": [
+              [
+                "request",
+                "A local variable that holds this call’s calculated request."
+              ],
+              [
+                "requestedOutput.set(request)",
+                "Publishes the number after applying the deadband and scale."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Watch the number change",
+          "steps": [
+            {
+              "text": "Build and deploy while disabled."
+            },
+            {
+              "text": "In Elastic add the RequestedOutput numeric display from Training."
+            },
+            {
+              "text": "Move the left stick and release it; predict positive, negative and zero values."
+            },
+            {
+              "text": "Rename the widget Requested output (fraction). Check that it never represents actual measured speed."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can publish a double.",
+        "I can change the joystick value and explain the number shown."
+      ],
+      "refs": [
+        [
+          "WPILib 2026: NetworkTables",
+          "https://docs.wpilib.org/en/2026/docs/software/networktables/publish-and-subscribe.html"
+        ]
+      ]
+    },
+    {
+      "id": "bd-labels",
+      "label": "BD-04",
+      "objective": "bd",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
+          "Elastic (2026 WPILib tool)",
+          "2026 Driver Station"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "title": "Make dashboard values understandable",
+      "learn": "Label units and display useful text status.",
+      "why": "When somebody else looks at a dashboard, they should know what the number means without reading the robot code.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Elastic"
+      ],
+      "recall": [
+        "bd-number"
+      ],
+      "sections": [
+        {
+          "title": "Add a text publisher",
+          "text": "Add the import beside BooleanPublisher and DoublePublisher.",
+          "code": {
+            "file": "Robot.java · imports",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "import edu.wpi.first.networktables.StringPublisher;"
+          }
+        },
+        {
+          "title": "Declare the status topic",
+          "text": "Place this field with the other two publishers.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 5
+              }
+            ],
+            "text": "private StringPublisher controllerStatus =\n    NetworkTableInstance.getDefault()\n        .getTable(\"Training\")\n        .getStringTopic(\"ControllerStatus\")\n        .publish();",
+            "parts": [
+              [
+                "StringPublisher",
+                "Publishes text rather than a number or Boolean."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Publish a readable status",
+          "text": "Add this to robotPeriodic() after the previous telemetry.",
+          "code": {
+            "file": "Robot.java · inside robotPeriodic()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 5
+              }
+            ],
+            "text": "if (controller.isConnected()) {\n    controllerStatus.set(\"Connected\");\n} else {\n    controllerStatus.set(\"Disconnected\");\n}"
+          }
+        },
+        {
+          "title": "Organize a small display",
+          "steps": [
+            {
+              "text": "Build and deploy while disabled."
+            },
+            {
+              "text": "Add the ControllerStatus text display in Elastic."
+            },
+            {
+              "text": "Give each widget a descriptive label. Distinguish requested output (fraction), angle (degrees), and distance (meters) when using those measurements in later lessons."
+            },
+            {
+              "text": "With outputs disabled, disconnect and reconnect the USB gamepad at the laptop and observe the controller status. Do not disconnect robot electrical wiring while powered."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can tell a number, Boolean and text display apart.",
+        "I labeled the values so another student can understand them."
+      ]
+    },
+    {
+      "id": "bd-update",
+      "label": "BD-05",
+      "objective": "bd",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
+          "Elastic (2026 WPILib tool)",
+          "2026 Driver Station"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "title": "Keep dashboard data up to date",
+      "learn": "Publish changing values from periodic methods, not just initialization.",
+      "why": "A dashboard is only helpful if the reading represents something recent. A value that looked correct once can become misleading.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Elastic"
+      ],
+      "recall": [
+        "bd-labels",
+        "mm-output"
+      ],
+      "sections": [
+        {
+          "title": "Compare initialization and periodic use",
+          "text": "We created the publishers once as class fields. We update their values inside `robotPeriodic()`, which runs repeatedly (normally around every 20 ms in our TimedRobot setup), including when Disabled.\n\n- Field initialization: create the object once.\n- Periodic code: read the latest input and send a new value.\n- Dashboard: displays data it receives; its refresh rate can differ from the robot cycle."
+        },
+        {
+          "title": "Check a changing value",
+          "text": "A frozen or disconnected display is not evidence that the robot stopped. Driver Station Disable and the physical cutoff remain our safety controls.",
+          "steps": [
+            {
+              "text": "With the robot disabled, move the gamepad and watch AHeld and RequestedOutput."
+            },
+            {
+              "text": "Release all controls and verify the current values return to zero or false."
+            },
+            {
+              "text": "Disconnect the controller from the laptop while disabled; confirm status reports disconnected."
+            },
+            {
+              "text": "Reconnect and test again."
+            }
+          ]
+        },
+        {
+          "title": "Avoid a common error",
+          "text": "If we put `requestedOutput.set(request)` only in initialization, the displayed number would be a snapshot from startup. Keep the calculation and publication together in periodic code. Avoid making a publisher again on each call."
+        }
+      ],
+      "completion": [
+        "I can explain why the publishers are fields and their set calls are periodic.",
+        "I observed changing readings and a disconnect status."
+      ]
+    },
+    {
+      "id": "bd-topics",
+      "label": "BD-06",
+      "objective": "bd",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
+          "Elastic (2026 WPILib tool)",
+          "2026 Driver Station"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "gitReminder": [
+        "before",
+        "after"
+      ],
+      "title": "Find a value in NetworkTables",
+      "learn": "Recognize the topic hierarchy and the difference between publishing and subscribing.",
+      "why": "NetworkTables connects robot code, dashboards and devices. When we add a sensor or a Limelight later, knowing where its values live will help us find them.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Elastic"
+      ],
+      "recall": [
+        "bd-update"
+      ],
+      "sections": [
+        {
+          "title": "Understand how the values travel",
+          "text": "[[networktables]] is a way for programs on connected devices to exchange named values. Our robot publishes a value; Elastic is a [[subscriber]] that receives it. A topic can have multiple subscribers. In this lesson, the dashboard is read-only."
+        },
+        {
+          "title": "Browse the actual names",
+          "steps": [
+            {
+              "text": "Connect Elastic to your disabled training robot."
+            },
+            {
+              "text": "Open Add Widget and expand the Training group."
+            },
+            {
+              "text": "Identify /Training/AHeld, /Training/RequestedOutput and /Training/ControllerStatus."
+            },
+            {
+              "text": "Check the types and compare the names to your Java field setup."
+            },
+            {
+              "text": "If other device topics are present, browse them without editing or publishing values. Ask a mentor or check the device documentation to identify the publisher and units."
+            }
+          ]
+        },
+        {
+          "title": "Add another value",
+          "text": "Try publishing a useful new read-only Boolean, number or text value and giving it a descriptive topic name. Keep motor outputs disabled. Use the same declaration and periodic set pattern that you have already learned.",
+          "hints": [
+            {
+              "title": "Try this hint",
+              "text": "Use the right publisher type for the value. Choose a new name under Training instead of changing the data type of an existing topic."
+            }
+          ]
+        },
+        {
+          "title": "Save your feedback tools",
+          "text": "Save the layout and commit the project. Later lessons reuse this exact approach for distance data. Interactive dashboards that send settings back to the robot are a separate objective; do not use editable widgets as competition controls."
+        }
+      ],
+      "completion": [
+        "I can find a topic and explain its data type and publisher.",
+        "I have a working read-only dashboard with live values and a saved project."
+      ],
+      "refs": [
+        [
+          "WPILib 2026 NetworkTables",
+          "https://docs.wpilib.org/en/2026/docs/software/networktables/publish-and-subscribe.html"
+        ],
+        [
+          "Elastic widgets",
+          "https://frc-elastic.gitbook.io/docs/customizing-your-dashboard/adding-and-customizing-widgets"
+        ]
+      ]
+    },
+    {
+      "id": "am-sequence",
+      "label": "AM-01",
+      "objective": "am",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "Java 17 / WPILib 2026 TimedRobot",
+          "2026 Driver Station"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "gitReminder": [
+        "before",
+        "after"
+      ],
+      "title": "Put instructions in order",
+      "learn": "Recognize that instructions in one method run in sequence.",
+      "why": "To make a motor go forward and then backward, we need to know how Java executes instructions. Writing two motor requests consecutively does not leave time for the first movement.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller"
+      ],
+      "recall": [
+        "mc-else",
+        "mm-anatomy"
+      ],
+      "sections": [
+        {
+          "title": "Create a separate practice project",
+          "steps": [
+            {
+              "text": "Create a new Java Timed Robot project named MotorSequence using your approved 2026 WPILib setup."
+            },
+            {
+              "text": "Set up Git as in Getting started. Keep your controller project unchanged."
+            },
+            {
+              "text": "For the first five lessons, use the empty starter project with no motor calls. Keep the robot disabled; the examples print only."
+            }
+          ]
+        },
+        {
+          "title": "Print three instructions",
+          "text": "Add these three lines inside the existing empty `robotInit()` method (or add the method once inside the Robot class if it is absent). Robot initialization is called once at startup. The console lets us observe order without moving hardware.",
+          "code": {
+            "file": "Robot.java · robotInit()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 6
+              }
+            ],
+            "text": "@Override\npublic void robotInit() {\n    System.out.println(\"Forward\");\n    System.out.println(\"Stop\");\n    System.out.println(\"Backward\");\n}",
+            "parts": [
+              [
+                "System.out.println(...)",
+                "Prints one line of text; the quoted words are labels, not motor instructions."
+              ],
+              [
+                "robotInit()",
+                "Runs once when the robot program starts, not every time you press Enable."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Test without motor movement",
+          "steps": [
+            {
+              "text": "Build and deploy while disabled or run the WPILib desktop simulation. Leave all hardware outputs disabled."
+            },
+            {
+              "text": "Find the three lines in the Driver Station log/console (or the simulation terminal)."
+            },
+            {
+              "text": "Try changing their order. Restart the robot program or simulation to see the messages again."
+            },
+            {
+              "text": "Observe how the messages appear almost together. Three consecutive `motor.set(...)` instructions would also run almost together, not produce three timed movements."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can predict the order of the printed lines.",
+        "I understand why consecutive motor commands do not create a timed sequence."
+      ],
+      "refs": [
+        [
+          "Java control flow",
+          "https://dev.java/learn/language-basics/control-flow-statements/"
+        ]
+      ]
+    },
+    {
+      "id": "am-for",
+      "label": "AM-02",
+      "objective": "am",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "Java 17 / WPILib 2026 TimedRobot",
+          "2026 Driver Station"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "title": "Repeat instructions a fixed number of times",
+      "learn": "Use a finite for loop and a counter.",
+      "why": "Instead of copying the same instruction three times, we can tell Java how many repetitions we want. Later we will count completed actions without blocking the robot.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller"
+      ],
+      "recall": [
+        "am-sequence"
+      ],
+      "sections": [
+        {
+          "title": "Replace repetition with a loop",
+          "text": "Replace the complete contents of the existing `robotInit()` with this finite print-only example. Do not put motor movement inside the loop.",
+          "code": {
+            "file": "Robot.java · inside robotInit()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 3
+              }
+            ],
+            "text": "for (int i = 0; i < 3; i++) {\n    System.out.println(i);\n}",
+            "parts": [
+              [
+                "int i = 0",
+                "Create a whole-number counter starting at zero."
+              ],
+              [
+                "i < 3",
+                "Keep repeating only while this condition is true."
+              ],
+              [
+                "i++",
+                "Add one to i after each repetition."
+              ],
+              [
+                "{ ... }",
+                "The instructions repeated on each iteration."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Trace the counter",
+          "text": "The computer evaluates the condition before each [[iteration]] (one repetition).\n\n- `i = 0` → `true`, print 0.\n- `i = 1` → `true`, print 1.\n- `i = 2` → `true`, print 2.\n- `i = 3` → `false`, finish.\n\nThis is a [[loop]]: a block of instructions repeated according to a condition."
+        },
+        {
+          "title": "Test without motor movement",
+          "steps": [
+            {
+              "text": "Run the print-only program with outputs disabled."
+            },
+            {
+              "text": "Compare the printed numbers to your prediction."
+            },
+            {
+              "text": "Try making it print five numbers. Keep the count small and finite."
+            }
+          ]
+        }
+      ],
+      "errors": [
+        [
+          "The loop never ends",
+          "Stop the simulation or ask a mentor to restart the disabled robot; check whether the counter changes and can reach the stopping condition."
+        ]
+      ],
+      "completion": [
+        "I can explain the starting value, condition and increment.",
+        "I can change the number of repetitions without duplicating instructions."
+      ],
+      "refs": [
+        [
+          "Java control flow",
+          "https://dev.java/learn/language-basics/control-flow-statements/"
+        ]
+      ]
+    },
+    {
+      "id": "am-while",
+      "label": "AM-03",
+      "objective": "am",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "Java 17 / WPILib 2026 TimedRobot",
+          "2026 Driver Station"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "title": "Repeat while a condition is true",
+      "learn": "Use a while loop for a finite, print-only exercise.",
+      "why": "Some actions repeat until a condition changes instead of a predetermined count. We need to understand how that differs from waiting for a driver input.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller"
+      ],
+      "recall": [
+        "am-for",
+        "mc-relational"
+      ],
+      "sections": [
+        {
+          "title": "Use a while loop",
+          "text": "Replace the little print-only loop inside `robotInit()`.",
+          "code": {
+            "file": "Robot.java · inside robotInit()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 5
+              }
+            ],
+            "text": "int remaining = 3;\nwhile (remaining > 0) {\n    System.out.println(remaining);\n    remaining--;\n}",
+            "parts": [
+              [
+                "remaining > 0",
+                "Check before each repetition."
+              ],
+              [
+                "remaining--",
+                "Subtract one, so the loop will eventually finish."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Compare the two loops",
+          "text": "A `for` loop collects the starting value, test and increment into one line. A `while` loop separates them. Both can repeat zero times if the initial condition is false.\n\nDo not use `while (controller.getAButton())` to wait for a button to be released inside a robot method. That could prevent the method from returning."
+        },
+        {
+          "title": "Test without motor movement",
+          "steps": [
+            {
+              "text": "Predict what will print."
+            },
+            {
+              "text": "Run the finite example while disabled."
+            },
+            {
+              "text": "Try a different initial value, including zero. Do not try an infinite loop on a robot."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can predict the while loop behavior.",
+        "I can identify what allows a loop to finish."
+      ],
+      "refs": [
+        [
+          "Java control flow",
+          "https://dev.java/learn/language-basics/control-flow-statements/"
+        ]
+      ]
+    },
+    {
+      "id": "am-periodic",
+      "label": "AM-04",
+      "objective": "am",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "Java 17 / WPILib 2026 TimedRobot",
+          "2026 Driver Station"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "title": "Recognize the robot’s repeating cycle",
+      "learn": "Distinguish one method call from repeated calls of robotPeriodic().",
+      "why": "WPILib already repeats parts of our program. We do not need our own long-running loop to keep checking a controller.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller"
+      ],
+      "recall": [
+        "am-while",
+        "mm-anatomy",
+        "mm-output"
+      ],
+      "sections": [
+        {
+          "title": "Use the existing robot loop",
+          "text": "The default TimedRobot period in this training profile is about 20 milliseconds. `robotPeriodic()` is called in every robot mode, including Disabled. A [[periodic]] method should finish quickly so other robot work can run."
+        },
+        {
+          "title": "Count the calls without flooding the console",
+          "text": "Remove the print-only experiment in `robotInit()`. Add this field inside class Robot, outside all methods. We will use the value across calls.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "private int calls = 0;"
+          }
+        },
+        {
+          "title": "Update once per call",
+          "text": "Replace the empty `robotPeriodic()` method. Keep the rest of the starter project unchanged.",
+          "code": {
+            "file": "Robot.java · robotPeriodic()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 7
+              }
+            ],
+            "text": "@Override\npublic void robotPeriodic() {\n    if (calls < 5) {\n        calls++;\n        System.out.println(calls);\n    }\n}",
+            "parts": [
+              [
+                "calls++",
+                "Add one each time we enter the block."
+              ],
+              [
+                "if (calls < 5)",
+                "Print at most five times, then leave the method promptly on every call."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Test without motor movement",
+          "steps": [
+            {
+              "text": "Run the program with the robot disabled."
+            },
+            {
+              "text": "Observe five messages and then no more."
+            },
+            {
+              "text": "Restart the program and observe the counter begin again."
+            },
+            {
+              "text": "This is not a precise stopwatch: the scheduling period can vary."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can explain why the method runs more than once.",
+        "I can show that each call finishes quickly."
+      ],
+      "refs": [
+        [
+          "WPILib 2026 robot program structure",
+          "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/TimedRobot.html"
+        ]
+      ]
+    },
+    {
+      "id": "am-state",
+      "label": "AM-05",
+      "objective": "am",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "Java 17 / WPILib 2026 TimedRobot",
+          "2026 Driver Station"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "title": "Remember something between calls",
+      "learn": "Distinguish class fields from local variables and recognize stored state.",
+      "why": "A timed sequence needs to remember whether it has begun. A local value created inside each call cannot hold that history.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller"
+      ],
+      "recall": [
+        "am-periodic",
+        "mm-declare"
+      ],
+      "sections": [
+        {
+          "title": "Compare two places to declare a value",
+          "text": "The field `calls` belongs to the Robot object and persists between method calls. A local variable declared inside a method is created again each time that method runs. The information a program remembers about what it is doing is its [[state]]."
+        },
+        {
+          "title": "Predict the local-variable version",
+          "text": "Read this illustration only; do not deploy it, because it would print on every periodic call.",
+          "code": {
+            "file": "Robot.java · illustration only",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 7
+              }
+            ],
+            "text": "public void robotPeriodic() {\n    int calls = 0;\n    if (calls < 5) {\n        calls++;\n        System.out.println(calls);\n    }\n}",
+            "parts": [
+              [
+                "int calls = 0",
+                "Resets the local counter each time the method runs."
+              ],
+              [
+                "calls++",
+                "Always produces 1 in this example, never reaches 5."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Use a Boolean flag",
+          "text": "Keep the previous safe counter example, or remove its printing before trying this separate print-once version. Add this field alongside other fields. A [[flag]] records a yes/no situation.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "private boolean announced = false;"
+          }
+        },
+        {
+          "title": "Remember whether an action happened",
+          "text": "Replace the contents of `robotPeriodic()` with the following; no motor calls.",
+          "code": {
+            "file": "Robot.java · inside robotPeriodic()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 4
+              }
+            ],
+            "text": "if (!announced) {\n    System.out.println(\"Ready\");\n    announced = true;\n}",
+            "parts": [
+              [
+                "!announced",
+                "Only enter while we have not announced."
+              ],
+              [
+                "announced = true",
+                "Remember that the action already happened."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Test without motor movement",
+          "text": "Do not use Thread.sleep(), Timer.delay() or a waiting loop to make robot periodic code take longer. Instead, let each call check the time and remember what happened.",
+          "steps": [
+            {
+              "text": "Run with outputs disabled. Observe one message."
+            },
+            {
+              "text": "Explain what will happen on the next call without writing a new loop."
+            },
+            {
+              "text": "Remove the print-only experiments before the next lesson."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can distinguish a field from a local variable.",
+        "I can explain how a flag prevents a one-time action from repeating."
+      ]
+    },
+    {
+      "id": "am-timer",
+      "label": "AM-06",
+      "objective": "am",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 TimedRobot / XboxController / Timer",
+          "Phoenix 6 TalonFX.set(double)",
+          "2026 Driver Station"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "title": "Measure elapsed time without waiting",
+      "learn": "Create a WPILib Timer and read elapsed seconds.",
+      "why": "A timer can tell us whether a duration has passed, without halting the rest of the program.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller"
+      ],
+      "recall": [
+        "am-state",
+        "mm-import",
+        "mm-init"
+      ],
+      "sections": [
+        {
+          "title": "Add the timer library",
+          "text": "Put this import with the existing imports.",
+          "code": {
+            "file": "Robot.java · imports",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "import edu.wpi.first.wpilibj.Timer;"
+          }
+        },
+        {
+          "title": "Declare and initialize the timer",
+          "text": "Place these fields inside the Robot class, not inside a method. We use field initialization here instead of doing it in the constructor; both prepare objects before normal periodic work.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 2
+              }
+            ],
+            "text": "private Timer timer = new Timer();\nprivate boolean finished = false;",
+            "parts": [
+              [
+                "Timer",
+                "An object that keeps track of elapsed seconds."
+              ],
+              [
+                "finished",
+                "A flag that prevents us from printing repeatedly."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Start at program startup",
+          "text": "Replace the empty contents of `robotInit()` with these lines. The [[timer]] does not block; restart resets elapsed time to zero and starts measuring.",
+          "code": {
+            "file": "Robot.java · inside robotInit()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 2
+              }
+            ],
+            "text": "timer.restart();\nfinished = false;"
+          }
+        },
+        {
+          "title": "Check the timer each cycle",
+          "text": "Replace the contents of `robotPeriodic()` with print-only logic.",
+          "code": {
+            "file": "Robot.java · inside robotPeriodic()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 5
+              }
+            ],
+            "text": "if (!finished && timer.hasElapsed(2.0)) {\n    System.out.println(\"Two seconds passed\");\n    timer.stop();\n    finished = true;\n}",
+            "parts": [
+              [
+                "timer.hasElapsed(2.0)",
+                "Returns true when at least two seconds have passed."
+              ],
+              [
+                "timer.stop()",
+                "Stops accumulating elapsed time; it does not stop a motor."
+              ],
+              [
+                "timer.get()",
+                "Returns elapsed seconds as a double; can be used in calculations."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Test without motor movement",
+          "image": "lessons/AM/AM-06-01.png",
+          "caption": "Disabled or simulation console showing the timer example’s one-time message.",
+          "steps": [
+            {
+              "text": "Run with the robot disabled."
+            },
+            {
+              "text": "Observe the single message after about two seconds."
+            },
+            {
+              "text": "Try making it appear sooner or later. Do not change the robot loop period."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can start a timer and check whether time has elapsed.",
+        "I can explain why we do not need a delay."
+      ],
+      "refs": [
+        [
+          "WPILib 2026 Timer API",
+          "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/Timer.html"
+        ]
+      ]
+    },
+    {
+      "id": "am-pulse",
+      "label": "AM-07",
+      "objective": "am",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 TimedRobot / XboxController / Timer",
+          "Phoenix 6 TalonFX.set(double)",
+          "2026 Driver Station"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "gitReminder": [
+        "before",
+        "after"
+      ],
+      "title": "Run a motor for a limited time",
+      "learn": "Combine a controller, a timer and a flag to limit a motor pulse.",
+      "why": "Our robot can now stop on its own after a duration, while the driver can release A at any time to cancel.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Mentor-approved single-motor training rig with Talon FX"
+      ],
+      "recall": [
+        "am-timer",
+        "mc-else",
+        "mm-deploy",
+        "mm-test"
+      ],
+      "sections": [
+        {
+          "title": "Prepare MotorSequence",
+          "steps": [
+            {
+              "text": "Remove all print-only timer experiments, including startup and periodic printing."
+            },
+            {
+              "text": "Add Phoenix 6 to this project using the approved vendor library procedure."
+            },
+            {
+              "text": "Reuse the motor and controller imports, verified declarations and constructor setup from [Controller Motor Control](#mc-controller) and [Initialize the motor object](#mm-init). Use the names `motor` and `controller`."
+            },
+            {
+              "text": "Keep the robot disabled. Leave other robot modes empty; add the following fields once."
+            }
+          ]
+        },
+        {
+          "title": "Remember whether we may start",
+          "text": "Keep the Timer import and existing timer field; remove the old finished field. Add these fields beside it.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 2
+              }
+            ],
+            "text": "private boolean armed = false;\nprivate boolean running = false;",
+            "parts": [
+              [
+                "armed",
+                "A release has been observed since enable or connection loss; a held button at startup must not start motion."
+              ],
+              [
+                "running",
+                "A pulse has begun and may continue while A is held."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Reset when entering Teleop",
+          "text": "Add this method inside Robot (or replace the empty existing version).",
+          "code": {
+            "file": "Robot.java · teleopInit()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 7
+              }
+            ],
+            "text": "@Override\npublic void teleopInit() {\n    armed = false;\n    running = false;\n    timer.stop();\n    motor.stopMotor();\n}"
+          }
+        },
+        {
+          "title": "Stop when leaving Teleop",
+          "text": "Add or replace the existing `teleopExit()`. The disabled state still comes from Driver Station.",
+          "code": {
+            "file": "Robot.java · teleopExit()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 7
+              }
+            ],
+            "text": "@Override\npublic void teleopExit() {\n    motor.stopMotor();\n    timer.stop();\n    armed = false;\n    running = false;\n}"
+          }
+        },
+        {
+          "title": "Start once and check time",
+          "text": "Replace the existing `teleopPeriodic()`. Use the verified output in place of the example 0.10. A held button at entry cannot start motion.",
+          "code": {
+            "file": "Robot.java · teleopPeriodic()",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 10,
+                "to": 14
+              },
+              {
+                "from": 16,
+                "to": 23
+              }
+            ],
+            "text": "@Override\npublic void teleopPeriodic() {\n    if (!controller.isConnected()) {\n        armed = false;\n        running = false;\n        timer.stop();\n    } else if (!controller.getAButton()) {\n        armed = true;\n        running = false;\n        timer.stop();\n    } else if (armed && !running) {\n        armed = false;\n        running = true;\n        timer.restart();\n    }\n\n    if (running && !timer.hasElapsed(0.5)) {\n        motor.set(0.10);\n    } else {\n        running = false;\n        motor.stopMotor();\n        timer.stop();\n    }\n}",
+            "parts": [
+              [
+                "timer.restart()",
+                "Starts the clock once when a new armed press begins."
+              ],
+              [
+                "running && !timer.hasElapsed(0.5)",
+                "Request output only before the time limit."
+              ],
+              [
+                "armed = false",
+                "Prevents a held button from immediately starting another pulse."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Test the sequence on the bench",
+          "text": "Only test on an approved single-motor rig with no attached moving mechanism. Keep the emergency cutoff accessible. The example 0.10 is not a safe default: your mentor must approve the actual output, current limits, duration, motor direction and code. Disable immediately for unexpected motion; do not approach until motion stops and the rig is safe.",
+          "steps": [
+            {
+              "text": "With the robot disabled, verify the rig is secure, the test area is clear and no loose objects are near moving parts."
+            },
+            {
+              "text": "Confirm the mentor-approved IDs, output/current limits and cutoff. Build and deploy while disabled."
+            },
+            {
+              "text": "With mentor approval, enable Teleop with A released. Press A and hold briefly past the mentor-approved time. Confirm the motor stops even if A stays held. Release A and try a shorter press; it should stop on release. Check that holding A when entering Teleop cannot start motion."
+            },
+            {
+              "text": "Disable. Save and commit the tested code."
+            }
+          ]
+        }
+      ],
+      "errors": [
+        [
+          "The motor repeats the pulse",
+          "Disable. Check that armed is set false on start and only rearmed by an observed release. Never restart the timer inside the running time check."
+        ]
+      ],
+      "completion": [
+        "I can make one bounded motor pulse with an A press.",
+        "I verified release, timeout and Disable stop output requests."
+      ],
+      "refs": [
+        [
+          "WPILib Timer API",
+          "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/Timer.html"
+        ]
+      ]
+    },
+    {
+      "id": "am-trigger",
+      "label": "AM-08",
+      "objective": "am",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 TimedRobot / XboxController / Timer",
+          "Phoenix 6 TalonFX.set(double)",
+          "2026 Driver Station"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "title": "Understand what starts a new action",
+      "learn": "Distinguish button state from a button press and explain why a timer must not keep restarting.",
+      "why": "A held button remains true across many calls. A sequence should start once per deliberate action, not once per loop.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Mentor-approved single-motor training rig with Talon FX"
+      ],
+      "recall": [
+        "am-pulse",
+        "mc-boolean",
+        "am-state"
+      ],
+      "sections": [
+        {
+          "title": "Trace the state",
+          "text": "The previous code already implements a [[trigger]] using two flags: arming on release and starting only once after that release. Trace these observations on paper before testing.",
+          "parts": [
+            [
+              "A released",
+              "armed = true; running = false."
+            ],
+            [
+              "First held call",
+              "armed = false; running = true; timer restarts."
+            ],
+            [
+              "Still held after timeout",
+              "armed = false; running = false; neutral output."
+            ],
+            [
+              "A released again",
+              "armed = true; another pulse is allowed."
+            ]
+          ]
+        },
+        {
+          "title": "Recognize a library shortcut",
+          "text": "WPILib also offers `controller.getAButtonPressed()`, which reports a new press since the last call. It is different from `controller.getAButton()`, which reports whether the button is held. For this training sequence we keep our explicit release-to-arm logic: a new press is not the same as a safe permission to move."
+        },
+        {
+          "title": "Find the mistake",
+          "text": "This is a broken illustration, never deploy it. Predict why the elapsed time cannot normally reach half a second while A is held.",
+          "code": {
+            "file": "Robot.java · illustration only",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 3
+              }
+            ],
+            "text": "if (controller.getAButton()) {\n    timer.restart();\n}"
+          }
+        },
+        {
+          "title": "Test the sequence on the bench",
+          "text": "Only test on an approved single-motor rig with no attached moving mechanism. Keep the emergency cutoff accessible. The example 0.10 is not a safe default: your mentor must approve the actual output, current limits, duration, motor direction and code. Disable immediately for unexpected motion; do not approach until motion stops and the rig is safe.",
+          "steps": [
+            {
+              "text": "With the robot disabled, verify the rig is secure, the test area is clear and no loose objects are near moving parts."
+            },
+            {
+              "text": "Confirm the mentor-approved IDs, output/current limits and cutoff. Build and deploy while disabled."
+            },
+            {
+              "text": "With mentor approval, enable Teleop with A released. Without changing code, try a quick press, a held press, then release and press again. Verify each permitted press starts one pulse and holding past the duration does not restart it."
+            },
+            {
+              "text": "Disable. Save and commit the tested code."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can distinguish a held button from a new press.",
+        "I can explain why moving timer.restart() into every held call breaks timing."
+      ]
+    },
+    {
+      "id": "am-phases",
+      "label": "AM-09",
+      "objective": "am",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 TimedRobot / XboxController / Timer",
+          "Phoenix 6 TalonFX.set(double)",
+          "2026 Driver Station"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "title": "Move forward, pause, then reverse",
+      "learn": "Use elapsed time and an if / else-if chain to choose a phase.",
+      "why": "Instead of adding blocking delays, we can use a single timer to decide which output belongs to each part of a short sequence.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Mentor-approved single-motor training rig with Talon FX"
+      ],
+      "recall": [
+        "am-trigger",
+        "mc-else-if",
+        "mc-relational"
+      ],
+      "sections": [
+        {
+          "title": "Plan the timeline",
+          "text": "Use a mentor-approved duration and output on the unloaded rig. The example is a short sequence, not a measured distance. Positive and negative refer to the verified motor direction.",
+          "parts": [
+            [
+              "0.0 to 0.4 seconds",
+              "Request positive output."
+            ],
+            [
+              "0.4 to 0.8 seconds",
+              "Request neutral; this is a pause, not proof the shaft has stopped."
+            ],
+            [
+              "0.8 to 1.2 seconds",
+              "Request negative output."
+            ],
+            [
+              "1.2 seconds or later",
+              "Request neutral and finish."
+            ]
+          ]
+        },
+        {
+          "title": "Change only the output selection",
+          "text": "Keep the first if/else-if arming block of `teleopPeriodic()` from AM-07. Replace the final if/else output block (from if running && onward) with the following. Verify the mentor has approved reversal, pause, output and duration for this rig.",
+          "code": {
+            "file": "Robot.java · inside teleopPeriodic(), after arming logic",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 12
+              }
+            ],
+            "text": "double elapsed = timer.get();\nif (running && elapsed < 0.4) {\n    motor.set(0.10);\n} else if (running && elapsed < 0.8) {\n    motor.stopMotor();\n} else if (running && elapsed < 1.2) {\n    motor.set(-0.10);\n} else {\n    running = false;\n    motor.stopMotor();\n    timer.stop();\n}",
+            "parts": [
+              [
+                "elapsed",
+                "A snapshot of timer time for this call."
+              ],
+              [
+                "else if",
+                "The first matching condition wins. The second phase therefore starts at 0.4 seconds."
+              ],
+              [
+                "running",
+                "Every movement phase still requires the sequence to be active."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Test the sequence on the bench",
+          "text": "Only test on an approved single-motor rig with no attached moving mechanism. Keep the emergency cutoff accessible. The example 0.10 is not a safe default: your mentor must approve the actual output, current limits, duration, motor direction and code. Disable immediately for unexpected motion; do not approach until motion stops and the rig is safe.",
+          "steps": [
+            {
+              "text": "With the robot disabled, verify the rig is secure, the test area is clear and no loose objects are near moving parts."
+            },
+            {
+              "text": "Confirm the mentor-approved IDs, output/current limits and cutoff. Build and deploy while disabled."
+            },
+            {
+              "text": "With mentor approval, enable Teleop with A released. Hold A through the sequence; observe the positive, neutral and negative requests, then neutral. Release during each phase on separate trials to check cancellation."
+            },
+            {
+              "text": "Disable. Save and commit the tested code."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can explain which phase runs for a given elapsed time.",
+        "I can demonstrate or explain a complete forward/pause/reverse/stop sequence."
+      ]
+    },
+    {
+      "id": "am-repeat",
+      "label": "AM-10",
+      "objective": "am",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 TimedRobot / XboxController / Timer",
+          "Phoenix 6 TalonFX.set(double)",
+          "2026 Driver Station"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "title": "Repeat a timed sequence while the button is held",
+      "learn": "Count completed cycles across periodic calls, with a fixed maximum.",
+      "why": "The same idea as a Java loop can repeat physical actions across many robot calls. The robot must remain responsive to release, disconnect and Disable.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Mentor-approved single-motor training rig with Talon FX"
+      ],
+      "recall": [
+        "am-phases",
+        "am-for",
+        "am-state"
+      ],
+      "sections": [
+        {
+          "title": "Add a cycle counter",
+          "text": "Add a field inside Robot, outside the methods.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "private int cycles = 0;"
+          }
+        },
+        {
+          "title": "Reset the counter at the start",
+          "text": "Inside the existing `else if (armed && !running)` block, add this statement before `timer.restart()`. Do not reset it on every periodic call.",
+          "code": {
+            "file": "Robot.java · inside the new-press branch",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "cycles = 0;"
+          }
+        },
+        {
+          "title": "Repeat with a bound",
+          "text": "Keep the three movement branches from AM-09. Replace the final else block with this new ending, including the extra neutral pause before any repeat. The example finishes after at most three cycles per press.",
+          "code": {
+            "file": "Robot.java · replace final else of output chain",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 15
+              }
+            ],
+            "text": "else if (running && elapsed < 1.6) {\n    motor.stopMotor();\n} else if (running) {\n    motor.stopMotor();\n    cycles++;\n    if (cycles < 3) {\n        timer.restart();\n    } else {\n        running = false;\n        timer.stop();\n    }\n} else {\n    motor.stopMotor();\n    timer.stop();\n}",
+            "parts": [
+              [
+                "cycles++",
+                "Count a completed cycle after its final neutral pause."
+              ],
+              [
+                "cycles < 3",
+                "Continue only while below the approved cap. A release or lost connection clears running before this block."
+              ],
+              [
+                "timer.restart()",
+                "Begin a new cycle without a blocking loop."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Test the sequence on the bench",
+          "text": "Only test on an approved single-motor rig with no attached moving mechanism. Keep the emergency cutoff accessible. The example 0.10 is not a safe default: your mentor must approve the actual output, current limits, duration, motor direction and code. Disable immediately for unexpected motion; do not approach until motion stops and the rig is safe.",
+          "steps": [
+            {
+              "text": "With the robot disabled, verify the rig is secure, the test area is clear and no loose objects are near moving parts."
+            },
+            {
+              "text": "Confirm the mentor-approved IDs, output/current limits and cutoff. Build and deploy while disabled."
+            },
+            {
+              "text": "With mentor approval, enable Teleop with A released. Try holding through one or two cycles, then release. If the mentor approves repeated motion, hold through the three-cycle cap. Observe that it stops at the cap even while held; release is required to start again."
+            },
+            {
+              "text": "Disable. Save and commit the tested code."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can explain the counter and the maximum number of cycles.",
+        "I verified cancellation before enabling any longer action."
+      ]
+    },
+    {
+      "id": "am-helper",
+      "label": "AM-11",
+      "objective": "am",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 TimedRobot / XboxController / Timer",
+          "Phoenix 6 TalonFX.set(double)",
+          "2026 Driver Station"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "gitReminder": [
+        "before",
+        "after"
+      ],
+      "title": "Organize your sequence into methods",
+      "learn": "Reduce repeated stop logic and recognize when a program is getting complicated.",
+      "why": "We have working automation, but flags, timers and repeated instructions add up. Grouping related code into methods makes the program easier to read and change. Command-based programming will later help coordinate many actions.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Mentor-approved single-motor training rig with Talon FX"
+      ],
+      "recall": [
+        "am-repeat",
+        "mm-anatomy"
+      ],
+      "sections": [
+        {
+          "title": "Find repeated instructions",
+          "text": "The disconnect and release branches both clear running and stop the timer; entering and leaving Teleop does similar work. The output branches also request neutral. We can name the operation rather than duplicating its implementation."
+        },
+        {
+          "title": "Add a helper method",
+          "text": "Put this new method inside class Robot, outside every other method. It returns no value; it performs the stop action.",
+          "code": {
+            "file": "Robot.java · new method",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 5
+              }
+            ],
+            "text": "private void endSequence() {\n    running = false;\n    timer.stop();\n    motor.stopMotor();\n}",
+            "parts": [
+              [
+                "void",
+                "No value is returned to the caller."
+              ],
+              [
+                "endSequence()",
+                "A descriptive method name; call it when motion should end."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Replace repeated work",
+          "text": "Leave the final output else branch requesting neutral. A pause within an active sequence is not the same as ending the sequence.",
+          "steps": [
+            {
+              "text": "Replace the running/timer/motor stop instructions in `teleopInit()` and `teleopExit()` with `endSequence();`. Keep `armed = false;`."
+            },
+            {
+              "text": "In the disconnect branch set `armed = false;` and call `endSequence();`."
+            },
+            {
+              "text": "In the release branch set `armed = true;` and call `endSequence();`."
+            },
+            {
+              "text": "In the cycle-cap branch call `endSequence();`. Keep the separate neutral pause branches and the restart logic unchanged."
+            }
+          ]
+        },
+        {
+          "title": "Test the sequence on the bench",
+          "text": "Only test on an approved single-motor rig with no attached moving mechanism. Keep the emergency cutoff accessible. The example 0.10 is not a safe default: your mentor must approve the actual output, current limits, duration, motor direction and code. Disable immediately for unexpected motion; do not approach until motion stops and the rig is safe.",
+          "steps": [
+            {
+              "text": "With the robot disabled, verify the rig is secure, the test area is clear and no loose objects are near moving parts."
+            },
+            {
+              "text": "Confirm the mentor-approved IDs, output/current limits and cutoff. Build and deploy while disabled."
+            },
+            {
+              "text": "With mentor approval, enable Teleop with A released. Repeat the same observations from AM-10. Confirm the refactoring did not change the timeline, release behavior, three-cycle cap or safe mode entry. Try a different mentor-approved cycle count or phase duration if desired."
+            },
+            {
+              "text": "Disable. Save and commit the tested code."
+            }
+          ]
+        },
+        {
+          "title": "Recognize the next problem",
+          "text": "A single motor can be managed this way. Coordinating a drive, elevator and shooter introduces many more conditions. Later, command-based programming gives each action a clearer lifecycle and allows composed sequences. You do not need that framework to complete this objective."
+        }
+      ],
+      "completion": [
+        "I can explain the difference between calling a helper and writing its body.",
+        "I have a bounded, cancellable sequence saved to Git."
+      ]
+    },
+    {
+      "id": "rs-distance",
+      "label": "RS-01",
+      "objective": "rs",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
+          "Elastic (2026 WPILib tool)",
+          "2026 Driver Station",
+          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
+          "Legacy roboRIO CAN bus"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "gitReminder": [
+        "before",
+        "after"
+      ],
+      "title": "Read a distance sensor",
+      "learn": "Identify the physical sensor, initialize its software object and read a distance in meters.",
+      "why": "A robot cannot react to an obstacle until it knows something about the world outside its motors.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Elastic",
+        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)"
+      ],
+      "recall": [
+        "bd-topics",
+        "mm-hardware",
+        "mm-init"
+      ],
+      "sections": [
+        {
+          "title": "Identify the actual sensor",
+          "text": "The example is a CTRE CANrange time-of-flight sensor. It reports distance to an object within its configured field of view. Check with your mentor which model is available before continuing. If your team uses a different distance sensor, use its documentation and have the mentor adapt the reading code; the remaining lessons use meters and a validity flag regardless of vendor."
+        },
+        {
+          "title": "Prepare the sensor-only project",
+          "steps": [
+            {
+              "text": "Create a Java Timed Robot project named DistancePractice and initialize Git. Use approved Phoenix 6 and WPILib 2026 dependencies."
+            },
+            {
+              "text": "Ask the mentor to prepare and verify the stationary sensor, CAN ID, CAN bus, electrical connections and sensor configuration with power disconnected when wiring."
+            },
+            {
+              "text": "Position a flat test object in its field of view. Keep motor outputs disabled. No motor calls are used in this lesson."
+            }
+          ]
+        },
+        {
+          "title": "Import the sensor class",
+          "text": "Add this alongside the other imports.",
+          "code": {
+            "file": "Robot.java · imports",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "import com.ctre.phoenix6.hardware.CANrange;"
+          }
+        },
+        {
+          "title": "Create the sensor object",
+          "text": "Add this field in Robot, outside all methods. The example ID 3 is not a device setting. Replace it with the mentor-verified CAN ID; this constructor is for the legacy roboRIO built-in CAN bus.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "private CANrange range = new CANrange(3);",
+            "parts": [
+              [
+                "CANrange",
+                "Class for this particular physical device."
+              ],
+              [
+                "range",
+                "Our name for the software object."
+              ],
+              [
+                "3",
+                "Example configured device ID, not a distance."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Read the value",
+          "text": "Inside the empty robotPeriodic() method, add these lines. They calculate the value but do not display or use it yet.",
+          "code": {
+            "file": "Robot.java · inside robotPeriodic()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 2
+              }
+            ],
+            "text": "var signal = range.getDistance();\ndouble distanceM = signal.getValueAsDouble();",
+            "parts": [
+              [
+                "var",
+                "Java works out the local variable type from the value on the right. It is still a typed variable."
+              ],
+              [
+                "range.getDistance()",
+                "Returns a status signal containing the latest cached sensor information, refreshed without waiting for a new measurement."
+              ],
+              [
+                "getValueAsDouble()",
+                "Read the numeric value. CANrange reports this signal in meters."
+              ],
+              [
+                "distanceM",
+                "The distance reading, not proof that it is valid."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Recognize the unit",
+          "text": "A [[measurement]] combines a number and unit. One meter equals 100 centimeters. A sensor pointed at a target 40 centimeters away should report approximately 0.40 m under suitable conditions. Range, material, alignment and sensor health affect readings. We will look at the actual value next."
+        }
+      ],
+      "errors": [
+        [
+          "CANrange is not recognized",
+          "Verify the approved Phoenix 6 dependency and correct import. If the hardware is not CANrange, ask your mentor for the matching library."
+        ]
+      ],
+      "completion": [
+        "I identified the sensor, its library and verified device ID.",
+        "My project builds and I can identify the distance reading and unit."
+      ],
+      "refs": [
+        [
+          "Phoenix 6 CANrange API (26.x)",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/core/CoreCANrange.html"
+        ],
+        [
+          "Phoenix 6 measurement health",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/signals/MeasurementHealthValue.html"
+        ]
+      ]
+    },
+    {
+      "id": "rs-display",
+      "label": "RS-02",
+      "objective": "rs",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
+          "Elastic (2026 WPILib tool)",
+          "2026 Driver Station",
+          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
+          "Legacy roboRIO CAN bus"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "title": "Watch the measured distance in Elastic",
+      "learn": "Publish raw sensor data as a numeric topic and test it with a ruler.",
+      "why": "Before asking the motor to respond, we need to see whether the sensor behaves the way we expect.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Elastic",
+        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)"
+      ],
+      "recall": [
+        "rs-distance",
+        "bd-number",
+        "bd-labels"
+      ],
+      "sections": [
+        {
+          "title": "Reuse the numeric publisher",
+          "text": "Add both imports if they are not already present.",
+          "code": {
+            "file": "Robot.java · imports",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 2
+              }
+            ],
+            "text": "import edu.wpi.first.networktables.NetworkTableInstance;\nimport edu.wpi.first.networktables.DoublePublisher;"
+          }
+        },
+        {
+          "title": "Name the distance topic",
+          "text": "Create the publisher as a field. Use the unit in the topic name to avoid confusion.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 5
+              }
+            ],
+            "text": "private DoublePublisher distancePub =\n    NetworkTableInstance.getDefault()\n        .getTable(\"Training\")\n        .getDoubleTopic(\"Distance_m\")\n        .publish();"
+          }
+        },
+        {
+          "title": "Publish the number",
+          "text": "Inside robotPeriodic(), after the two existing sensor-reading lines, add this one line. For now this is a raw diagnostic number, not permission to move.",
+          "code": {
+            "file": "Robot.java · inside robotPeriodic()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "distancePub.set(distanceM);"
+          }
+        },
+        {
+          "title": "Observe known distances",
+          "image": "lessons/RS/RS-02-01.png",
+          "caption": "Actual stationary distance sensor and flat test target positioned at a known distance.",
+          "steps": [
+            {
+              "text": "Build and deploy while disabled. Connect Elastic and add /Training/Distance_m as a read-only numeric widget."
+            },
+            {
+              "text": "With the stationary disabled rig, position a flat non-human test object at two or three mentor-approved distances."
+            },
+            {
+              "text": "Compare the dashboard values to a ruler or tape measure. Move the object within the sensor’s tested field of view."
+            },
+            {
+              "text": "Observe what happens when the target moves out of view; do not treat that reading as a safe clearance."
+            },
+            {
+              "text": "Record any differences in your notes. The next lesson checks whether a number is usable."
+            }
+          ]
+        }
+      ],
+      "errors": [
+        [
+          "The display reads zero or never changes",
+          "Check actual sensor, ID, library, connections, measurement health and field of view with a mentor; keep outputs disabled."
+        ]
+      ],
+      "completion": [
+        "I can see the distance change in meters.",
+        "I compared a reading to a known distance and understand a raw value may be unreliable."
+      ],
+      "refs": [
+        [
+          "Phoenix 6 CANrange API (26.x)",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/core/CoreCANrange.html"
+        ],
+        [
+          "Phoenix 6 measurement health",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/signals/MeasurementHealthValue.html"
+        ]
+      ]
+    },
+    {
+      "id": "rs-valid",
+      "label": "RS-03",
+      "objective": "rs",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
+          "Elastic (2026 WPILib tool)",
+          "2026 Driver Station",
+          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
+          "Legacy roboRIO CAN bus"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "title": "Decide whether a reading can be trusted",
+      "learn": "Use communication status, measurement health and freshness to recognize invalid data.",
+      "why": "A sensor returning a number does not mean the measurement is safe to use. Missing, stale or poor-quality distance must not authorize forward motion.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Elastic",
+        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)"
+      ],
+      "recall": [
+        "rs-display",
+        "mc-boolean",
+        "mc-relational"
+      ],
+      "sections": [
+        {
+          "title": "Distinguish three checks",
+          "text": "- Communication: did the controller receive a usable status signal?\n- Health: does the device consider the measurement good?\n- Freshness: is it recent, and is the sensor still making measurements rather than repeating an old one?\n\nA [[stale]] reading can look perfectly reasonable but no longer describe the current world. We will use a conservative validation helper. You do not need to memorize the vendor-specific methods; focus on the true/false result. Keep all outputs disabled throughout this lesson."
+        },
+        {
+          "title": "Import the helper types",
+          "text": "Add these beside the existing imports. Timer provides the roboRIO clock; the sensor’s measurement clock is a different clock.",
+          "code": {
+            "file": "Robot.java · imports",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 4
+              }
+            ],
+            "text": "import com.ctre.phoenix6.BaseStatusSignal;\nimport com.ctre.phoenix6.signals.MeasurementHealthValue;\nimport edu.wpi.first.wpilibj.Timer;\nimport edu.wpi.first.networktables.BooleanPublisher;"
+          }
+        },
+        {
+          "title": "Remember the most recent measurement",
+          "text": "Add these fields in Robot. The age and range are illustrative; a mentor must validate both against the configured sensor and rig before using them for motion. `Double.NaN` is Java’s special not-a-number value.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 11
+              }
+            ],
+            "text": "private double distanceM = Double.NaN;\nprivate boolean distanceValid = false;\nprivate double lastSample = Double.NaN;\nprivate double sampleChangedAt = Double.NEGATIVE_INFINITY;\nprivate static final double MAX_AGE_S = 0.15;\nprivate static final double MAX_RANGE_M = 1.0;\nprivate BooleanPublisher validPub =\n    NetworkTableInstance.getDefault()\n        .getTable(\"Training\")\n        .getBooleanTopic(\"DistanceValid\")\n        .publish();",
+            "parts": [
+              [
+                "lastSample",
+                "Remembers the sensor’s own measurement-time value across calls."
+              ],
+              [
+                "sampleChangedAt",
+                "Stores the robot-clock time when a different measurement was observed. Negative infinity is a sentinel so startup cannot look fresh."
+              ],
+              [
+                "DistanceValid",
+                "A separate Boolean so the raw numeric value is never mistaken for permission."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Check communication freshness",
+          "text": "Add this helper inside the Robot class and outside all other methods. The library metadata describes when a signal was received. This check alone cannot prove the sensor made a new measurement.",
+          "code": {
+            "file": "Robot.java · new fresh() method",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 6
+              }
+            ],
+            "text": "private boolean fresh(BaseStatusSignal signal) {\n    double age = signal.getTimestamp().getLatency();\n    return signal.getStatus().isOK()\n        && signal.getTimestamp().isValid()\n        && age >= 0.0 && age <= MAX_AGE_S;\n}",
+            "parts": [
+              [
+                "getStatus().isOK()",
+                "Checks the status from the latest refresh."
+              ],
+              [
+                "getLatency()",
+                "Returns the signal timestamp age in seconds."
+              ],
+              [
+                "return",
+                "Gives the combined Boolean back to the caller."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Read and validate the measurement",
+          "text": "Add a new updateDistance() method outside existing methods. This is vendor-specific support code; the important idea is that all checks must pass. Ask your mentor to review it against your actual firmware and update rate.",
+          "code": {
+            "file": "Robot.java · new updateDistance() method",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 8,
+                "to": 14
+              },
+              {
+                "from": 16,
+                "to": 27
+              }
+            ],
+            "text": "private void updateDistance() {\n    var distance = range.getDistance();\n    var health = range.getMeasurementHealth();\n    var measurement = range.getMeasurementTime();\n    double sample = measurement.getValueAsDouble();\n    double now = Timer.getFPGATimestamp();\n\n    distanceM = distance.getValueAsDouble();\n    boolean healthy = fresh(distance) && fresh(health)\n        && fresh(measurement)\n        && health.getValue() == MeasurementHealthValue.Good\n        && Double.isFinite(sample)\n        && Double.isFinite(distanceM)\n        && distanceM > 0.0 && distanceM <= MAX_RANGE_M;\n\n    if (!healthy) {\n        lastSample = Double.NaN;\n        sampleChangedAt = Double.NEGATIVE_INFINITY;\n    } else {\n        if (Double.isFinite(lastSample) && sample != lastSample) {\n            sampleChangedAt = now;\n        }\n        lastSample = sample;\n    }\n\n    distanceValid = healthy\n        && now - sampleChangedAt >= 0.0\n        && now - sampleChangedAt <= MAX_AGE_S;\n}",
+            "parts": [
+              [
+                "measurement",
+                "The sensor’s own most recent measurement timestamp; compare for change, not directly to the roboRIO clock."
+              ],
+              [
+                "healthy",
+                "Checks signal status, health and sensible finite values. Limited or Bad health does not pass."
+              ],
+              [
+                "sample != lastSample",
+                "A change means we observed another measurement, even if the distance itself is unchanged."
+              ],
+              [
+                "distanceValid",
+                "True only with good data and recent observed measurement changes."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Publish both values",
+          "text": "Replace the earlier contents of robotPeriodic() with these lines. This uses the class fields now rather than a new local distanceM.",
+          "code": {
+            "file": "Robot.java · inside robotPeriodic()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 3
+              }
+            ],
+            "text": "updateDistance();\ndistancePub.set(distanceM);\nvalidPub.set(distanceValid);"
+          }
+        },
+        {
+          "title": "Check the invalid cases",
+          "text": "This is a conservative teaching guard, not a safety-rated sensor or guarantee of synchronized samples.",
+          "image": "lessons/RS/RS-03-01.png",
+          "caption": "Elastic showing the measured distance and validity indicator from the approved distance sensor.",
+          "steps": [
+            {
+              "text": "Build and deploy with all outputs disabled. Add DistanceValid to Elastic."
+            },
+            {
+              "text": "With a suitable stationary target, confirm the Boolean becomes true only after new valid measurements arrive."
+            },
+            {
+              "text": "Move the target out of the tested range or field of view and confirm the reading is not treated as valid."
+            },
+            {
+              "text": "With the mentor, test a sensor-communication loss using an approved test procedure or simulation. Never disconnect live CAN or power wiring."
+            },
+            {
+              "text": "Observe the validity flag on loss/recovery. If the status behavior is not reliable, stop here and ask your mentor before proceeding."
+            }
+          ]
+        }
+      ],
+      "errors": [
+        [
+          "MeasurementHealthValue or a method is missing",
+          "Check the actual Phoenix 6 26.x library and CANrange firmware with a mentor. Do not delete validity checks just to make the code build."
+        ],
+        [
+          "The valid flag stays false",
+          "Check status, target, units, timestamp age and measurement time. Do not increase the allowed age/range or bypass health checks without mentor validation."
+        ]
+      ],
+      "completion": [
+        "I can explain why a numeric value alone cannot permit motion.",
+        "The valid flag responds appropriately to good and invalid readings, or I identified a problem for my mentor before proceeding."
+      ],
+      "refs": [
+        [
+          "Phoenix 6 CANrange API (26.x)",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/core/CoreCANrange.html"
+        ],
+        [
+          "Phoenix 6 measurement health",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/signals/MeasurementHealthValue.html"
+        ],
+        [
+          "Phoenix 6 status signal API",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/BaseStatusSignal.html"
+        ]
+      ]
+    },
+    {
+      "id": "rs-threshold",
+      "label": "RS-04",
+      "objective": "rs",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
+          "Elastic (2026 WPILib tool)",
+          "2026 Driver Station",
+          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
+          "Legacy roboRIO CAN bus"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "title": "Stop a motor request at a distance threshold",
+      "learn": "Use a condition to permit or block positive output; test on a stationary rig first.",
+      "why": "We can use a measurement just like a joystick value in an if statement. This time we want the sensor to veto a driver’s request.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Elastic",
+        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)"
+      ],
+      "recall": [
+        "rs-valid",
+        "mc-else",
+        "mc-relational",
+        "mm-test"
+      ],
+      "sections": [
+        {
+          "title": "Decide what is allowed",
+          "text": "A [[threshold]] is a value at which behavior changes. For this exercise, 0.30 m is illustrative, not a safe stopping distance. Choose a verified threshold within the tested range with your mentor."
+        },
+        {
+          "title": "Calculate permission without moving anything",
+          "text": "Add a helper as a separate method inside Robot. It returns a fraction from zero to one. Initially it is either zero or one.",
+          "code": {
+            "file": "Robot.java · new forwardLimit() method",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 6
+              }
+            ],
+            "text": "private double forwardLimit() {\n    if (!distanceValid || distanceM <= 0.30) {\n        return 0.0;\n    }\n    return 1.0;\n}",
+            "parts": [
+              [
+                "!distanceValid",
+                "Invalid readings block forward requests."
+              ],
+              [
+                "distanceM <= 0.30",
+                "At or inside the example stop threshold, allow no forward request."
+              ],
+              [
+                "return 1.0",
+                "At greater valid distances, permit the already approved output limit, not unrestricted power."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Show permission in Elastic",
+          "text": "Add a field like the previous numeric publisher, but use a new topic.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 5
+              }
+            ],
+            "text": "private DoublePublisher forwardLimitPub =\n    NetworkTableInstance.getDefault()\n        .getTable(\"Training\")\n        .getDoubleTopic(\"ForwardLimit_fraction\")\n        .publish();"
+          }
+        },
+        {
+          "title": "Display the calculation",
+          "text": "Append this line to the existing robotPeriodic(), after updating the sensor and publishing distance/validity.",
+          "code": {
+            "file": "Robot.java · inside robotPeriodic()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "forwardLimitPub.set(forwardLimit());"
+          }
+        },
+        {
+          "title": "Verify before enabling any output",
+          "steps": [
+            {
+              "text": "With the robot disabled, deploy and add ForwardLimit_fraction to Elastic."
+            },
+            {
+              "text": "Position the target at a known valid distance above the threshold, then within it."
+            },
+            {
+              "text": "Predict and verify zero or one in each case. Verify invalid means zero."
+            },
+            {
+              "text": "Ask your mentor to check the actual range, threshold and stop behavior. Do not attach these readings to motor motion until the validity exercise succeeds."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can explain how a condition turns distance into permission.",
+        "I verified that close or invalid readings give zero permission with no motor movement."
+      ],
+      "refs": [
+        [
+          "Phoenix 6 CANrange API (26.x)",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/core/CoreCANrange.html"
+        ],
+        [
+          "Phoenix 6 measurement health",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/signals/MeasurementHealthValue.html"
+        ]
+      ]
+    },
+    {
+      "id": "rs-slow",
+      "label": "RS-05",
+      "objective": "rs",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
+          "Elastic (2026 WPILib tool)",
+          "2026 Driver Station",
+          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
+          "Legacy roboRIO CAN bus"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "title": "Reduce the request as the target gets closer",
+      "learn": "Use a proportion between a stop distance and a slow-down distance.",
+      "why": "Stopping suddenly at one distance is less useful than slowing the requested output as an obstacle approaches. We can calculate a number between zero and one.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Elastic",
+        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)"
+      ],
+      "recall": [
+        "rs-threshold",
+        "mc-proportional",
+        "mc-relational"
+      ],
+      "sections": [
+        {
+          "title": "Map distance to an allowed fraction",
+          "text": "For illustration, the stop point is 0.30 m and the slow-down point is 0.70 m. Both need bench verification and do not represent a measured stopping distance. Compare these cases:",
+          "parts": [
+            [
+              "0.30 m or closer",
+              "0.0 — no forward request."
+            ],
+            [
+              "0.50 m",
+              "0.5 — half of the approved request."
+            ],
+            [
+              "0.70 m or farther (valid)",
+              "1.0 — full approved request."
+            ],
+            [
+              "Invalid",
+              "0.0 — no forward request."
+            ]
+          ]
+        },
+        {
+          "title": "Replace the helper",
+          "text": "Replace the complete forwardLimit() method. Within the transition region the calculation divides the distance above the stop point by the width of the region.",
+          "code": {
+            "file": "Robot.java · forwardLimit()",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 6,
+                "to": 8
+              }
+            ],
+            "text": "private double forwardLimit() {\n    if (!distanceValid || distanceM <= 0.30) {\n        return 0.0;\n    } else if (distanceM >= 0.70) {\n        return 1.0;\n    } else {\n        return (distanceM - 0.30) / (0.70 - 0.30);\n    }\n}",
+            "parts": [
+              [
+                "distanceM - 0.30",
+                "Distance above the stop point."
+              ],
+              [
+                "0.70 - 0.30",
+                "Width of the slow-down region."
+              ],
+              [
+                "return",
+                "The resulting fraction limits a requested output, not actual speed."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Predict and observe",
+          "steps": [
+            {
+              "text": "Keep outputs disabled and build/deploy."
+            },
+            {
+              "text": "In Elastic compare distance, validity and the allowed fraction as you move the object."
+            },
+            {
+              "text": "Try predicting the fraction for another known distance. Check the example math on paper."
+            },
+            {
+              "text": "With mentor approval, try changing the slow-down point, keeping it greater than the stop point and inside the validated range."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can explain how the fraction is calculated.",
+        "I observed a gradual change in the allowed fraction and zero on invalid/close data."
+      ]
+    },
+    {
+      "id": "rs-hysteresis",
+      "label": "RS-06",
+      "objective": "rs",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
+          "Elastic (2026 WPILib tool)",
+          "2026 Driver Station",
+          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
+          "Legacy roboRIO CAN bus"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "title": "Keep a noisy reading from repeatedly restarting motion",
+      "learn": "Use a remembered blocked flag and separate stop and release thresholds.",
+      "why": "Real readings fluctuate. If the reading bounces above and below the stop point, an output could repeatedly start and stop. We can remember that the robot is blocked until clearance is larger.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Elastic",
+        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)"
+      ],
+      "recall": [
+        "rs-slow",
+        "rs-valid",
+        "mc-boolean"
+      ],
+      "sections": [
+        {
+          "title": "Choose two thresholds",
+          "text": "[[hysteresis]] means using different thresholds depending on the current state. Our example blocks at 0.30 m and clears at 0.35 m. Within that gap, the previous state decides. These values are illustrative; the mentor must determine actual thresholds."
+        },
+        {
+          "title": "Remember the blocked state",
+          "text": "Add a Boolean field inside the Robot class. It starts blocked, so the first unknown reading cannot authorize movement.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "private boolean blocked = true;"
+          }
+        },
+        {
+          "title": "Update the flag before calculating the limit",
+          "text": "Add this method outside other methods. It updates one decision each time the robot reads the sensor.",
+          "code": {
+            "file": "Robot.java · new updateBlocked() method",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 7
+              }
+            ],
+            "text": "private void updateBlocked() {\n    if (!distanceValid || distanceM <= 0.30) {\n        blocked = true;\n    } else if (distanceM >= 0.35) {\n        blocked = false;\n    }\n}",
+            "parts": [
+              [
+                "blocked = true",
+                "Bad data or a close obstacle blocks forward motion."
+              ],
+              [
+                "blocked = false",
+                "Only a valid reading above the release threshold clears the flag."
+              ],
+              [
+                "No final else",
+                "Between the two thresholds, retain the previous value."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Use the flag in the existing limit",
+          "text": "In forwardLimit(), replace the first if condition with the following while keeping the rest of the method unchanged.",
+          "code": {
+            "file": "Robot.java · first line of forwardLimit() body",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "if (blocked || !distanceValid || distanceM <= 0.30) {"
+          }
+        },
+        {
+          "title": "Call the new method in order",
+          "text": "Inside robotPeriodic(), add updateBlocked() immediately after updateDistance(), before publishing ForwardLimit_fraction.",
+          "code": {
+            "file": "Robot.java · inside robotPeriodic()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 2,
+                "to": 2
+              }
+            ],
+            "text": "updateDistance();\nupdateBlocked();\ndistancePub.set(distanceM);\nvalidPub.set(distanceValid);\nforwardLimitPub.set(forwardLimit());"
+          }
+        },
+        {
+          "title": "Test the remembered state",
+          "text": "This is not a braking or collision-prevention guarantee.",
+          "steps": [
+            {
+              "text": "With outputs disabled, use a suitable test object and observe the dashboard."
+            },
+            {
+              "text": "Approach the stop threshold until the fraction is zero."
+            },
+            {
+              "text": "Move slightly back into the gap; predict whether the fraction remains zero."
+            },
+            {
+              "text": "Move above the release threshold. Record how the displayed fraction changes."
+            },
+            {
+              "text": "Retest invalid data. The blocked flag must remain conservative."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can explain why one threshold is not always enough.",
+        "I observed or traced the blocked state, including invalid data and the hysteresis gap."
+      ]
+    },
+    {
+      "id": "rs-motor",
+      "label": "RS-07",
+      "objective": "rs",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
+          "Elastic (2026 WPILib tool)",
+          "2026 Driver Station",
+          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
+          "Legacy roboRIO CAN bus",
+          "Phoenix 6 TalonFX"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "gitReminder": [
+        "before",
+        "after"
+      ],
+      "title": "Let the sensor limit a motor request",
+      "learn": "Combine the driver’s button request with the allowed fraction.",
+      "why": "We have developed the decision on a disabled rig first. Now we can apply it to an actual motor, with the operator still in control.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Elastic",
+        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)",
+        "Mentor-approved unloaded Talon FX motor training rig"
+      ],
+      "recall": [
+        "rs-hysteresis",
+        "rs-slow",
+        "mc-else",
+        "mm-init",
+        "mm-test"
+      ],
+      "sections": [
+        {
+          "title": "Prepare the motor and controller",
+          "steps": [
+            {
+              "text": "Keep the robot disabled. Ask a mentor to confirm the sensor guard tests passed, the actual stop/release/slow distances, and hardware approvals."
+            },
+            {
+              "text": "Add the motor and controller imports, fields and constructor setup from MC (names motor and controller). Use the verified IDs and assigned USB slot."
+            },
+            {
+              "text": "Keep the CANrange fields and helpers; use only the mentor-approved output. The example 0.10 is not a safe default."
+            }
+          ]
+        },
+        {
+          "title": "Remember release-to-arm",
+          "text": "Add this field in Robot. A release after enable, disconnect or an invalid/blocked reading is required before the next motor action.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "private boolean motorArmed = false;"
+          }
+        },
+        {
+          "title": "Reset on entry",
+          "text": "Add or replace teleopInit().",
+          "code": {
+            "file": "Robot.java · teleopInit()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 6
+              }
+            ],
+            "text": "@Override\npublic void teleopInit() {\n    motorArmed = false;\n    blocked = true;\n    motor.stopMotor();\n}"
+          }
+        },
+        {
+          "title": "Clear output on exit",
+          "text": "Add or replace teleopExit().",
+          "code": {
+            "file": "Robot.java · teleopExit()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 5
+              }
+            ],
+            "text": "@Override\npublic void teleopExit() {\n    motorArmed = false;\n    motor.stopMotor();\n}"
+          }
+        },
+        {
+          "title": "Combine request with permission",
+          "text": "Add or replace teleopPeriodic(). Update the sensor before making the motor decision; robotPeriodic() continues to update and show the diagnostic fields while disabled as before. Calling update again here is deliberate so the decision does not rely on the preceding dashboard cycle.",
+          "code": {
+            "file": "Robot.java · teleopPeriodic()",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 6,
+                "to": 15
+              }
+            ],
+            "text": "@Override\npublic void teleopPeriodic() {\n    updateDistance();\n    updateBlocked();\n    double limit = forwardLimit();\n\n    if (!controller.isConnected() || limit <= 0.0) {\n        motorArmed = false;\n        motor.stopMotor();\n    } else if (!controller.getAButton()) {\n        motorArmed = true;\n        motor.stopMotor();\n    } else if (motorArmed) {\n        motor.set(0.10 * limit);\n    } else {\n        motor.stopMotor();\n    }\n}",
+            "parts": [
+              [
+                "0.10 * limit",
+                "The approved maximum multiplied by the distance-based fraction."
+              ],
+              [
+                "motorArmed",
+                "Requires an observed release while movement is permitted. After an obstacle clears, holding A alone cannot restart the motor."
+              ],
+              [
+                "stopMotor()",
+                "Requests neutral in every other case."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Test safely on the stationary rig",
+          "text": "Motor motion is optional until all hardware checks pass. Only use a mentor-approved securely mounted unloaded motor, clear area, verified measured limits and accessible cutoff. Keep hands, clothing and loose objects clear. Do not stand in the sensor’s path as the test obstacle.\n\nIf no suitable sensor is available, build and discuss the behavior with the mentor using the disabled dashboard tests; mark actual hardware validation pending.",
+          "steps": [
+            {
+              "text": "Keep disabled while building and deploying; have a mentor inspect the code and verify the validated distances and output/current limits."
+            },
+            {
+              "text": "With the flat test target at a known valid distance and A released, enable Teleop briefly under supervision."
+            },
+            {
+              "text": "Hold A while the mentor positions the target using a safe setup away from moving parts. Observe slower requests and neutral at the threshold."
+            },
+            {
+              "text": "Confirm releasing A stops requests. Confirm after a blocked reading, clearing the target while A remains held does not restart the motor. Release A before starting again."
+            },
+            {
+              "text": "Disable immediately on unexpected behavior and at the end. Do not approach until motion stops and the rig is safe."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can explain requested output versus allowed output.",
+        "I can demonstrate the stopped/slowed request behavior on an approved rig or explain it with the disabled dashboard, with hardware testing still pending if unavailable."
+      ]
+    },
+    {
+      "id": "rd-limit",
+      "label": "RD-01",
+      "objective": "rd",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
+          "Elastic (2026 WPILib tool)",
+          "2026 Driver Station",
+          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
+          "Legacy roboRIO CAN bus",
+          "Phoenix 6 TalonFX"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "gitReminder": [
+        "before",
+        "after"
+      ],
+      "title": "Use distance feedback in a tank-drive project",
+      "learn": "Reuse the sensor reader and conditionally limit forward and turn requests.",
+      "why": "The stationary motor project already calculates permission. Now we can add that same logic to a drivetrain without rewriting the drive calculations.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Elastic",
+        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)",
+        "Mentor-approved tank chassis secured on rated supports, wheels clear of floor"
+      ],
+      "recall": [
+        "rs-motor",
+        "td-methods",
+        "td-inversion"
+      ],
+      "sections": [
+        {
+          "title": "Combine the two working examples",
+          "steps": [
+            {
+              "text": "Create a new practice copy of the tested TankDrive project; do not change the competition program or the original practice project."
+            },
+            {
+              "text": "With the robot disabled, copy the sensor-specific imports, fields and updateDistance(), fresh(), updateBlocked() and forwardLimit() helpers from DistancePractice. Do not copy the single motor, controller, motorArmed or single-motor Teleop methods. Keep your existing drive() and centered() helpers and verified motor IDs."
+            },
+            {
+              "text": "Copy the sensor telemetry publishers and robotPeriodic() calls from DistancePractice; do not create duplicate publishers or methods."
+            },
+            {
+              "text": "Ask your mentor to verify safe sensor mounting, front direction and field of view. The sensor must be on the stationary supported chassis. Confirm the sensor measurement and validity on Elastic before enabling any motor."
+            }
+          ]
+        },
+        {
+          "title": "Start with forward-only assistance",
+          "text": "For this first demonstration, permit straight movement only. Do not turn or reverse yet. Use the existing centered() helper and drive() helper. The direction of the reverse escape comes next."
+        },
+        {
+          "title": "Require centered controls after mode entry",
+          "text": "Add a new field next to other fields.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "private boolean driveArmed = false;"
+          }
+        },
+        {
+          "title": "Reset the permission on Teleop entry",
+          "text": "Add or replace teleopInit(). Keep the existing teleopExit() neutral requests for both motors; also set driveArmed = false there.",
+          "code": {
+            "file": "Robot.java · teleopInit()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 7
+              }
+            ],
+            "text": "@Override\npublic void teleopInit() {\n    driveArmed = false;\n    blocked = true;\n    leftMotor.stopMotor();\n    rightMotor.stopMotor();\n}"
+          }
+        },
+        {
+          "title": "Limit forward before driving",
+          "text": "Replace teleopPeriodic(), leaving the existing drive() calculation and limits unchanged. Use the updated sensor values before deciding.",
+          "code": {
+            "file": "Robot.java · teleopPeriodic()",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 22
+              }
+            ],
+            "text": "@Override\npublic void teleopPeriodic() {\n    updateDistance();\n    updateBlocked();\n    double limit = forwardLimit();\n\n    if (!controller.isConnected() || limit <= 0.0) {\n        driveArmed = false;\n        drive(0.0, 0.0);\n    } else {\n        double forward = centered(-controller.getLeftY());\n        double turn = centered(controller.getLeftX());\n        if (forward == 0.0 && turn == 0.0) {\n            driveArmed = true;\n        }\n        if (driveArmed) {\n            drive(Math.max(0.0, forward) * limit, 0.0);\n        } else {\n            drive(0.0, 0.0);\n        }\n    }\n}",
+            "parts": [
+              [
+                "Math.max(0.0, forward)",
+                "For now ignores negative values. Positive is robot-forward after verified motor inversion."
+              ],
+              [
+                "limit",
+                "Scales down forward intent. The existing drive helper also shapes it and applies the motor-output ceiling."
+              ],
+              [
+                "drive(..., 0.0)",
+                "Requests no turn; avoids driving one wheel forward while the obstacle blocks motion."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Test on supports only",
+          "text": "Keep the chassis secured on suitable rated supports with all wheels clear of the floor. Use a flat test target, never a person. Confirm the validated distance limits, hardware cutoff, current and output limits, wheel direction and clear test area with a mentor. Do not test this lesson on the floor.",
+          "steps": [
+            {
+              "text": "Build and deploy while disabled."
+            },
+            {
+              "text": "Confirm the dashboard shows valid measurements and the correct forward-limit response."
+            },
+            {
+              "text": "With sticks centered, enable briefly under mentor supervision. Try a forward request at valid distance, then while the mentor safely positions the target in the slow/stop regions."
+            },
+            {
+              "text": "Confirm both sides request zero at close or invalid reading, and clearing the target while the stick is held does not restart movement."
+            },
+            {
+              "text": "Disable and save your progress."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I integrated the sensor functions without replacing the existing drive math.",
+        "I verified or explained straight-forward requests and stop behavior on the supported chassis."
+      ]
+    },
+    {
+      "id": "rd-reverse",
+      "label": "RD-02",
+      "objective": "rd",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
+          "Elastic (2026 WPILib tool)",
+          "2026 Driver Station",
+          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
+          "Legacy roboRIO CAN bus",
+          "Phoenix 6 TalonFX"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; bench-validation-pending"
+      },
+      "gitReminder": [
+        "before",
+        "after"
+      ],
+      "title": "Allow a deliberate reverse escape",
+      "learn": "Preserve a limited reverse request when valid front data shows an obstacle; recognize direction and turn limitations.",
+      "why": "A robot that stops when it approaches an obstacle should be able to back away deliberately. A front-facing sensor cannot guarantee the path behind or to the side is clear.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Elastic",
+        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)",
+        "Mentor-approved tank chassis secured on rated supports, wheels clear of floor"
+      ],
+      "recall": [
+        "rd-limit",
+        "td-arcade",
+        "rs-hysteresis"
+      ],
+      "sections": [
+        {
+          "title": "Choose the priorities",
+          "text": "- Disconnected controller or invalid front data: no movement; center controls after recovery.\n- Valid front data and close obstacle: no forward movement or turning, allow an approved slow reverse only after a deliberate centered-stick rearm.\n- Valid reading outside the close region: scale positive forward movement. Suppress turning anywhere inside the slow-down region so a turn cannot defeat the forward limit.\n- Reverse is limited, but a front sensor cannot check the rear. Driver and mentor must verify clearance.\n\nAfter this training example, more advanced systems will handle geometry, side coverage, acceleration and different mechanisms. This is assistance, not guaranteed collision prevention."
+        },
+        {
+          "title": "Remember forward permission separately",
+          "text": "Add a field. This lets us require a centered driver request before restarting forward after a stop, while still allowing a deliberate reverse escape. In teleopInit() and teleopExit(), set forwardArmed = false next to driveArmed = false.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "private boolean forwardArmed = false;"
+          }
+        },
+        {
+          "title": "Choose a request based on direction",
+          "text": "Replace teleopPeriodic() with this version. The reverse cap 0.25 is a fraction of the existing approved drive request; it is illustrative, not a safe default.",
+          "code": {
+            "file": "Robot.java · teleopPeriodic()",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 23,
+                "to": 31
+              }
+            ],
+            "text": "@Override\npublic void teleopPeriodic() {\n    updateDistance();\n    updateBlocked();\n    double limit = forwardLimit();\n\n    if (!controller.isConnected() || !distanceValid) {\n        driveArmed = false;\n        forwardArmed = false;\n        drive(0.0, 0.0);\n        return;\n    }\n\n    double forward = centered(-controller.getLeftY());\n    double turn = centered(controller.getLeftX());\n    if (forward == 0.0 && turn == 0.0) {\n        driveArmed = true;\n        forwardArmed = limit > 0.0;\n    }\n    if (limit <= 0.0) {\n        forwardArmed = false;\n        if (forward > 0.0 || turn != 0.0) {\n            driveArmed = false;\n        }\n    }\n\n    if (!driveArmed) {\n        drive(0.0, 0.0);\n    } else if (forward < 0.0) {\n        drive(Math.max(-0.25, forward), 0.0);\n    } else if (forwardArmed && limit > 0.0) {\n        if (limit < 1.0) {\n            turn = 0.0;\n        }\n        drive(forward * limit, turn);\n    } else {\n        drive(0.0, 0.0);\n    }\n}",
+            "parts": [
+              [
+                "return;",
+                "Ends this call early after neutral output when controller or sensor data is invalid."
+              ],
+              [
+                "Math.max(-0.25, forward)",
+                "Choose the less-negative request; limits reverse intent rather than allowing the full range."
+              ],
+              [
+                "if (limit < 1.0)",
+                "Suppress turning when the available forward fraction is below one."
+              ],
+              [
+                "forwardArmed",
+                "Requires a centered input while forward is permitted before restarting after a full stop. A blocked forward or turn request also clears driveArmed; center before trying reverse."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Predict then test on supports",
+          "text": "Keep the supported-chassis checks from RD-01. Use a non-human test object and no floor travel in this lesson.\n\nA real floor demonstration is optional and requires a separate mentor-approved procedure, clearance and physical stop capability. No student or bystander is a test target.",
+          "steps": [
+            {
+              "text": "Build and deploy disabled with mentor approval. Verify range, stop/release distances, output limits and rear/side clearance assumptions."
+            },
+            {
+              "text": "With centered controls, enable briefly. Confirm forward is reduced/stopped with the near target and turning is suppressed."
+            },
+            {
+              "text": "Center controls and gently request reverse. Check both sides move in reverse, not turn. Center again."
+            },
+            {
+              "text": "Clear the target. Verify a held forward stick cannot restart forward after the stop until centered."
+            },
+            {
+              "text": "Confirm invalid sensor data or controller disconnect results in neutral, using an approved non-live-wiring test or simulation."
+            },
+            {
+              "text": "Disable and commit the version."
+            }
+          ]
+        },
+        {
+          "title": "Where this takes us",
+          "text": "You have combined a physical sensor, live telemetry, Boolean conditions and drivetrain control. The same pattern is useful for mechanisms: read a sensor, decide which movements are allowed, and apply the decision to a driver or automatic request."
+        }
+      ],
+      "completion": [
+        "I can explain why forward and reverse are handled differently.",
+        "I demonstrated or traced all close/clear/invalid cases and saved the assisted-drive project."
       ]
     }
   ]
