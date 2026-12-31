@@ -1482,15 +1482,15 @@ window.CURRICULUM = {
       ],
       "errors": [
         [
-          "';' expected",
+          "`';' expected`",
           "Check whether you included the semicolon. Sometimes the missing semicolon is on the preceding line."
         ],
         [
-          "Cannot find symbol",
+          "`Cannot find symbol`",
           "Check the name, capitalization, TalonFX import and library availability."
         ],
         [
-          "Illegal start of expression",
+          "`Illegal start of expression`",
           "Check whether this declaration is in the right part of the program and if the surrounding curly brackets are matched."
         ]
       ],
@@ -1555,7 +1555,7 @@ window.CURRICULUM = {
             "parts": [
               [
                 "motor",
-                "The variable we declared in the previous lesson."
+                "The name of the motor variable we declared in the previous lesson."
               ],
               [
                 "=",
@@ -1655,7 +1655,7 @@ window.CURRICULUM = {
             "parts": [
               [
                 "motor",
-                "The object reference we initialized with the hardware's ID."
+                "The name of the variable referring to the motor controller object we initialized with its hardware ID."
               ],
               [
                 ".",
@@ -1663,7 +1663,7 @@ window.CURRICULUM = {
               ],
               [
                 "set",
-                "A [[method]] supplied by the motor controller library that requests an output."
+                "The name of a [[method]] supplied by the motor controller library that requests an output."
               ],
               [
                 "(0.10)",
@@ -1723,15 +1723,15 @@ window.CURRICULUM = {
       ],
       "errors": [
         [
-          "Illegal start of expression",
+          "`Illegal start of expression`",
           "Check the curly brackets around the existing method. Do not paste one whole method inside another method."
         ],
         [
-          "Method teleopPeriodic() is already defined",
+          "`Method teleopPeriodic() is already defined`",
           "You added a second copy of a method. Keep the existing method and insert the requested line inside it."
         ],
         [
-          "Cannot find symbol: set or stopMotor",
+          "`Cannot find symbol: set or stopMotor`",
           "Check the TalonFX type, import, library version and spelling."
         ]
       ],
@@ -2350,15 +2350,15 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Start from a working project",
-          "text": "Use a separate Java practice project, not the competition code. Build on the laptop only; do not deploy. First build the unchanged Java template and confirm BUILD SUCCESSFUL."
+          "text": "Use a separate Java practice project, not the competition code. Build on the laptop only; do not deploy. First build the unchanged Java template and confirm `BUILD SUCCESSFUL`."
         },
         {
           "title": "Introduce one small error",
-          "text": "Open Robot.java. Find a non-comment line beginning with import and ending in a semicolon. Remove just that semicolon and save. An import makes a class from another package easier to refer to; the semicolon ends the instruction."
+          "text": "Open `Robot.java`. Find a non-comment line beginning with `import` and ending in a semicolon. Remove just that semicolon and save. An import makes a class from another package easier to refer to; the semicolon ends the instruction."
         },
         {
           "title": "Read the first useful error",
-          "text": "Run Build Robot Code. In the terminal, look above BUILD FAILED for a filename, line number and explanation. VS Code may underline the problem and show it in Problems. An error such as ';' expected may point at or just after the missing character. Restore the semicolon, save and build again."
+          "text": "Run Build Robot Code. In the terminal, look above `BUILD FAILED` for a filename, line number and explanation. VS Code may underline the problem and show it in Problems. An error such as `';' expected` may point at or just after the missing character. Restore the semicolon, save and build again."
         }
       ],
       "errors": [
@@ -2511,7 +2511,7 @@ window.CURRICULUM = {
       ],
       "errors": [
         [
-          "Cannot find symbol",
+          "`Cannot find symbol`",
           "Check spelling, letter case, imports and the declaration's location."
         ]
       ],
@@ -2780,7 +2780,7 @@ window.CURRICULUM = {
           "parts": [
             [
               "controller",
-              "The object we initialized in MC-02."
+              "The name of the variable referring to the controller object we initialized in MC-02."
             ],
             [
               "getAButton()",
@@ -3361,7 +3361,7 @@ window.CURRICULUM = {
       ],
       "errors": [
         [
-          "Incompatible types or boolean expected",
+          "`Incompatible types or boolean expected`",
           "Check that you compare the numeric value with a threshold; Java needs a Boolean inside if."
         ]
       ],
@@ -3670,7 +3670,7 @@ window.CURRICULUM = {
             "parts": [
               [
                 "announced",
-                "A [[flag]] that remembers whether the message has already appeared."
+                "The name of our Boolean field. We use this field as a [[flag]] to remember whether the message has already appeared."
               ],
               [
                 "false",
@@ -3710,7 +3710,29 @@ window.CURRICULUM = {
         },
         {
           "title": "Follow the next few calls",
-          "text": "- First call: `announced` is `false`. Print the message and set it to `true`.\n- Second call: `!announced` is `false`. Skip the block.\n- Later calls: the flag is still `true`. Nothing prints.\n\nIf we declared and initialized `boolean announced = false;` inside robotPeriodic() before the condition instead, it would reset to `false` on every call. The message would repeat. Read that example; do not run the repeating-print version on the robot."
+          "text": "- First call: `announced` is `false`. Print the message and set it to `true`.\n- Second call: `!announced` is `false`. Skip the block.\n- Later calls: the flag is still `true`. Nothing prints."
+        },
+        {
+          "title": "Compare with a local variable",
+          "text": "**Illustration only — do not add the following code to your project.** Keep the working `announced` field and `robotPeriodic()` method from the earlier steps.\n\nIn the illustration below, `announced` is declared inside `robotPeriodic()` instead of being a class field. Java would initialize the local variable to `false` every time `robotPeriodic()` runs, so the message would print on every call.",
+          "code": {
+            "file": "Illustration only — do not add to Robot.java",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 3,
+                "to": 3
+              }
+            ],
+            "highlightLabel": "The local declaration resets the value on every call.",
+            "text": "@Override\npublic void robotPeriodic() {\n    boolean announced = false;\n    if (!announced) {\n        System.out.println(\"Robot program ready\");\n        announced = true;\n    }\n}",
+            "parts": [
+              [
+                "boolean announced = false;",
+                "This local declaration would reset the variable each time the method runs. The working version declared `announced` as a field instead."
+              ]
+            ]
+          }
         },
         {
           "title": "Check the result and clean up",
@@ -3722,7 +3744,7 @@ window.CURRICULUM = {
               "text": "If a robot is unavailable, trace the calls with your mentor instead."
             },
             {
-              "text": "Remove the four print-test lines and the temporary `announced` field. Leave any existing unrelated code and the motor control unchanged."
+              "text": "Remove the four print-test lines added in Print only once and the temporary `announced` field added in Add a field to remember a message. Leave any existing unrelated code and the motor control unchanged."
             },
             {
               "text": "Build again."
@@ -3732,7 +3754,7 @@ window.CURRICULUM = {
       ],
       "errors": [
         [
-          "Cannot find symbol: announced",
+          "`Cannot find symbol: announced`",
           "Check the spelling and that the field is inside Robot, outside all methods. See [Put code in the right place](#dbg-scope) for optional debugging practice."
         ]
       ],
@@ -3850,14 +3872,14 @@ window.CURRICULUM = {
               "text": "Explain which one decides when the motor should move, and which one limits the output."
             },
             {
-              "text": "Save and build with Driver Station Disabled. Build only; we'll test the completed refactoring later."
+              "text": "Save and build with Driver Station Disabled. **Build only — do not deploy or enable the robot.** We will test the completed refactoring in OC-04."
             }
           ]
         }
       ],
       "errors": [
         [
-          "Cannot assign a value to final variable",
+          "`Cannot assign a value to final variable`",
           "A constant is not a value that can be reassigned while the program runs. Edit its original declaration when tuning with mentor approval."
         ]
       ],
@@ -3976,16 +3998,16 @@ window.CURRICULUM = {
         },
         {
           "title": "Check your code",
-          "text": "Save and build with Driver Station Disabled. Build only; do not deploy this intermediate step."
+          "text": "Save and build with Driver Station Disabled. **Build only — do not deploy or enable the robot.** We will test the completed refactoring in OC-04."
         }
       ],
       "errors": [
         [
-          "Illegal start of expression",
+          "`Illegal start of expression`",
           "Check that the new method is inside the Robot class, not inside teleopPeriodic()."
         ],
         [
-          "Method cannot be applied to given types",
+          "`Method cannot be applied to given types`",
           "Check the spelling and that the call supplies one numeric argument."
         ]
       ],
@@ -4119,7 +4141,7 @@ window.CURRICULUM = {
       ],
       "errors": [
         [
-          "Missing return statement",
+          "`Missing return statement`",
           "Trace every path through centered(). Make sure a double is returned even when the condition is false."
         ],
         [
@@ -4486,7 +4508,7 @@ window.CURRICULUM = {
             "parts": [
               [
                 "MotorOutputConfigs",
-                "A Phoenix 6 object that holds motor-output settings."
+                "The Phoenix 6 class (object type) for holding motor-output settings."
               ],
               [
                 "rightMotor.getConfigurator().refresh(output)",
@@ -5066,11 +5088,11 @@ window.CURRICULUM = {
               ],
               [
                 "DRIVE_LIMIT",
-                "An example maximum magnitude for either side after normalization."
+                "The name of the constant holding the maximum output magnitude for either side after normalization."
               ],
               [
                 "TURN_SCALE",
-                "A fraction from zero to one that reduces the turning request."
+                "The name of the constant holding a fraction from zero to one that reduces the turning request."
               ]
             ]
           }
@@ -5346,11 +5368,11 @@ window.CURRICULUM = {
       ],
       "errors": [
         [
-          "Illegal start of expression",
+          "`Illegal start of expression`",
           "Check that both helper methods are inside the Robot class but outside `teleopPeriodic()` and other methods."
         ],
         [
-          "Method cannot be applied to given types",
+          "`Method cannot be applied to given types`",
           "Check the number and types of arguments when calling `centered()` and `drive()`."
         ],
         [
@@ -5545,7 +5567,7 @@ window.CURRICULUM = {
             "parts": [
               [
                 "BooleanPublisher",
-                "A publisher that sends only Boolean values."
+                "The class (object type) for a publisher that sends only Boolean values."
               ],
               [
                 "NetworkTableInstance.getDefault()",
@@ -5696,7 +5718,7 @@ window.CURRICULUM = {
             "parts": [
               [
                 "DoublePublisher",
-                "Publishes a numeric double."
+                "The class (object type) for a publisher that sends double values."
               ],
               [
                 "RequestedOutput",
@@ -5721,7 +5743,7 @@ window.CURRICULUM = {
             "parts": [
               [
                 "request",
-                "A local variable that holds this call’s calculated request."
+                "The name of a local variable that holds this call’s calculated output request."
               ],
               [
                 "-controller.getLeftY()",
@@ -5821,7 +5843,7 @@ window.CURRICULUM = {
             "parts": [
               [
                 "StringPublisher",
-                "Publishes text rather than a number or Boolean."
+                "The class (object type) for a publisher that sends text rather than a number or Boolean."
               ]
             ]
           }
@@ -6540,11 +6562,11 @@ window.CURRICULUM = {
             "parts": [
               [
                 "Timer",
-                "An object that keeps track of elapsed seconds."
+                "The class (object type) for a timer that keeps track of elapsed seconds."
               ],
               [
                 "finished",
-                "A flag that prevents us from printing repeatedly."
+                "The name of a Boolean field used as a flag to prevent repeated printing."
               ]
             ]
           }
@@ -6688,11 +6710,11 @@ window.CURRICULUM = {
             "parts": [
               [
                 "armed",
-                "A release has been observed since enable or connection loss; a held button at startup must not start motion."
+                "The name of a Boolean flag. When true, a release has been observed since enable or connection loss; a held button at startup must not start motion."
               ],
               [
                 "running",
-                "A pulse has begun and may continue while A is held."
+                "The name of a Boolean flag. When true, a pulse has begun and may continue while A is held."
               ]
             ]
           }
@@ -6957,7 +6979,7 @@ window.CURRICULUM = {
             "parts": [
               [
                 "elapsed",
-                "A snapshot of timer time for this call."
+                "The name of a local variable holding a snapshot of the timer reading for this call."
               ],
               [
                 "else if",
@@ -6965,7 +6987,7 @@ window.CURRICULUM = {
               ],
               [
                 "running",
-                "Every movement phase still requires the sequence to be active."
+                "The name of the flag indicating an active sequence. Every movement phase still requires the sequence to be active."
               ]
             ]
           }
@@ -7321,7 +7343,7 @@ window.CURRICULUM = {
               ],
               [
                 "distanceSensor",
-                "The name of the object we will refer to later."
+                "The name of the variable referring to our distance sensor object."
               ],
               [
                 "Port.kOnboard",
@@ -7375,7 +7397,7 @@ window.CURRICULUM = {
               ],
               [
                 "distanceM",
-                "Our distance reading. It may be invalid; the next lessons show how to recognize that."
+                "The name of the variable holding our distance reading in meters. It may be invalid; the next lessons show how to recognize that."
               ]
             ]
           }
@@ -7605,15 +7627,15 @@ window.CURRICULUM = {
             "parts": [
               [
                 "distanceM",
-                "The latest reading in meters."
+                "The name of the field holding the latest reading in meters."
               ],
               [
                 "distanceValid",
-                "A Boolean that tells us whether we may use the reading."
+                "The name of a Boolean field that tells us whether we may use the reading."
               ],
               [
                 "MAX_AGE_S",
-                "An example maximum allowed measurement age in seconds."
+                "The name of a constant holding the maximum allowed measurement age in seconds."
               ]
             ]
           }
@@ -7642,7 +7664,7 @@ window.CURRICULUM = {
               ],
               [
                 "age",
-                "How long ago the measurement was taken; the maximum age limits the use of stale values."
+                "The name of a local variable holding how long ago the measurement was taken; the maximum age limits the use of stale values."
               ],
               [
                 "isEnabled() / isRangeValid()",
@@ -7654,7 +7676,7 @@ window.CURRICULUM = {
               ],
               [
                 "distanceValid",
-                "True only when all of the conditions are true. If any check fails, the later motor logic must block movement."
+                "The name of the validity flag. Its value is `true` only when all of the conditions are true. If any check fails, the later motor logic must block movement."
               ]
             ]
           }
@@ -8217,7 +8239,7 @@ window.CURRICULUM = {
               ],
               [
                 "motorArmed",
-                "Requires an observed release while movement is permitted. After an obstacle clears, holding A alone cannot restart the motor."
+                "The name of a Boolean flag requiring an observed release while movement is permitted. After an obstacle clears, holding A alone cannot restart the motor."
               ],
               [
                 "stopMotor()",
@@ -8362,7 +8384,7 @@ window.CURRICULUM = {
               ],
               [
                 "limit",
-                "Scales down forward intent. The existing drive helper also shapes it and applies the motor-output ceiling."
+                "The name of the local variable holding the fraction that scales down forward intent. The existing drive helper also shapes it and applies the motor-output ceiling."
               ],
               [
                 "drive(..., 0.0)",
@@ -8483,7 +8505,7 @@ window.CURRICULUM = {
               ],
               [
                 "forwardArmed",
-                "Requires a centered input while forward is permitted before restarting after a full stop. A blocked forward or turn request also clears driveArmed; center before trying reverse."
+                "The name of a Boolean flag requiring a centered input while forward is permitted before restarting after a full stop. A blocked forward or turn request also clears driveArmed; center before trying reverse."
               ]
             ]
           }

@@ -64,7 +64,7 @@ A cannot find symbol error can mean a name is misspelled, not imported, not decl
 
 ## Get an error?
 
-### Cannot find symbol
+### `Cannot find symbol`
 
 Check spelling, letter case, imports and the declaration's location.
 

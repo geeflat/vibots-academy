@@ -28,15 +28,15 @@ A failed build is a clue. Reading it saves time compared with changing code at r
 
 ### Start from a working project
 
-Use a separate Java practice project, not the competition code. Build on the laptop only; do not deploy. First build the unchanged Java template and confirm BUILD SUCCESSFUL.
+Use a separate Java practice project, not the competition code. Build on the laptop only; do not deploy. First build the unchanged Java template and confirm `BUILD SUCCESSFUL`.
 
 ### Introduce one small error
 
-Open Robot.java. Find a non-comment line beginning with import and ending in a semicolon. Remove just that semicolon and save. An import makes a class from another package easier to refer to; the semicolon ends the instruction.
+Open `Robot.java`. Find a non-comment line beginning with `import` and ending in a semicolon. Remove just that semicolon and save. An import makes a class from another package easier to refer to; the semicolon ends the instruction.
 
 ### Read the first useful error
 
-Run Build Robot Code. In the terminal, look above BUILD FAILED for a filename, line number and explanation. VS Code may underline the problem and show it in Problems. An error such as ';' expected may point at or just after the missing character. Restore the semicolon, save and build again.
+Run Build Robot Code. In the terminal, look above `BUILD FAILED` for a filename, line number and explanation. VS Code may underline the problem and show it in Problems. An error such as `';' expected` may point at or just after the missing character. Restore the semicolon, save and build again.
 
 ## Get an error?
 
