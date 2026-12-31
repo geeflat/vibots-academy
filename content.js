@@ -2564,7 +2564,7 @@ window.CURRICULUM = {
         "status": "documentation-checked; hardware-validation-pending"
       },
       "title": "Understand Boolean values",
-      "learn": "Recognize true and false, read a button’s state, and combine Boolean expressions using NOT, AND and OR.",
+      "learn": "Recognize `true` and `false`, read a button’s state, and combine Boolean expressions using NOT, AND and OR.",
       "why": "A button is either held or released. Java uses Boolean answers to decide whether to run instructions, such as whether a motor should move.",
       "tools": [
         "WPILib VS Code",
@@ -2578,7 +2578,7 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Understand the two values",
-          "text": "A [[boolean]] is a type with only two possible values: true and false. A held button is true; a released button is false. Unlike motor output, there are no values in between.",
+          "text": "A [[boolean]] is a type with only two possible values: `true` and `false`. A held button is `true`; a released button is `false`. Unlike motor output, there are no values in between.",
           "parts": [
             [
               "true",
@@ -2592,7 +2592,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Read a button directly",
-          "text": "The expression controller.getAButton() returns a Boolean: true when A is held, false when it is released. The returned value is the answer a method gives back to the code that called it. Each time we call the method, we read the current button state again. We do not need to store it in a separate variable to use it in an if statement.",
+          "text": "The expression `controller.getAButton()` returns a Boolean: `true` when A is held, `false` when it is released. The returned value is the answer a method gives back to the code that called it. Each time we call the method, we read the current button state again. We do not need to store it in a separate variable to use it in an if statement.",
           "parts": [
             [
               "controller",
@@ -2606,25 +2606,25 @@ window.CURRICULUM = {
           "hints": [
             {
               "title": "Held versus just pressed",
-              "text": "getAButton() tells us whether A is currently held. getAButtonPressed() detects a new press since the last check. Use getAButton() for hold-to-run control."
+              "text": "`getAButton()` tells us whether A is currently held. getAButtonPressed() detects a new press since the last check. Use `getAButton()` for hold-to-run control."
             }
           ]
         },
         {
           "title": "Combine Boolean answers",
-          "text": "Suppose A is held (true) and B is released (false). Java has three common logical operators that let us combine or reverse these answers.",
+          "text": "Suppose A is held (`true`) and B is released (`false`). Java has three common logical operators that let us combine or reverse these answers.",
           "parts": [
             [
               "! (NOT)",
-              "Reverses the answer. !true is false; !false is true. Example: !controller.getAButton() is false."
+              "Reverses the answer. `!true` is `false`; `!false` is `true`. Example: `!controller.getAButton()` is `false`."
             ],
             [
               "&& (AND)",
-              "True only when both answers are true. true && false is false. Example: controller.getAButton() && controller.getBButton() is false."
+              "True only when both answers are `true`. `true && false` is `false`. Example: `controller.getAButton() && controller.getBButton()` is `false`."
             ],
             [
               "|| (OR)",
-              "True when at least one answer is true. true || false is true. Example: controller.getAButton() || controller.getBButton() is true."
+              "True when at least one answer is `true`. `true || false` is `true`. Example: `controller.getAButton() || controller.getBButton()` is `true`."
             ]
           ]
         },
@@ -2634,17 +2634,17 @@ window.CURRICULUM = {
           "hints": [
             {
               "title": "Both held",
-              "text": "NOT A is false; A AND B is true; A OR B is true."
+              "text": "NOT A is `false`; A AND B is `true`; A OR B is `true`."
             },
             {
               "title": "Neither held",
-              "text": "NOT A is true; A AND B is false; A OR B is false."
+              "text": "NOT A is `true`; A AND B is `false`; A OR B is `false`."
             }
           ]
         }
       ],
       "completion": [
-        "I can explain true and false and the value returned by getAButton().",
+        "I can explain `true` and `false` and the value returned by `getAButton()`.",
         "I can predict what NOT, AND and OR do when the button states change."
       ],
       "refs": [
@@ -2691,7 +2691,7 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Read an if statement",
-          "text": "The keyword if asks Java to evaluate a [[condition]] in parentheses. If it is true, Java runs the instructions inside the curly brackets. If false, Java skips those instructions.",
+          "text": "The keyword if asks Java to evaluate a [[condition]] in parentheses. If it is `true`, Java runs the instructions inside the curly brackets. If `false`, Java skips those instructions.",
           "code": {
             "file": "Illustration only — do not deploy",
             "copy": false,
@@ -2710,11 +2710,11 @@ window.CURRICULUM = {
               ],
               [
                 "controller.getAButton()",
-                "Returns the current true/false button state. The outer parentheses contain the condition Java checks; no separate Boolean variable is needed."
+                "Returns the current `true`/`false` button state. The outer parentheses contain the condition Java checks; no separate Boolean variable is needed."
               ],
               [
                 "{ ... }",
-                "The instructions that run if the condition is true."
+                "The instructions that run if the condition is `true`."
               ]
             ]
           }
@@ -2725,11 +2725,11 @@ window.CURRICULUM = {
         },
         {
           "title": "Predict the next step",
-          "text": "How could we tell Java what to do when the answer is false?",
+          "text": "How could we tell Java what to do when the answer is `false`?",
           "hints": [
             {
               "title": "Hint",
-              "text": "We need a second block that runs when the if condition is false, and explicitly requests zero output."
+              "text": "We need a second block that runs when the if condition is `false`, and explicitly requests zero output."
             }
           ]
         }
@@ -2737,11 +2737,11 @@ window.CURRICULUM = {
       "errors": [
         [
           "The motor keeps running after a button is released",
-          "Disable immediately. Check that the false case explicitly requests a stop; do not test incomplete logic on the rig."
+          "Disable immediately. Check that the `false` case explicitly requests a stop; do not test incomplete logic on the rig."
         ]
       ],
       "completion": [
-        "I can explain what happens when an if condition is true or false.",
+        "I can explain what happens when an if condition is `true` or `false`.",
         "I can explain why this incomplete example must not be used to control a real motor."
       ],
       "refs": [
@@ -2792,7 +2792,7 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Give Java a second instruction",
-          "text": "An else block runs when the if condition is false. We can also check that the controller is connected. Remember Boolean AND (&&): both the connection check and button check must be true."
+          "text": "An else block runs when the if condition is `false`. We can also check that the controller is connected. Remember Boolean AND (&&): both the connection check and button check must be `true`."
         },
         {
           "title": "Replace the motor control code",
@@ -2811,19 +2811,19 @@ window.CURRICULUM = {
             "parts": [
               [
                 "controller.isConnected()",
-                "Returns true when the controller is connected."
+                "Returns `true` when the controller is connected."
               ],
               [
                 "&&",
-                "Logical AND — both sides must be true."
+                "Logical AND — both sides must be `true`."
               ],
               [
                 "controller.getAButton()",
-                "Returns true when A is held."
+                "Returns `true` when A is held."
               ],
               [
                 "else",
-                "Runs when the condition is false."
+                "Runs when the condition is `false`."
               ]
             ]
           }
@@ -2838,7 +2838,7 @@ window.CURRICULUM = {
           "hints": [
             {
               "title": "Hint: change the button-reading method",
-              "text": "Try getBButton() or getXButton() instead of getAButton(). Keep the connection check and the else block."
+              "text": "Try `getBButton()` or getXButton() instead of `getAButton()`. Keep the connection check and the else block."
             }
           ]
         }
@@ -2852,7 +2852,7 @@ window.CURRICULUM = {
       "completion": [
         "With mentor approval, I observed that holding and releasing the assigned button changes the motor output as intended.",
         "I can explain how else and && work.",
-        "Every false condition requests zero output."
+        "Every `false` condition requests zero output."
       ],
       "refs": [
         [
@@ -2900,7 +2900,7 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Give each button an action",
-          "text": "An else if is evaluated only if previous conditions were false. This example checks the connection, then A, then B, then the default case. Remember Boolean NOT (!): !controller.isConnected() is true when the controller is not connected."
+          "text": "An else if is evaluated only if previous conditions were `false`. This example checks the connection, then A, then B, then the default case. Remember Boolean NOT (!): !controller.isConnected() is `true` when the controller is not connected."
         },
         {
           "title": "Choose a direction",
@@ -3037,7 +3037,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Compare with a button",
-          "text": "Moving the joystick a little changes its numeric value by a little; pushing a button changes its Boolean value from false to true. A numeric value cannot itself be used as the condition in a Java if statement. We need to compare it with a number in the next lesson."
+          "text": "Moving the joystick a little changes its numeric value by a little; pushing a button changes its Boolean value from `false` to `true`. A numeric value cannot itself be used as the condition in a Java if statement. We need to compare it with a number in the next lesson."
         }
       ],
       "errors": [
@@ -3080,7 +3080,7 @@ window.CURRICULUM = {
         "status": "documentation-checked; hardware-validation-pending"
       },
       "title": "Use comparisons to make decisions",
-      "learn": "Turn a numeric joystick input into a true or false condition.",
+      "learn": "Turn a numeric joystick input into a `true` or `false` condition.",
       "why": "A joystick can act like two buttons: push far enough forward or backward to request motion.",
       "tools": [
         "WPILib VS Code",
@@ -3096,31 +3096,31 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Review how comparisons become Booleans",
-          "text": "A relational operator compares two numbers and produces the same true or false values we learned about in MC-03. Imagine two variables named a and b: a = 2, b = 1. Java evaluates the following expressions using those values.",
+          "text": "A relational operator compares two numbers and produces the same `true` or `false` values we learned about in MC-03. Imagine two variables named a and b: a = 2, b = 1. Java evaluates the following expressions using those values.",
           "parts": [
             [
               "a > b",
-              "Greater than: 2 > 1 → true."
+              "Greater than: 2 > 1 → `true`."
             ],
             [
               "a < b",
-              "Less than: 2 < 1 → false."
+              "Less than: 2 < 1 → `false`."
             ],
             [
               "a >= b",
-              "Greater than or equal to: 2 >= 1 → true. 2 >= 2 is also true."
+              "Greater than or equal to: 2 >= 1 → `true`. 2 >= 2 is also `true`."
             ],
             [
               "a <= b",
-              "Less than or equal to: 2 <= 1 → false. 1 <= 1 is true."
+              "Less than or equal to: 2 <= 1 → `false`. 1 <= 1 is `true`."
             ],
             [
               "a == b",
-              "Equal to: 2 == 1 → false. 2 == 2 is true."
+              "Equal to: 2 == 1 → `false`. 2 == 2 is `true`."
             ],
             [
               "a != b",
-              "Not equal to: 2 != 1 → true."
+              "Not equal to: 2 != 1 → `true`."
             ],
             [
               "=",
@@ -3130,7 +3130,7 @@ window.CURRICULUM = {
         },
         {
           "title": "See what Java evaluates",
-          "text": "If a is 2 and b is 1, the condition a > b becomes true, so Java runs the block. This is an illustration, not code to add to Robot.java.",
+          "text": "If a is 2 and b is 1, the condition a > b becomes `true`, so Java runs the block. This is an illustration, not code to add to Robot.java.",
           "code": {
             "file": "Illustration only — do not add to Robot.java",
             "copy": false,
@@ -3146,7 +3146,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Compare a joystick value",
-          "text": "Now imagine a joystick value of 0.7. Does forward > 0.5 evaluate to true? What about a value of exactly 0.5?"
+          "text": "Now imagine a joystick value of 0.7. Does forward > 0.5 evaluate to `true`? What about a value of exactly 0.5?"
         },
         {
           "title": "Use the comparison in an if",
@@ -3182,7 +3182,7 @@ window.CURRICULUM = {
         ]
       ],
       "completion": [
-        "I can evaluate a comparison and explain how it becomes true or false.",
+        "I can evaluate a comparison and explain how it becomes `true` or `false`.",
         "I know what happens in the center region, outside it, or with no connected controller."
       ],
       "refs": [
@@ -3334,7 +3334,7 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Define the centered region",
-          "text": "A [[deadband]] is a small region around zero that we treat as zero. Here we choose the example range -0.10 to +0.10, inclusive. Remember Boolean OR (||): at least one comparison must be true."
+          "text": "A [[deadband]] is a small region around zero that we treat as zero. Here we choose the example range -0.10 to +0.10, inclusive. Remember Boolean OR (||): at least one comparison must be `true`."
         },
         {
           "title": "Combine deadband and proportional control",
@@ -3476,17 +3476,42 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Identify the two drive sides",
-          "text": "Our example uses one Talon FX per side on the roboRIO built-in CAN bus. Ask your mentor to identify:\n\n- The front of the chassis.\n- The left and right drive motors.\n- Each motor's actual CAN ID and CAN bus.\n\nIf your chassis uses different controllers or multiple independently controlled motors per side, ask the mentor for a compatible setup."
+          "text": "Our example uses one Talon FX per side on the roboRIO built-in CAN bus. If your chassis uses different controllers or multiple independently controlled motors per side, ask the mentor for a compatible setup.\n\nWith your mentor:",
+          "steps": [
+            {
+              "text": "Identify the front of the chassis."
+            },
+            {
+              "text": "Identify the left and right drive motors."
+            },
+            {
+              "text": "Identify each motor's actual CAN ID and CAN bus."
+            }
+          ]
         },
         {
           "title": "Prepare the supported chassis",
-          "text": "**Before enabling, check with your mentor:**\n\n- Approved training chassis secured on rated supports, all wheels clear of the floor.\n- Clear test area; no loose objects near moving parts.\n- Verified motor IDs, output/current limits, direction, code and emergency stop/physical cutoff.\n- Robot disabled during editing and deployment; controls centered or released before testing.\n\n**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe.",
+          "text": "**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe.\n\nBefore enabling, check with your mentor:",
           "image": "lessons/TD/TD-01-01.png",
-          "caption": "Mentor-approved tank chassis with front and left/right drive sides identified, supported with wheels clear of the floor."
+          "caption": "Mentor-approved tank chassis with front and left/right drive sides identified, supported with wheels clear of the floor.",
+          "steps": [
+            {
+              "text": "Confirm the approved training chassis is secured on rated supports with all wheels clear of the floor."
+            },
+            {
+              "text": "Clear the test area and remove loose objects near moving parts."
+            },
+            {
+              "text": "Have your mentor verify motor IDs, output/current limits, direction, code and emergency stop/physical cutoff."
+            },
+            {
+              "text": "Keep the robot disabled during editing and deployment; center or release the controls before testing."
+            }
+          ]
         },
         {
           "title": "Create a separate practice project",
-          "text": "Use a separate practice project so the competition program and FirstMotor stay unchanged.\n\n- Create a Java Timed Robot project named TankDrive with the assigned WPILib season.\n- Follow the previous project creation, vendor dependency and Git instructions.\n- Verify Phoenix 6 is installed in this project.\n- Add the imports alongside the existing ones.",
+          "text": "Use a separate practice project so the competition program and FirstMotor stay unchanged.",
           "code": {
             "file": "Robot.java · imports (excerpt)",
             "copy": true,
@@ -3498,7 +3523,21 @@ window.CURRICULUM = {
             ],
             "highlightLabel": "Both classes were introduced in earlier lessons.",
             "text": "import com.ctre.phoenix6.hardware.TalonFX;\nimport edu.wpi.first.wpilibj.XboxController;"
-          }
+          },
+          "steps": [
+            {
+              "text": "Create a Java Timed Robot project named TankDrive with the assigned WPILib season."
+            },
+            {
+              "text": "Follow the previous project creation, vendor dependency and Git instructions."
+            },
+            {
+              "text": "Verify Phoenix 6 is installed in this project."
+            },
+            {
+              "text": "Add the imports alongside the existing ones."
+            }
+          ]
         },
         {
           "title": "Declare the drive motor objects",
@@ -3518,7 +3557,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Initialize all three objects",
-          "text": "Add these lines to the existing Robot() constructor.\n\nBefore building or deploying:\n\n- Replace the example CAN IDs 1 and 2 with the verified left and right motor IDs.\n- Replace the example USB slot 0 with the verified Driver Station slot.\n\nDo not reassign a motor's hardware CAN ID.",
+          "text": "Add these lines to the existing `Robot()` constructor.\n\nDo not reassign a motor's hardware CAN ID. Before building or deploying:",
           "code": {
             "file": "Robot.java · constructor (excerpt)",
             "copy": false,
@@ -3530,11 +3569,19 @@ window.CURRICULUM = {
             ],
             "highlightLabel": "Each motor object addresses a different physical controller.",
             "text": "public Robot() {\n    leftMotor = new TalonFX(1);\n    rightMotor = new TalonFX(2);\n    controller = new XboxController(0);\n    // Keep any existing setup instructions.\n}"
-          }
+          },
+          "steps": [
+            {
+              "text": "Replace the example CAN IDs 1 and 2 with the verified left and right motor IDs."
+            },
+            {
+              "text": "Replace the example USB slot 0 with the verified Driver Station slot."
+            }
+          ]
         },
         {
           "title": "Request neutral when Teleop ends",
-          "text": "Remember the single-motor example in MM-06. We used motor.set(0.0) to request zero output during normal control, and motor.stopMotor() when leaving Teleop.\n\n- set(0.0) sends a zero-valued motor output request.\n- stopMotor() explicitly requests motor stop/neutral until another control request is sent. We use it here to make the intent clear when Teleop ends.\n\nNeither guarantees an immediate physical stop or replaces Driver Station Disable. The configured neutral behavior and mechanical load affect how the motor slows.\n\nIf teleopExit() already exists, add both stop requests inside it. Otherwise add the complete method inside the class and outside other methods. Leave other robot modes unchanged.",
+          "text": "Remember the single-motor example in MM-06. We used `motor.set(0.0)` to request zero output during normal control, and `motor.stopMotor()` when leaving Teleop.\n\n- `set(0.0)` sends a zero-valued motor output request.\n- `stopMotor()` explicitly requests motor stop/neutral until another control request is sent. We use it here to make the intent clear when Teleop ends.\n\nNeither guarantees an immediate physical stop or replaces Driver Station Disable. The configured neutral behavior and mechanical load affect how the motor slows.\n\nIf `teleopExit()` already exists, add both stop requests inside it. Otherwise add the complete method inside the class and outside other methods. Leave other robot modes unchanged.",
           "code": {
             "file": "Robot.java · teleopExit()",
             "copy": false,
@@ -3550,25 +3597,25 @@ window.CURRICULUM = {
         },
         {
           "title": "Combine three Boolean conditions",
-          "text": "Remember AND (&&) and NOT (!) from MC-03. To move the left side we need three answers:\n\n- Is the controller connected?\n- Is A held?\n- Is B NOT held?\n\nThink of those values as connected, a and b. The expression `connected && a && !b` is true only when all three checks pass.\n\nJava evaluates the operands of && from left to right. It stops as soon as one is false (short-circuit evaluation). NOT applies to the value immediately after it. Without parentheses, NOT binds before AND, and AND before OR.\n\nParentheses group expressions. For example, `a && (b || c)` requires A and at least one of B or C. Parentheses control how the expression is grouped, but do not override short-circuit evaluation. Our three AND checks need no additional grouping.\n\nFor the right side, swap A and B. If neither condition passes, the final else requests zero on both sides.",
+          "text": "Remember AND (&&) and NOT (!) from MC-03. To move the left side we need three answers:\n\n- Is the controller connected?\n- Is A held?\n- Is B NOT held?\n\nThink of those values as `connected`, `a` and `b`. The expression `connected && a && !b` is `true` only when all three checks pass.\n\nJava evaluates the operands of `&&` from left to right. It stops as soon as one is `false` (short-circuit evaluation). NOT applies to the value immediately after it. Without parentheses, NOT binds before AND, and AND before OR.\n\nParentheses group expressions. For example, `a && (b || c)` requires `a` to be `true` and at least one of `b` or `c` to be `true`. Parentheses control how the expression is grouped, but do not override short-circuit evaluation. Our three AND checks need no additional grouping.\n\nFor the right side, swap A and B. If neither condition passes, the final `else` requests zero on both sides.",
           "parts": [
             [
               "true && true && !false",
-              "The controller is connected and only A is held. NOT false becomes true, so all three checks are true. Move the left side."
+              "The controller is connected and only A is held. NOT `false` becomes `true`, so all three checks are `true`. Move the left side."
             ],
             [
               "true && true && !true",
-              "Both buttons are held. NOT true becomes false, so the whole condition is false. Do not move the left side."
+              "Both buttons are held. NOT `true` becomes `false`, so the whole condition is `false`. Do not move the left side."
             ],
             [
               "false && true && !false",
-              "The controller is not connected. The first check is false, so the whole condition is false regardless of the buttons. Java stops checking as soon as an AND expression is known to be false."
+              "The controller is not connected. The first check is `false`, so the whole condition is `false` regardless of the buttons. Java stops checking as soon as an AND expression is known to be `false`."
             ]
           ]
         },
         {
           "title": "Test one side at a time",
-          "text": "Replace the body of the existing teleopPeriodic() method with the following code.\n\nWith a connected controller:\n\n- A only → left side moves.\n- B only → right side moves.\n- Both held or neither held → both sides request zero.\n\nWithout a connected controller, both sides request zero.\n\n0.10 is an example output ceiling, not a safe default. Use only the mentor-approved limit for both sides of this rig.",
+          "text": "Replace the body of the existing `teleopPeriodic()` method with the following code.\n\nWith a connected controller:\n\n- A only → left side moves.\n- B only → right side moves.\n- Both held or neither held → both sides request zero.\n\nWithout a connected controller, both sides request zero.\n\n0.10 is an example output ceiling, not a safe default. Use only the mentor-approved limit for both sides of this rig.",
           "code": {
             "file": "Robot.java · teleopPeriodic()",
             "copy": false,
@@ -3616,7 +3663,7 @@ window.CURRICULUM = {
       ],
       "completion": [
         "I identified the actual hardware and created a separate working practice project.",
-        "I can explain why the two TalonFX objects have different names and IDs.",
+        "I can explain why the two `TalonFX` objects have different names and IDs.",
         "I can predict the compound Boolean conditions when both, neither or only one button is held.",
         "Under mentor supervision, I verified each button controls the intended side and releasing it requests zero on both sides."
       ],
@@ -3667,7 +3714,21 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Prepare the supported chassis",
-          "text": "**Before enabling, check with your mentor:**\n\n- Approved training chassis secured on rated supports, all wheels clear of the floor.\n- Clear test area; no loose objects near moving parts.\n- Verified motor IDs, output/current limits, direction, code and emergency stop/physical cutoff.\n- Robot disabled during editing and deployment; controls centered or released before testing.\n\n**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe."
+          "text": "**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe.\n\nBefore enabling, check with your mentor:",
+          "steps": [
+            {
+              "text": "Confirm the approved training chassis is secured on rated supports with all wheels clear of the floor."
+            },
+            {
+              "text": "Clear the test area and remove loose objects near moving parts."
+            },
+            {
+              "text": "Have your mentor verify motor IDs, output/current limits, direction, code and emergency stop/physical cutoff."
+            },
+            {
+              "text": "Keep the robot disabled during editing and deployment; center or release the controls before testing."
+            }
+          ]
         },
         {
           "title": "Choose what forward means",
@@ -3689,7 +3750,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Choose the correct direction in code",
-          "text": "The [[inversion]] setting tells a motor controller which direction a positive output request means.\n\nFrom the tests you just performed, identify the required positive direction for each side with your mentor.\n\nPhoenix 6 uses MotorOutputConfigs.Inverted to specify that direction. Add these imports near the top of Robot.java.",
+          "text": "The [[inversion]] setting tells a motor controller which direction a positive output request means.\n\nFrom the tests you just performed, identify the required positive direction for each side with your mentor.\n\nPhoenix 6 uses `MotorOutputConfigs`.`Inverted` to specify that direction. Add these imports near the top of Robot.java.",
           "code": {
             "file": "Robot.java · imports",
             "copy": true,
@@ -3714,7 +3775,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Set inversion during initialization",
-          "text": "Add the following code to the existing Robot() constructor, **after both motor objects have been initialized**.\n\nIn this example the right side needs Clockwise_Positive. Use the verified motor name and direction for your rig.\n\nThe code does three things:\n\n- Reads the motor's existing Motor Output settings.\n- Changes only Inverted.\n- Applies the updated settings.\n\nThis preserves the other settings. If reading or applying fails, the program stops during initialization. Ask your mentor and keep the robot disabled.",
+          "text": "Add the following code to the existing `Robot()` constructor, **after both motor objects have been initialized**.\n\nIn this example the right side needs `Clockwise_Positive`. Use the verified motor name and direction for your rig.\n\nThe code does three things:\n\n- Reads the motor's existing Motor Output settings.\n- Changes only `Inverted`.\n- Applies the updated settings.\n\nThis preserves the other settings. If reading or applying fails, the program stops during initialization. Ask your mentor and keep the robot disabled.",
           "code": {
             "file": "Robot.java · inside the existing constructor",
             "copy": false,
@@ -3733,7 +3794,7 @@ window.CURRICULUM = {
               ],
               [
                 "rightMotor.getConfigurator().refresh(output)",
-                "Reads the right motor's current settings into output."
+                "Reads the right motor's current settings into `output`."
               ],
               [
                 "output.Inverted",
@@ -3756,7 +3817,18 @@ window.CURRICULUM = {
         },
         {
           "title": "Record the setting",
-          "text": "Configure the intended sides only.\n\n- If both sides require explicit directions, repeat the read, change and apply sequence for each side. Use a separate configuration object and the mentor-verified choices.\n- Keep this code in initialization, so it runs once rather than every time teleopPeriodic() runs.\n- Record the previous settings before applying changes. The controller may retain the settings; have your mentor restore the previous settings when needed."
+          "text": "Configure the intended sides only.\n\nThe controller may retain the settings; have your mentor restore the previous settings when needed.",
+          "steps": [
+            {
+              "text": "Record the previous settings before applying changes."
+            },
+            {
+              "text": "If both sides require explicit directions, repeat the read, change and apply sequence for each side. Use a separate configuration object and the mentor-verified choices."
+            },
+            {
+              "text": "Keep this code in initialization, so it runs once rather than every time `teleopPeriodic()` runs."
+            }
+          ]
         },
         {
           "title": "Recheck both sides",
@@ -3873,7 +3945,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Reuse proportional input and deadband",
-          "text": "Each side uses the same logic from our one-motor objective.\n\n- Replace only the contents of teleopPeriodic() in TankDrive.\n- Keep controller setup and both motors' teleopExit() neutral requests.\n- Use only the mentor-approved output limit for both sides. The example 0.10 is not a safe default.",
+          "text": "Each side uses the same logic from our one-motor objective.",
           "code": {
             "file": "Robot.java · teleopPeriodic()",
             "copy": false,
@@ -3885,12 +3957,35 @@ window.CURRICULUM = {
             ],
             "highlightLabel": "Each stick controls its own side, with independent deadband and zero requests.",
             "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double left = -controller.getLeftY();\n        double right = -controller.getRightY();\n    \n        if (left > 0.10 || left < -0.10) {\n            leftMotor.set(left * 0.10);\n        } else {\n            leftMotor.set(0.0);\n        }\n    \n        if (right > 0.10 || right < -0.10) {\n            rightMotor.set(right * 0.10);\n        } else {\n            rightMotor.set(0.0);\n        }\n    } else {\n        leftMotor.set(0.0);\n        rightMotor.set(0.0);\n    }\n}"
-          }
+          },
+          "steps": [
+            {
+              "text": "Replace only the contents of `teleopPeriodic()` in TankDrive."
+            },
+            {
+              "text": "Keep controller setup and both motors' `teleopExit()` neutral requests."
+            },
+            {
+              "text": "Use only the mentor-approved output limit for both sides. The example 0.10 is not a safe default."
+            }
+          ]
         },
         {
           "title": "Try tank steering",
-          "text": "**Before enabling, check with your mentor:**\n\n- Approved training chassis secured on rated supports, all wheels clear of the floor.\n- Clear test area; no loose objects near moving parts.\n- Verified motor IDs, output/current limits, direction, code and emergency stop/physical cutoff.\n- Robot disabled during editing and deployment; controls centered or released before testing.\n\n**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe.",
+          "text": "**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe.\n\nBefore enabling, check with your mentor:",
           "steps": [
+            {
+              "text": "Confirm the approved training chassis is secured on rated supports with all wheels clear of the floor."
+            },
+            {
+              "text": "Clear the test area and remove loose objects near moving parts."
+            },
+            {
+              "text": "Have your mentor verify motor IDs, output/current limits, direction, code and emergency stop/physical cutoff."
+            },
+            {
+              "text": "Keep the robot disabled during editing and deployment; center or release the controls before testing."
+            },
             {
               "text": "Save, build and deploy while disabled after mentor inspection."
             },
@@ -3918,7 +4013,7 @@ window.CURRICULUM = {
       "errors": [
         [
           "One joystick controls both sides",
-          "Disable. Check the separate getLeftY() and getRightY() calls and motor names."
+          "Disable. Check the separate `getLeftY()` and getRightY() calls and motor names."
         ],
         [
           "The direction is opposite what I expected",
@@ -4002,7 +4097,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Write the calculation — build only",
-          "text": "In TankDrive:\n\n- Replace only the contents of teleopPeriodic().\n- Keep controller setup and both motors' teleopExit() neutral requests.\n\n**Build only.** Combined requests can exceed 1.0 and therefore exceed the approved software output ceiling after scaling. Do not deploy or enable this intermediate example.\n\nThe next lesson adds the required normalization.",
+          "text": "In TankDrive:\n\n**Build only.** Combined requests can exceed 1.0 and therefore exceed the approved software output ceiling after scaling. Do not deploy or enable this intermediate example.\n\nThe next lesson adds the required normalization.",
           "code": {
             "file": "Robot.java · teleopPeriodic() — build only",
             "copy": false,
@@ -4014,7 +4109,15 @@ window.CURRICULUM = {
             ],
             "highlightLabel": "The two highlighted arithmetic expressions mix forward and turn.",
             "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = -controller.getLeftY();\n        double turn = controller.getLeftX();\n    \n        if (forward >= -0.10 && forward <= 0.10) {\n            forward = 0.0;\n        }\n        if (turn >= -0.10 && turn <= 0.10) {\n            turn = 0.0;\n        }\n    \n        double left = forward + turn;\n        double right = forward - turn;\n        leftMotor.set(left * 0.10);\n        rightMotor.set(right * 0.10);\n    } else {\n        leftMotor.set(0.0);\n        rightMotor.set(0.0);\n    }\n}"
-          }
+          },
+          "steps": [
+            {
+              "text": "Replace only the contents of `teleopPeriodic()`."
+            },
+            {
+              "text": "Keep controller setup and both motors' `teleopExit()` neutral requests."
+            }
+          ]
         },
         {
           "title": "Predict what happens at the edge",
@@ -4088,7 +4191,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Find the largest absolute value",
-          "text": "Java's built-in Math class supplies Math.abs() and Math.max(). Absolute value means distance from zero, irrespective of sign. We must compare magnitudes so reverse requests are handled correctly.",
+          "text": "Java's built-in Math class supplies `Math.abs()` and `Math.max()`. Absolute value means distance from zero, irrespective of sign. We must compare magnitudes so reverse requests are handled correctly.",
           "parts": [
             [
               "Math.abs(-1.4)",
@@ -4106,7 +4209,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Add normalization before scaling",
-          "text": "In TankDrive:\n\n- Replace only the contents of teleopPeriodic().\n- Keep controller setup and both motors' teleopExit() neutral requests.\n- Use only the mentor-approved output limit for both sides; 0.10 is an example, not a safe default.\n\nDivide by the largest magnitude before multiplying by the limit. The disconnected and centered cases still request zero.",
+          "text": "In TankDrive:\n\nDivide by the largest magnitude before multiplying by the limit. The disconnected and centered cases still request zero.",
           "code": {
             "file": "Robot.java · teleopPeriodic()",
             "copy": false,
@@ -4118,12 +4221,44 @@ window.CURRICULUM = {
             ],
             "highlightLabel": "Find the largest magnitude, then divide both requests by it only when needed.",
             "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = -controller.getLeftY();\n        double turn = controller.getLeftX();\n    \n        if (forward >= -0.10 && forward <= 0.10) {\n            forward = 0.0;\n        }\n        if (turn >= -0.10 && turn <= 0.10) {\n            turn = 0.0;\n        }\n    \n        double left = forward + turn;\n        double right = forward - turn;\n        double largest = Math.max(Math.abs(left), Math.abs(right));\n        if (largest > 1.0) {\n            left = left / largest;\n            right = right / largest;\n        }\n        leftMotor.set(left * 0.10);\n        rightMotor.set(right * 0.10);\n    } else {\n        leftMotor.set(0.0);\n        rightMotor.set(0.0);\n    }\n}"
-          }
+          },
+          "steps": [
+            {
+              "text": "Replace only the contents of `teleopPeriodic()`."
+            },
+            {
+              "text": "Keep controller setup and both motors' `teleopExit()` neutral requests."
+            },
+            {
+              "text": "Use only the mentor-approved output limit for both sides; 0.10 is an example, not a safe default."
+            }
+          ]
         },
         {
           "title": "Check the output before moving",
-          "text": "On paper, test forward = -0.8 and turn = -0.6.\n\n- Calculate both mixed outputs.\n- Normalize both and apply the ceiling.\n- Check that neither final magnitude exceeds the permitted limit.\n\n**Before enabling, check with your mentor:**\n\n- Approved training chassis secured on rated supports, all wheels clear of the floor.\n- Clear test area; no loose objects near moving parts.\n- Verified motor IDs, output/current limits, direction, code and emergency stop/physical cutoff.\n- Robot disabled during editing and deployment; controls centered or released before testing.\n\n**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe.",
+          "text": "Start with an on-paper test using `forward = -0.8` and `turn = -0.6`. Then check the supported chassis with your mentor before testing on hardware.\n\n**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe.",
           "steps": [
+            {
+              "text": "Calculate both mixed outputs."
+            },
+            {
+              "text": "Normalize both and apply the ceiling."
+            },
+            {
+              "text": "Check that neither final magnitude exceeds the permitted limit."
+            },
+            {
+              "text": "Confirm the approved training chassis is secured on rated supports with all wheels clear of the floor."
+            },
+            {
+              "text": "Clear the test area and remove loose objects near moving parts."
+            },
+            {
+              "text": "Have your mentor verify motor IDs, output/current limits, direction, code and emergency stop/physical cutoff."
+            },
+            {
+              "text": "Keep the robot disabled during editing and deployment; center or release the controls before testing."
+            },
             {
               "text": "With the mentor, save, build and deploy the corrected program while disabled."
             },
@@ -4200,7 +4335,7 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Name the two tuning values",
-          "text": "A [[constant]] is a programming term for a value that stays fixed while the program runs. Java commonly declares shared numeric constants with static final.\n\n- final prevents reassignment.\n- static makes the field belong to the class, rather than each separate Robot object.\n\nPut the two fields below inside the Robot class, outside its methods. DRIVE_LIMIT is the motor output ceiling; TURN_SCALE adjusts turning input before mixing.",
+          "text": "A [[constant]] is a programming term for a value that stays fixed while the program runs. Java commonly declares shared numeric constants with `static` `final`.\n\n- `final` prevents reassignment.\n- `static` makes the field belong to the class, rather than each separate Robot object.\n\nPut the two fields below inside the Robot class, outside its methods. `DRIVE_LIMIT` is the motor output ceiling; `TURN_SCALE` adjusts turning input before mixing.",
           "code": {
             "file": "Robot.java · fields",
             "copy": false,
@@ -4242,31 +4377,31 @@ window.CURRICULUM = {
         },
         {
           "title": "Recognize naming conventions",
-          "text": "Java is case-sensitive: driveLimit and DRIVE_LIMIT are different names. Programmers follow naming conventions to communicate what a name represents. These conventions help humans read code; capitalization does not turn a variable into a constant.",
+          "text": "Java is case-sensitive: driveLimit and `DRIVE_LIMIT` are different names. Programmers follow naming conventions to communicate what a name represents. These conventions help humans read code; capitalization does not turn a variable into a constant.",
           "parts": [
             [
               "lowerCamelCase",
-              "Variables and methods, for example leftMotor, turnScale or getLeftY(). Start lowercase and capitalize each following word."
+              "Variables and methods, for example `leftMotor`, `turnScale` or `getLeftY()`. Start lowercase and capitalize each following word."
             ],
             [
               "UPPER_SNAKE_CASE",
-              "Constants, for example DRIVE_LIMIT. Use uppercase letters and underscores between words so fixed settings stand out."
+              "Constants, for example `DRIVE_LIMIT`. Use uppercase letters and underscores between words so fixed settings stand out."
             ],
             [
               "UpperCamelCase (PascalCase)",
-              "Class names, for example Robot, TalonFX or XboxController."
+              "Class names, for example Robot, `TalonFX` or `XboxController`."
             ]
           ]
         },
         {
           "title": "Shape the input",
-          "text": "A linear joystick response (y = x) can feel sensitive near center. Multiplying the input by its absolute value (y = x * abs(x)) squares the magnitude while preserving its sign.\n\n- 0.5 becomes 0.25.\n- -0.5 becomes -0.25.\n- 1.0 remains 1.0.\n\nSquaring x by itself would lose the negative sign. The signed-square curve is gentler near center but reaches full input at either end. The graph shows normalized values before deadband, mixing and the output ceiling, not measured speed.",
+          "text": "A linear joystick response (y = x) can feel sensitive near center. Multiplying the input by its absolute value (y = x * `abs(x)`) squares the magnitude while preserving its sign.\n\n- 0.5 becomes 0.25.\n- -0.5 becomes -0.25.\n- 1.0 remains 1.0.\n\nSquaring x by itself would lose the negative sign. The signed-square curve is gentler near center but reaches full input at either end. The graph shows normalized values before deadband, mixing and the output ceiling, not measured speed.",
           "image": "lessons/TD/TD-06-01.png",
           "caption": "Linear and sign-preserving squared response from -1 to +1. At x = 0.5, linear output is 0.5 and shaped output is 0.25. Negative inputs retain their sign."
         },
         {
           "title": "Shape, mix, normalize, scale",
-          "text": "Replace only the contents of teleopPeriodic() in TankDrive. Keep controller setup and both motors' teleopExit() neutral requests.\n\nAfter the connection check and deadband, we:",
+          "text": "Replace only the contents of `teleopPeriodic()` in TankDrive. Keep controller setup and both motors' `teleopExit()` neutral requests.\n\nAfter the connection check and deadband, we:",
           "code": {
             "file": "Robot.java · teleopPeriodic()",
             "copy": false,
@@ -4284,7 +4419,7 @@ window.CURRICULUM = {
               "text": "Shape the inputs using the signed-square curve."
             },
             {
-              "text": "Reduce the turn input using TURN_SCALE."
+              "text": "Reduce the turn input using `TURN_SCALE`."
             },
             {
               "text": "Mix the two requests."
@@ -4293,14 +4428,26 @@ window.CURRICULUM = {
               "text": "Normalize both outputs."
             },
             {
-              "text": "Multiply by DRIVE_LIMIT."
+              "text": "Multiply by `DRIVE_LIMIT`."
             }
           ]
         },
         {
           "title": "Experiment with control feel",
-          "text": "**Before enabling, check with your mentor:**\n\n- Approved training chassis secured on rated supports, all wheels clear of the floor.\n- Clear test area; no loose objects near moving parts.\n- Verified motor IDs, output/current limits, direction, code and emergency stop/physical cutoff.\n- Robot disabled during editing and deployment; controls centered or released before testing.\n\n**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe.",
+          "text": "**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe.\n\nBefore enabling, check with your mentor:",
           "steps": [
+            {
+              "text": "Confirm the approved training chassis is secured on rated supports with all wheels clear of the floor."
+            },
+            {
+              "text": "Clear the test area and remove loose objects near moving parts."
+            },
+            {
+              "text": "Have your mentor verify motor IDs, output/current limits, direction, code and emergency stop/physical cutoff."
+            },
+            {
+              "text": "Keep the robot disabled during editing and deployment; center or release the controls before testing."
+            },
             {
               "text": "Save, build and deploy while disabled after mentor inspection."
             },
@@ -4311,7 +4458,7 @@ window.CURRICULUM = {
               "text": "Disable before editing."
             },
             {
-              "text": "With mentor approval, try changing TURN_SCALE between zero and one to make steering more or less sensitive. Keep DRIVE_LIMIT within the approved bound."
+              "text": "With mentor approval, try changing `TURN_SCALE` between zero and one to make steering more or less sensitive. Keep `DRIVE_LIMIT` within the approved bound."
             },
             {
               "text": "Save, build and deploy while disabled after mentor inspection. Compare the turning response under the same supported-chassis checks, then disable."
@@ -4320,7 +4467,7 @@ window.CURRICULUM = {
           "hints": [
             {
               "title": "Where do we tune the response?",
-              "text": "TURN_SCALE changes turning; DRIVE_LIMIT caps both motor outputs. To compare a linear response, omit the curve multiplication but keep deadband, normalization and the approved output ceiling."
+              "text": "`TURN_SCALE` changes turning; `DRIVE_LIMIT` caps both motor outputs. To compare a linear response, omit the curve multiplication but keep deadband, normalization and the approved output ceiling."
             }
           ]
         }
@@ -4332,7 +4479,7 @@ window.CURRICULUM = {
         ]
       ],
       "completion": [
-        "I can explain why we use named constants, recognize UPPER_SNAKE_CASE and distinguish the turn scale from the motor output ceiling.",
+        "I can explain why we use named constants, recognize `UPPER_SNAKE_CASE` and distinguish the turn scale from the motor output ceiling.",
         "I can predict the response-curve output for positive and negative input.",
         "I changed or explained a permitted setting and compared its behavior."
       ],
@@ -4370,7 +4517,7 @@ window.CURRICULUM = {
       ],
       "title": "Organize drive code into reusable methods",
       "learn": "Remove repeated logic using helper methods with parameters and return values.",
-      "why": "Our teleopPeriodic() method is getting longer. We can organize the reusable parts into named methods so the main routine says what we want the robot to do.",
+      "why": "Our `teleopPeriodic()` method is getting longer. We can organize the reusable parts into named methods so the main routine says what we want the robot to do.",
       "tools": [
         "WPILib VS Code (2026)",
         "2026 FRC Driver Station",
@@ -4387,7 +4534,7 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Decide what a method gives back",
-          "text": "In Java, a function inside a class is called a method. A [[return_value]] is the result a method gives back to its caller.\n\n- getAButton() returns a Boolean.\n- getLeftY() returns a double.\n- motor.set(...) performs an action and does not return a value.\n\nThe return type appears immediately before the method name. A method returning double must return a compatible numeric value on every path that completes normally. A void method can use return; to exit early but cannot return a value.",
+          "text": "In Java, a function inside a class is called a method. A [[return_value]] is the result a method gives back to its caller.\n\n- `getAButton()` returns a `boolean`.\n- `getLeftY()` returns a `double`.\n- `motor.set(...)` performs an action and does not return a value.\n\nThe return type appears immediately before the method name. A method returning `double` must return a compatible numeric value on every path that completes normally. A `void` method can use `return;` to exit early but cannot return a value.",
           "parts": [
             [
               "double",
@@ -4399,7 +4546,7 @@ window.CURRICULUM = {
             ],
             [
               "boolean",
-              "Returns true or false."
+              "Returns `true` or `false`."
             ],
             [
               "String",
@@ -4413,7 +4560,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Remove repeated deadband code",
-          "text": "We used almost identical deadband logic for the forward and turn axes. Create a method named centered inside Robot, outside teleopPeriodic() and all other methods.\n\nA [[parameter]] is a named input declared inside a method's parentheses. When calling centered, Java supplies the argument's value to input.\n\nThe keyword return immediately exits the method and gives a compatible value back to the caller. Here the return type is double.",
+          "text": "We used almost identical deadband logic for the forward and turn axes. Create a method named centered inside Robot, outside `teleopPeriodic()` and all other methods.\n\nA [[parameter]] is a named input declared inside a method's parentheses. When calling centered, Java supplies the argument's value to input.\n\nThe keyword `return` immediately exits the method and gives a compatible value back to the caller. Here the return type is `double`.",
           "code": {
             "file": "Robot.java · helper method",
             "copy": true,
@@ -4432,7 +4579,7 @@ window.CURRICULUM = {
               ],
               [
                 "double",
-                "The return type, before centered, tells Java this method returns a double."
+                "The return type, before `centered`, tells Java this method returns a `double`."
               ],
               [
                 "centered(double input)",
@@ -4444,18 +4591,18 @@ window.CURRICULUM = {
               ],
               [
                 "return input",
-                "Otherwise return the supplied double value. Java exits the method at this instruction."
+                "Otherwise return the supplied `double` value. Java exits the method at this instruction."
               ]
             ]
           }
         },
         {
           "title": "Follow a returned value",
-          "text": "Suppose we call `centered(0.05)`.\n\n- The condition inside the method is true.\n- return 0.0 exits immediately.\n- The calling expression becomes 0.0.\n- In `double forward = centered(0.05);`, Java assigns 0.0 to forward.\n\nNow try centered(-0.5). It skips the first return and returns -0.5. Returning a value does not print it."
+          "text": "Suppose we call `centered(0.05)`.\n\n- The condition inside the method is `true`.\n- `return 0.0` exits immediately.\n- The calling expression becomes 0.0.\n- In `double forward = centered(0.05);`, Java assigns `0.0` to `forward`.\n\nNow try `centered(-0.5)`. It skips the first return and returns -0.5. Returning a value does not print it."
         },
         {
           "title": "Extract the driving calculation",
-          "text": "Create a second new method inside the Robot class, outside the other methods. Move the response curve, turn scaling, mixing, normalization and bounded output requests into it. Keep the approved DRIVE_LIMIT and TURN_SCALE fields.\n\nThis method has two parameters. The word void means it does not return a value; instead it sends motor requests. We call drive(forward, turn); as an action, not as a value to assign to a variable.",
+          "text": "Create a second new method inside the Robot class, outside the other methods. Move the response curve, turn scaling, mixing, normalization and bounded output requests into it. Keep the approved `DRIVE_LIMIT` and `TURN_SCALE` fields.\n\nThis method has two parameters. The word `void` means it does not return a value; instead it sends motor requests. We call `drive(forward, turn)`; as an action, not as a value to assign to a variable.",
           "code": {
             "file": "Robot.java · drive helper",
             "copy": true,
@@ -4481,7 +4628,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Call the helpers from teleopPeriodic()",
-          "text": "Replace only the contents of teleopPeriodic() in TankDrive. Keep controller setup and both stopMotor() calls in teleopExit().\n\n- teleopPeriodic() reads the controller.\n- centered() handles deadband.\n- drive() handles the math and motor requests.\n- If disconnected, call drive(0.0, 0.0) to request zero on both sides.",
+          "text": "Replace only the contents of `teleopPeriodic()` in TankDrive. Keep controller setup and both `stopMotor()` calls in `teleopExit()`.\n\n- `teleopPeriodic()` reads the controller.\n- `centered()` handles deadband.\n- `drive()` handles the math and motor requests.\n- If disconnected, call `drive(0.0, 0.0)` to request zero on both sides.",
           "code": {
             "file": "Robot.java · teleopPeriodic()",
             "copy": false,
@@ -4497,8 +4644,20 @@ window.CURRICULUM = {
         },
         {
           "title": "Verify the same behavior",
-          "text": "We reorganized the program without intending to change how it drives. Predict the results for centered, forward, right turn and combined input before testing.\n\n**Before enabling, check with your mentor:**\n\n- Approved training chassis secured on rated supports, all wheels clear of the floor.\n- Clear test area; no loose objects near moving parts.\n- Verified motor IDs, output/current limits, direction, code and emergency stop/physical cutoff.\n- Robot disabled during editing and deployment; controls centered or released before testing.\n\n**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe.",
+          "text": "We reorganized the program without intending to change how it drives. Predict the results for centered, forward, right turn and combined input before testing.\n\n**During testing:** enable briefly under mentor supervision, then disable. Disable immediately for unexpected motion. Do not approach until motion stops and the rig is made safe.\n\nBefore enabling, check with your mentor:",
           "steps": [
+            {
+              "text": "Confirm the approved training chassis is secured on rated supports with all wheels clear of the floor."
+            },
+            {
+              "text": "Clear the test area and remove loose objects near moving parts."
+            },
+            {
+              "text": "Have your mentor verify motor IDs, output/current limits, direction, code and emergency stop/physical cutoff."
+            },
+            {
+              "text": "Keep the robot disabled during editing and deployment; center or release the controls before testing."
+            },
             {
               "text": "Save, build and deploy while disabled after mentor inspection."
             },
@@ -4526,11 +4685,11 @@ window.CURRICULUM = {
       "errors": [
         [
           "Illegal start of expression",
-          "Check that both helper methods are inside the Robot class but outside teleopPeriodic() and other methods."
+          "Check that both helper methods are inside the Robot class but outside `teleopPeriodic()` and other methods."
         ],
         [
           "Method cannot be applied to given types",
-          "Check the number and types of arguments when calling centered() and drive()."
+          "Check the number and types of arguments when calling `centered()` and `drive()`."
         ],
         [
           "The refactored program drives differently",
@@ -4538,8 +4697,8 @@ window.CURRICULUM = {
         ]
       ],
       "completion": [
-        "I can explain the difference between a parameter, an argument, a returned value and void.",
-        "I can predict the double returned by centered(0.05) and centered(-0.5).",
+        "I can explain the difference between a parameter, an argument, a returned value and `void`.",
+        "I can predict the `double` returned by `centered(0.05)` and `centered(-0.5)`.",
         "I extracted the repeated deadband and driving logic into methods.",
         "I demonstrated or explained the supported chassis's movement with the same approved settings, left it disabled and saved a working version."
       ],

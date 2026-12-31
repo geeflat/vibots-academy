@@ -45,12 +45,12 @@ public class Example {
 
 #### Code explained
 
-- **count** — The name of the variable.
+- **count** — The name of the variable. Refer to it in prose as `count`.
 - **int** — The type of the variable.
 
 ### Observe or experiment
 
-1. Describe an action the student can take.
+1. Describe an action or check the student can perform. Prefer numbered steps for procedures and preparation.
    ![Describe what to look for in this real screenshot.](XX-01-01.png)
 
 2. Ask the student to try an observable change without prescribing the answer.
