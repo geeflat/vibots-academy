@@ -54,3 +54,23 @@
 .code-legend{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
 .code-legend span{width:17px;height:12px;flex:0 0 17px;border-left:3px solid var(--orange);background:#ff9e4830}
 @media(max-width:480px){.shot-region{border-width:1px}.shot-number{width:15px;height:15px;font-size:10px}.shot-notes li p{font-size:13px}}
+
+/* Objective accordion navigation and branching pathways */
+.nav-objective{margin:5px 0 8px;border-bottom:1px solid var(--line);padding-bottom:5px}
+.nav-objective summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;border-radius:6px;padding:9px 5px;font-weight:700;font-size:13px;line-height:1.35;color:var(--ink)}
+.nav-objective summary::-webkit-details-marker{display:none}
+.nav-objective summary:hover{background:#ecebe8}
+.nav-objective.active-objective summary{color:var(--accent)}
+.objective-chevron{width:7px;height:7px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(-45deg);flex-shrink:0;margin:0 3px}
+.nav-objective[open] .objective-chevron{transform:rotate(45deg)}
+.objective-name{flex:1;min-width:0}
+.nav-count{font-size:11px;font-weight:650;color:var(--muted);white-space:nowrap}
+.nav-count.complete,.objective-win{color:var(--green)}
+.nav-lessons{padding-left:8px;margin:2px 0 4px}
+.nav-lessons .lesson-link{padding-left:9px}
+.objective-card.recommended-card{border:2px solid var(--orange);padding:18px}
+.recommended-tag{align-self:flex-start;color:var(--accent);background:var(--soft);font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;margin-bottom:8px}
+.objective-count{font-size:12px;color:var(--muted);margin-bottom:9px}
+.objective-card .meta{padding-top:5px}
+.later-objectives .home-grid{padding:0 12px;margin:0 0 12px}
+.later-objectives .objective-card{min-height:120px}
