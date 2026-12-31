@@ -283,7 +283,7 @@
     },
     "private": {
       "name": "private",
-      "definition": "Limits direct access to the field to code within its declaring class (with Java's nested-class access rules).",
+      "definition": "Limits direct access to the field to its declaring class.",
       "lesson": "mm-declare",
       "section": "Declare the variable"
     },

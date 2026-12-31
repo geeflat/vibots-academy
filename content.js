@@ -284,7 +284,7 @@ window.CURRICULUM = {
     },
     "private": {
       "name": "private",
-      "definition": "Limits direct access to the field to code within its declaring class (with Java's nested-class access rules).",
+      "definition": "Limits direct access to the field to its declaring class.",
       "lesson": "mm-declare",
       "section": "Declare the variable"
     },
@@ -1397,7 +1397,7 @@ window.CURRICULUM = {
               ],
               [
                 "private",
-                "Tells Java that code outside this class cannot directly access the field (with nested-class exceptions)."
+                "For now, think of this field as being for direct use inside our Robot class."
               ],
               [
                 ";",
@@ -1593,7 +1593,7 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Find teleopPeriodic()",
-          "text": "Scroll through Robot.java and find the existing teleopPeriodic() method. Teleop is the mode intended for driver control. WPILib calls this method repeatedly during enabled Teleop, usually every 20 milliseconds (50 times per second). We use it rather than robotPeriodic(), which also runs in other modes. Leave Autonomous and Test alone."
+          "text": "Scroll through Robot.java and find the existing `teleopPeriodic()` method. Teleop is the mode intended for driver control.\n\n- `robotInit()` runs once when the robot program starts.\n- `robotPeriodic()` runs repeatedly in all modes, even when Disabled.\n- `teleopPeriodic()` runs repeatedly during enabled Teleop, usually every 20 milliseconds (50 times per second). Each instruction inside it runs again on the next call.\n\nWe put our motor request in `teleopPeriodic()` so it belongs to driver control. Leave Autonomous and Test alone."
         },
         {
           "title": "Send an output request",
@@ -3475,11 +3475,11 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Define the centered region",
-          "text": "A [[deadband]] is a small region around zero that we treat as zero. Here we choose the example range -0.10 to +0.10, inclusive. Remember Boolean OR (||): at least one comparison must be `true`."
+          "text": "A [[deadband]] is a small region around zero that we treat as zero. Here we choose the example range -0.05 to +0.05, inclusive. Remember Boolean OR (||): at least one comparison must be `true`."
         },
         {
           "title": "Combine deadband and proportional control",
-          "text": "Replace the contents of the existing teleopPeriodic() method, not the entire Robot.java file. Remove any old unconditional motor.set(...) line. Keep the existing teleopExit() neutral request. This example uses 0.10 for both deadband threshold and maximum output, but these are two different numbers with different jobs. Confirm the proper output limit with your mentor.",
+          "text": "Replace the contents of the existing teleopPeriodic() method, not the entire Robot.java file. Remove any old unconditional motor.set(...) line. Keep the existing teleopExit() neutral request. The example deadband threshold (0.05) decides which stick movements to ignore. The output limit (0.10) decides how much output to request. With Driver Station Disabled, check actual centered stick readings; have your mentor approve both values for the rig before enabling.",
           "code": {
             "file": "Robot.java · teleopPeriodic()",
             "copy": false,
@@ -3490,10 +3490,10 @@ window.CURRICULUM = {
               }
             ],
             "highlightLabel": "Outside the deadband request scaled output; otherwise request zero.",
-            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = -controller.getLeftY();\n        if (forward > 0.10 || forward < -0.10) {\n            motor.set(forward * 0.10);\n        } else {\n            motor.set(0.0);\n        }\n    } else {\n        motor.set(0.0);\n    }\n}",
+            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = -controller.getLeftY();\n        if (forward > 0.05 || forward < -0.05) {\n            motor.set(forward * 0.10);\n        } else {\n            motor.set(0.0);\n        }\n    } else {\n        motor.set(0.0);\n    }\n}",
             "parts": [
               [
-                "forward > 0.10 || forward < -0.10",
+                "forward > 0.05 || forward < -0.05",
                 "True on either side of the centered region."
               ],
               [
@@ -3530,11 +3530,11 @@ window.CURRICULUM = {
               }
             ],
             "highlightLabel": "Apply the library deadband before multiplying by the output limit.",
-            "text": "double forward = -controller.getLeftY();\nmotor.set(MathUtil.applyDeadband(forward, 0.10) * 0.10);",
+            "text": "double forward = -controller.getLeftY();\nmotor.set(MathUtil.applyDeadband(forward, 0.05) * 0.10);",
             "parts": [
               [
-                "MathUtil.applyDeadband(forward, 0.10)",
-                "Returns a corrected input value. If forward is 0.05, the result is 0.0. At full stick (1.0), the result is 1.0."
+                "MathUtil.applyDeadband(forward, 0.05)",
+                "Returns a corrected input value. If forward is 0.02, the result is 0.0. At full stick (1.0), the result is 1.0."
               ],
               [
                 "Output scale (0.10)",
@@ -4097,7 +4097,7 @@ window.CURRICULUM = {
               }
             ],
             "highlightLabel": "Each stick controls its own side, with independent deadband and zero requests.",
-            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double left = -controller.getLeftY();\n        double right = -controller.getRightY();\n    \n        if (left > 0.10 || left < -0.10) {\n            leftMotor.set(left * 0.10);\n        } else {\n            leftMotor.set(0.0);\n        }\n    \n        if (right > 0.10 || right < -0.10) {\n            rightMotor.set(right * 0.10);\n        } else {\n            rightMotor.set(0.0);\n        }\n    } else {\n        leftMotor.set(0.0);\n        rightMotor.set(0.0);\n    }\n}"
+            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double left = -controller.getLeftY();\n        double right = -controller.getRightY();\n    \n        if (left > 0.05 || left < -0.05) {\n            leftMotor.set(left * 0.10);\n        } else {\n            leftMotor.set(0.0);\n        }\n    \n        if (right > 0.05 || right < -0.05) {\n            rightMotor.set(right * 0.10);\n        } else {\n            rightMotor.set(0.0);\n        }\n    } else {\n        leftMotor.set(0.0);\n        rightMotor.set(0.0);\n    }\n}"
           },
           "steps": [
             {
@@ -4105,6 +4105,9 @@ window.CURRICULUM = {
             },
             {
               "text": "Keep controller setup and both motors' `teleopExit()` neutral requests."
+            },
+            {
+              "text": "With Driver Station Disabled, check the actual centered stick readings and confirm the example deadband of 0.05 with your mentor."
             },
             {
               "text": "Use only the mentor-approved output limit for both sides. The example 0.10 is not a safe default."
@@ -4249,7 +4252,7 @@ window.CURRICULUM = {
               }
             ],
             "highlightLabel": "The two highlighted arithmetic expressions mix forward and turn.",
-            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = -controller.getLeftY();\n        double turn = controller.getLeftX();\n    \n        if (forward >= -0.10 && forward <= 0.10) {\n            forward = 0.0;\n        }\n        if (turn >= -0.10 && turn <= 0.10) {\n            turn = 0.0;\n        }\n    \n        double left = forward + turn;\n        double right = forward - turn;\n        leftMotor.set(left * 0.10);\n        rightMotor.set(right * 0.10);\n    } else {\n        leftMotor.set(0.0);\n        rightMotor.set(0.0);\n    }\n}"
+            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = -controller.getLeftY();\n        double turn = controller.getLeftX();\n    \n        if (forward >= -0.05 && forward <= 0.05) {\n            forward = 0.0;\n        }\n        if (turn >= -0.05 && turn <= 0.05) {\n            turn = 0.0;\n        }\n    \n        double left = forward + turn;\n        double right = forward - turn;\n        leftMotor.set(left * 0.10);\n        rightMotor.set(right * 0.10);\n    } else {\n        leftMotor.set(0.0);\n        rightMotor.set(0.0);\n    }\n}"
           },
           "steps": [
             {
@@ -4361,7 +4364,7 @@ window.CURRICULUM = {
               }
             ],
             "highlightLabel": "Find the largest magnitude, then divide both requests by it only when needed.",
-            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = -controller.getLeftY();\n        double turn = controller.getLeftX();\n    \n        if (forward >= -0.10 && forward <= 0.10) {\n            forward = 0.0;\n        }\n        if (turn >= -0.10 && turn <= 0.10) {\n            turn = 0.0;\n        }\n    \n        double left = forward + turn;\n        double right = forward - turn;\n        double largest = Math.max(Math.abs(left), Math.abs(right));\n        if (largest > 1.0) {\n            left = left / largest;\n            right = right / largest;\n        }\n        leftMotor.set(left * 0.10);\n        rightMotor.set(right * 0.10);\n    } else {\n        leftMotor.set(0.0);\n        rightMotor.set(0.0);\n    }\n}"
+            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = -controller.getLeftY();\n        double turn = controller.getLeftX();\n    \n        if (forward >= -0.05 && forward <= 0.05) {\n            forward = 0.0;\n        }\n        if (turn >= -0.05 && turn <= 0.05) {\n            turn = 0.0;\n        }\n    \n        double left = forward + turn;\n        double right = forward - turn;\n        double largest = Math.max(Math.abs(left), Math.abs(right));\n        if (largest > 1.0) {\n            left = left / largest;\n            right = right / largest;\n        }\n        leftMotor.set(left * 0.10);\n        rightMotor.set(right * 0.10);\n    } else {\n        leftMotor.set(0.0);\n        rightMotor.set(0.0);\n    }\n}"
           },
           "steps": [
             {
@@ -4553,7 +4556,7 @@ window.CURRICULUM = {
               }
             ],
             "highlightLabel": "New response-curve and turn-scale lines.",
-            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = -controller.getLeftY();\n        double turn = controller.getLeftX();\n    \n        if (forward >= -0.10 && forward <= 0.10) {\n            forward = 0.0;\n        }\n        if (turn >= -0.10 && turn <= 0.10) {\n            turn = 0.0;\n        }\n    \n        forward = forward * Math.abs(forward);\n        turn = turn * Math.abs(turn) * TURN_SCALE;\n    \n        double left = forward + turn;\n        double right = forward - turn;\n        double largest = Math.max(Math.abs(left), Math.abs(right));\n        if (largest > 1.0) {\n            left = left / largest;\n            right = right / largest;\n        }\n        leftMotor.set(left * DRIVE_LIMIT);\n        rightMotor.set(right * DRIVE_LIMIT);\n    } else {\n        leftMotor.set(0.0);\n        rightMotor.set(0.0);\n    }\n}"
+            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = -controller.getLeftY();\n        double turn = controller.getLeftX();\n    \n        if (forward >= -0.05 && forward <= 0.05) {\n            forward = 0.0;\n        }\n        if (turn >= -0.05 && turn <= 0.05) {\n            turn = 0.0;\n        }\n    \n        forward = forward * Math.abs(forward);\n        turn = turn * Math.abs(turn) * TURN_SCALE;\n    \n        double left = forward + turn;\n        double right = forward - turn;\n        double largest = Math.max(Math.abs(left), Math.abs(right));\n        if (largest > 1.0) {\n            left = left / largest;\n            right = right / largest;\n        }\n        leftMotor.set(left * DRIVE_LIMIT);\n        rightMotor.set(right * DRIVE_LIMIT);\n    } else {\n        leftMotor.set(0.0);\n        rightMotor.set(0.0);\n    }\n}"
           },
           "steps": [
             {
@@ -4712,7 +4715,7 @@ window.CURRICULUM = {
               }
             ],
             "highlightLabel": "One helper handles either axis.",
-            "text": "private double centered(double input) {\n    if (input >= -0.10 && input <= 0.10) {\n        return 0.0;\n    }\n    return input;\n}",
+            "text": "private double centered(double input) {\n    if (input >= -0.05 && input <= 0.05) {\n        return 0.0;\n    }\n    return input;\n}",
             "parts": [
               [
                 "private",
@@ -4739,7 +4742,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Follow a returned value",
-          "text": "Suppose we call `centered(0.05)`.\n\n- The condition inside the method is `true`.\n- `return 0.0` exits immediately.\n- The calling expression becomes 0.0.\n- In `double forward = centered(0.05);`, Java assigns `0.0` to `forward`.\n\nNow try `centered(-0.5)`. It skips the first return and returns -0.5. Returning a value does not print it."
+          "text": "Suppose we call `centered(0.03)`.\n\n- The condition inside the method is `true`.\n- `return 0.0` exits immediately.\n- The calling expression becomes 0.0.\n- In `double forward = centered(0.03);`, Java assigns `0.0` to `forward`.\n\nNow try `centered(-0.5)`. It skips the first return and returns -0.5. Returning a value does not print it."
         },
         {
           "title": "Extract the driving calculation",
@@ -4839,7 +4842,7 @@ window.CURRICULUM = {
       ],
       "completion": [
         "I can explain the difference between a parameter, an argument, a returned value and `void`.",
-        "I can predict the `double` returned by `centered(0.05)` and `centered(-0.5)`.",
+        "I can predict the `double` returned by `centered(0.03)` and `centered(-0.5)`.",
         "I extracted the repeated deadband and driving logic into methods.",
         "I demonstrated or explained the supported chassis's movement with the same approved settings, left it disabled and saved a working version."
       ],
@@ -4906,7 +4909,7 @@ window.CURRICULUM = {
           "caption": "Team training network: connected Elastic settings and connection status.",
           "steps": [
             {
-              "text": "Keep the training robot disabled. Connect as in [Connect to the training robot](#mm-connect)."
+              "text": "Keep the training robot Disabled in Driver Station (do not press Enable). Connect as in [Connect to the training robot](#mm-connect)."
             },
             {
               "text": "In VS Code, open the WPILib command palette using the logo at the top right (or Ctrl+Shift+P and search WPILib)."
@@ -4929,7 +4932,10 @@ window.CURRICULUM = {
               "text": "Create a Java Timed Robot project named DashboardPractice using the assigned legacy WPILib version."
             },
             {
-              "text": "Set up Git. Reuse the controller import, declaration and initialization from [Create a controller object](#mc-controller)."
+              "text": "Set up a local Git repository for DashboardPractice using [Initialize Git](#gs-git-init). Make an [initial commit](#gs-first-commit). This keeps your dashboard practice separate from your motor project."
+            },
+            {
+              "text": "Reuse the controller import, declaration and initialization from [Create a controller object](#mc-controller) in DashboardPractice."
             },
             {
               "text": "Do not add motor calls to this project; this branch will first display values with the robot disabled."
@@ -4945,7 +4951,8 @@ window.CURRICULUM = {
       ],
       "completion": [
         "I can distinguish the dashboard from Driver Station.",
-        "I opened Elastic and verified its connection to the training robot."
+        "I opened Elastic and verified its connection to the training robot.",
+        "I created DashboardPractice with its own Git repository and controller setup."
       ],
       "refs": [
         [
@@ -5021,6 +5028,10 @@ window.CURRICULUM = {
                 "A publisher that sends only Boolean values."
               ],
               [
+                "NetworkTableInstance.getDefault()",
+                "Selects the robot program’s usual NetworkTables connection."
+              ],
+              [
                 "getTable(\"Training\")",
                 "Groups our training values under one name."
               ],
@@ -5037,7 +5048,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Send the current button value",
-          "text": "Add this to the existing empty `robotPeriodic()` method (create it once if absent). Unlike teleopPeriodic(), it runs while disabled too. This project has no motor calls.",
+          "text": "The previous code chooses the NetworkTables instance, table and Boolean topic, then creates a publisher. Now we send the button state through that publisher to Elastic.\n\nAdd this to the existing empty `robotPeriodic()` method (create it once if absent). Unlike teleopPeriodic(), it runs while disabled too. This project has no motor calls.",
           "code": {
             "file": "Robot.java · inside robotPeriodic()",
             "copy": true,
@@ -5067,7 +5078,7 @@ window.CURRICULUM = {
           "caption": "Read-only AHeld Boolean widget in Elastic on the mentor-approved training robot.",
           "steps": [
             {
-              "text": "Build and deploy while disabled."
+              "text": "Keep the robot Disabled in Driver Station (do not press Enable). Build and deploy."
             },
             {
               "text": "In Elastic choose Add Widget."
@@ -5186,11 +5197,15 @@ window.CURRICULUM = {
                 "to": 9
               }
             ],
-            "text": "double request = 0.0;\nif (controller.isConnected()) {\n    request = controller.getLeftY();\n    if (request >= -0.10 && request <= 0.10) {\n        request = 0.0;\n    }\n    request = request * 0.10;\n}\nrequestedOutput.set(request);",
+            "text": "double request = 0.0;\nif (controller.isConnected()) {\n    request = -controller.getLeftY();\n    if (request >= -0.05 && request <= 0.05) {\n        request = 0.0;\n    }\n    request = request * 0.10;\n}\nrequestedOutput.set(request);",
             "parts": [
               [
                 "request",
                 "A local variable that holds this call’s calculated request."
+              ],
+              [
+                "-controller.getLeftY()",
+                "Makes forward stick movement positive, just as in our motor-control lesson."
               ],
               [
                 "requestedOutput.set(request)",
@@ -5203,7 +5218,7 @@ window.CURRICULUM = {
           "title": "Watch the number change",
           "steps": [
             {
-              "text": "Build and deploy while disabled."
+              "text": "Keep the robot Disabled in Driver Station (do not press Enable). Build and deploy."
             },
             {
               "text": "In Elastic add the RequestedOutput numeric display from Training."
@@ -5310,7 +5325,7 @@ window.CURRICULUM = {
           "title": "Organize a small display",
           "steps": [
             {
-              "text": "Build and deploy while disabled."
+              "text": "Keep the robot Disabled in Driver Station (do not press Enable). Build and deploy."
             },
             {
               "text": "Add the ControllerStatus text display in Elastic."
@@ -5519,8 +5534,12 @@ window.CURRICULUM = {
           ]
         },
         {
+          "title": "Understand when the robot code runs",
+          "text": "- `robotInit()` runs once when the robot program starts, usually just after deployment or when the controller restarts.\n- Pressing Enable in Driver Station does not restart the program. It enables the selected mode, such as Teleop or Autonomous.\n- `robotPeriodic()` repeats in every mode, including Disabled.\n- `teleopPeriodic()` repeats in enabled Teleop; `autonomousPeriodic()` repeats in enabled Autonomous."
+        },
+        {
           "title": "Print three instructions",
-          "text": "Add these three lines inside the existing empty `robotInit()` method (or add the method once inside the Robot class if it is absent). Robot initialization is called once at startup. The console lets us observe order without moving hardware.",
+          "text": "Add these three print lines inside the existing empty `robotInit()` method. If the method is absent, add the entire method shown once inside the Robot class. The console lets us observe order without moving hardware.",
           "code": {
             "file": "Robot.java · robotInit()",
             "copy": true,
@@ -5547,7 +5566,7 @@ window.CURRICULUM = {
           "title": "Test without motor movement",
           "steps": [
             {
-              "text": "Build and deploy while disabled or run the WPILib desktop simulation. Leave all hardware outputs disabled."
+              "text": "Keep the robot Disabled in Driver Station (do not press Enable). Build and deploy, or run WPILib desktop simulation without hardware outputs."
             },
             {
               "text": "Find the three lines in the Driver Station log/console (or the simulation terminal)."
@@ -5719,7 +5738,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Compare the two loops",
-          "text": "A `for` loop collects the starting value, test and increment into one line. A `while` loop separates them. Both can repeat zero times if the initial condition is false.\n\nDo not use `while (controller.getAButton())` to wait for a button to be released inside a robot method. That could prevent the method from returning."
+          "text": "- A `for` loop is commonly used as a counter when we know how many repetitions we want. It collects the starting value, test and update into one line.\n- A `while` loop can use any Boolean condition, not just a counter. For example, `!controller.isConnected()` means the controller is not connected.\n- Both loops can repeat zero times if the initial condition is `false`.\n\nThe controller condition is an example to read, not code to add to the robot program.\n\nDo not use `while (controller.getAButton())` to wait for a button to be released inside a robot method. That could prevent the method from returning."
         },
         {
           "title": "Test without motor movement",
