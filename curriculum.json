@@ -99,7 +99,7 @@
       "requires": [
         "mm"
       ],
-      "recommendedNext": "td",
+      "recommendedNext": "oc",
       "title": "Control a motor with a controller",
       "goal": "Use buttons and joystick inputs to control a motor.",
       "lessons": [
@@ -116,9 +116,24 @@
       ]
     },
     {
-      "id": "td",
+      "id": "oc",
       "requires": [
         "mc"
+      ],
+      "recommendedNext": "td",
+      "title": "Organize your code",
+      "goal": "Make your working motor program easier to read and change without changing how it behaves.",
+      "lessons": [
+        "oc-scope",
+        "oc-constants",
+        "oc-method",
+        "oc-return"
+      ]
+    },
+    {
+      "id": "td",
+      "requires": [
+        "oc"
       ],
       "title": "Drive a tank robot",
       "goal": "Combine two motors into a controllable drivetrain.",
@@ -152,7 +167,7 @@
     {
       "id": "am",
       "requires": [
-        "mc"
+        "oc"
       ],
       "title": "Automate motor movement",
       "goal": "Use timing and code to create repeatable movement.",
@@ -173,7 +188,8 @@
     {
       "id": "rs",
       "requires": [
-        "bd"
+        "bd",
+        "oc"
       ],
       "title": "Respond to sensors",
       "goal": "Read a distance sensor, display feedback, and safely limit a motor request.",
@@ -394,12 +410,14 @@
     "constant": {
       "name": "Constant",
       "definition": "A named value that stays fixed during execution. Java commonly uses static final for shared numeric constants; final prevents reassignment.",
-      "lesson": "td-scale"
+      "lesson": "oc-constants",
+      "section": "Declare two constants"
     },
     "parameter": {
       "name": "Parameter",
       "definition": "A named input declared by a method. A caller supplies an argument for it when calling the method.",
-      "lesson": "td-methods"
+      "lesson": "oc-method",
+      "section": "Define the helper"
     },
     "double": {
       "name": "double",
@@ -414,7 +432,8 @@
     "return_value": {
       "name": "Return value",
       "definition": "The result a method gives back to its caller. Its declared return type determines what type of value it can return; void means no value.",
-      "lesson": "td-methods"
+      "lesson": "oc-return",
+      "section": "Write a method that calculates deadband"
     },
     "loop": {
       "name": "Loop",
@@ -431,20 +450,20 @@
     "periodic": {
       "name": "Periodic method",
       "definition": "A method called repeatedly by the robot framework at a scheduled interval.",
-      "lesson": "am-periodic",
-      "section": "Use the existing robot loop"
+      "lesson": "mm-output",
+      "section": "Find teleopPeriodic()"
     },
     "state": {
       "name": "State",
       "definition": "Information remembered by a program to describe what it is doing now.",
-      "lesson": "am-state",
-      "section": "Compare two places to declare a value"
+      "lesson": "oc-scope",
+      "section": "Print only once"
     },
     "flag": {
       "name": "Flag",
       "definition": "A Boolean variable used to remember a yes/no condition.",
-      "lesson": "am-state",
-      "section": "Use a Boolean flag"
+      "lesson": "oc-scope",
+      "section": "Add a field to remember a message"
     },
     "timer": {
       "name": "Timer",
@@ -505,6 +524,30 @@
       "definition": "Using distinct transition thresholds so small fluctuations do not repeatedly switch state.",
       "lesson": "rs-hysteresis",
       "section": "Choose two thresholds"
+    },
+    "field": {
+      "name": "Field",
+      "definition": "A variable declared inside a class but outside its methods. An instance field retains its value between calls while the object exists.",
+      "lesson": "oc-scope",
+      "section": "Find where the variables live"
+    },
+    "local_variable": {
+      "name": "Local variable",
+      "definition": "A variable declared inside a method or block, available within its scope. Its declaration is executed each time the program reaches it.",
+      "lesson": "oc-scope",
+      "section": "Find where the variables live"
+    },
+    "scope": {
+      "name": "Scope",
+      "definition": "The part of a program where a declared name can be used.",
+      "lesson": "oc-scope",
+      "section": "Find where the variables live"
+    },
+    "refactoring": {
+      "name": "Refactoring",
+      "definition": "Reorganizing code without intentionally changing its observable behavior.",
+      "lesson": "oc-return",
+      "section": "Verify the refactoring"
     }
   }
 }

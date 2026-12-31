@@ -260,11 +260,23 @@ def compile_curriculum():
         if o.get('recommendedNext') and o['recommendedNext'] not in objectives: raise ValueError('Unknown recommended objective')
         for id in o['lessons']:
             if lessons[id]['objective']!=o['id']: raise ValueError('Incorrect objective for '+id)
+    def prerequisite_closure(id):
+        return {ancestor for parent in objectives[id].get('requires', [])
+                for ancestor in (parent, *prerequisite_closure(parent))}
+    closure={id: prerequisite_closure(id) for id in objectives}
+    def taught_by(lesson, source_id):
+        source=lessons[source_id]
+        if source['objective'] == lesson['objective']:
+            ordered=objectives[lesson['objective']]['lessons']
+            return ordered.index(source_id) <= ordered.index(lesson['id'])
+        return source['objective'] in closure[lesson['objective']]
     pending={r['path'] for r in json.loads((ROOT/'image-inventory.json').read_text(encoding='utf-8')) if r.get('pending')}
     missing=set()
     for l in lessons.values():
         for id in l.get('recall',[]):
             if id not in lessons: raise ValueError(l['id']+' has unknown recap '+id)
+            if id == l['id'] or not taught_by(l, id):
+                raise ValueError(l['id']+' has recap outside its prerequisite path: '+id)
         for path in iter_images(l):
             if not (ROOT/path).is_file():
                 if path not in pending: raise ValueError('Missing screenshot: '+path)
@@ -281,6 +293,8 @@ def compile_curriculum():
     for l in lessons.values():
         for marker in re.findall(r'\[\[(\w+)\]\]', json.dumps(l)):
             if marker not in data['terms']: raise ValueError(l['id']+' has unknown glossary marker '+marker)
+            if not taught_by(l, data['terms'][marker]['lesson']):
+                raise ValueError(l['id']+' uses glossary concept outside its prerequisite path: '+marker)
     for reminder in data.get('gitReminders',{}).values():
         if any(id not in lessons for id in reminder['links']): raise ValueError('Invalid Git reminder link')
     data['lessons']=[lessons[id] for id in order]

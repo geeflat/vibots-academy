@@ -45,7 +45,8 @@ const remaining=o=>o.lessons.find(id=>!completed.has(id));
 const target=o=>remaining(o)||o.lessons[0];
 const available=()=>objectives.filter(o=>o.lessons.length&&ready(o)&&!done(o));
 function remember(l){if(completed.has(l.id))return;lastLesson=l.id;try{localStorage.setItem(resumeKey,l.id);}catch{}}
-function recommended(){const last=lookup[lastLesson];if(last){const o=objectiveById[last.objective];if(ready(o)&&!done(o))return o;const next=objectiveById[o.recommendedNext];if(next&&available().includes(next))return next;}return available()[0];}
+function nextRecommendation(o){const next=objectiveById[o.recommendedNext];function unlockedPrereq(x){if(!x||done(x))return null;if(x.lessons.length&&ready(x))return x;for(const id of x.requires||[]){const candidate=unlockedPrereq(objectiveById[id]);if(candidate)return candidate;}return null;}return unlockedPrereq(next);}
+function recommended(){const last=lookup[lastLesson];if(last){const o=objectiveById[last.objective];if(ready(o)&&!done(o))return o;const next=nextRecommendation(o);if(next)return next;}return available()[0];}
 function unmet(o){return (o.requires||[]).filter(id=>!done(objectiveById[id])).map(id=>objectiveById[id].title);}
 function objectiveCard(o,rec=false){
   const count=o.lessons.filter(id=>completed.has(id)).length;
@@ -57,7 +58,7 @@ function choiceGrid(os,rec){return '<div class="home-grid">'+os.map(o=>objective
 function pageNext(o){
   if(!o.lessons.length){pageLocked(o);return;}
   if(!done(o)){const next=remaining(o);main.innerHTML='<header class="lesson-head"><h1>Finish '+esc(o.title)+'</h1><p class="subtitle">There are still lessons to complete in this objective.</p></header><a class="button primary" href="#'+next+'">Continue '+esc(lookup[next].title)+' →</a>';context.innerHTML='';return;}
-  const choices=available(),direct=choices.filter(x=>(x.requires||[]).includes(o.id)),rec=choices.find(x=>x.id===o.recommendedNext)||direct[0]||recommended();
+  const choices=available(),direct=choices.filter(x=>(x.requires||[]).includes(o.id)),rec=nextRecommendation(o)||direct[0]||recommended();
   const ordered=[...(rec?[rec]:[]),...direct.filter(x=>x!==rec),...choices.filter(x=>x!==rec&&!direct.includes(x))];
   const upcoming=objectives.filter(x=>!x.lessons.length&&(x.requires||[]).includes(o.id));
   main.innerHTML='<div class="crumb"><a href="#home">Academy</a><span>›</span>'+esc(o.title)+'</div><header class="lesson-head"><div class="eyebrow objective-win">✓ Objective complete</div><h1>'+esc(o.title)+'</h1><p class="subtitle">'+esc(o.goal)+'</p></header><h2>What would you like to learn next?</h2><p class="muted">Choose an objective that interests you. You can come back to the others later.</p>'+(ordered.length?choiceGrid(ordered,rec):'<p class="block muted">You’ve completed all currently available objectives.</p>')+(upcoming.length?'<h2>Coming next in this path</h2>'+choiceGrid(upcoming):'')+'<a href="#home" class="button">View all learning paths</a>';

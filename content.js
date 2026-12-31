@@ -100,7 +100,7 @@ window.CURRICULUM = {
       "requires": [
         "mm"
       ],
-      "recommendedNext": "td",
+      "recommendedNext": "oc",
       "title": "Control a motor with a controller",
       "goal": "Use buttons and joystick inputs to control a motor.",
       "lessons": [
@@ -117,9 +117,24 @@ window.CURRICULUM = {
       ]
     },
     {
-      "id": "td",
+      "id": "oc",
       "requires": [
         "mc"
+      ],
+      "recommendedNext": "td",
+      "title": "Organize your code",
+      "goal": "Make your working motor program easier to read and change without changing how it behaves.",
+      "lessons": [
+        "oc-scope",
+        "oc-constants",
+        "oc-method",
+        "oc-return"
+      ]
+    },
+    {
+      "id": "td",
+      "requires": [
+        "oc"
       ],
       "title": "Drive a tank robot",
       "goal": "Combine two motors into a controllable drivetrain.",
@@ -153,7 +168,7 @@ window.CURRICULUM = {
     {
       "id": "am",
       "requires": [
-        "mc"
+        "oc"
       ],
       "title": "Automate motor movement",
       "goal": "Use timing and code to create repeatable movement.",
@@ -174,7 +189,8 @@ window.CURRICULUM = {
     {
       "id": "rs",
       "requires": [
-        "bd"
+        "bd",
+        "oc"
       ],
       "title": "Respond to sensors",
       "goal": "Read a distance sensor, display feedback, and safely limit a motor request.",
@@ -395,12 +411,14 @@ window.CURRICULUM = {
     "constant": {
       "name": "Constant",
       "definition": "A named value that stays fixed during execution. Java commonly uses static final for shared numeric constants; final prevents reassignment.",
-      "lesson": "td-scale"
+      "lesson": "oc-constants",
+      "section": "Declare two constants"
     },
     "parameter": {
       "name": "Parameter",
       "definition": "A named input declared by a method. A caller supplies an argument for it when calling the method.",
-      "lesson": "td-methods"
+      "lesson": "oc-method",
+      "section": "Define the helper"
     },
     "double": {
       "name": "double",
@@ -415,7 +433,8 @@ window.CURRICULUM = {
     "return_value": {
       "name": "Return value",
       "definition": "The result a method gives back to its caller. Its declared return type determines what type of value it can return; void means no value.",
-      "lesson": "td-methods"
+      "lesson": "oc-return",
+      "section": "Write a method that calculates deadband"
     },
     "loop": {
       "name": "Loop",
@@ -432,20 +451,20 @@ window.CURRICULUM = {
     "periodic": {
       "name": "Periodic method",
       "definition": "A method called repeatedly by the robot framework at a scheduled interval.",
-      "lesson": "am-periodic",
-      "section": "Use the existing robot loop"
+      "lesson": "mm-output",
+      "section": "Find teleopPeriodic()"
     },
     "state": {
       "name": "State",
       "definition": "Information remembered by a program to describe what it is doing now.",
-      "lesson": "am-state",
-      "section": "Compare two places to declare a value"
+      "lesson": "oc-scope",
+      "section": "Print only once"
     },
     "flag": {
       "name": "Flag",
       "definition": "A Boolean variable used to remember a yes/no condition.",
-      "lesson": "am-state",
-      "section": "Use a Boolean flag"
+      "lesson": "oc-scope",
+      "section": "Add a field to remember a message"
     },
     "timer": {
       "name": "Timer",
@@ -506,6 +525,30 @@ window.CURRICULUM = {
       "definition": "Using distinct transition thresholds so small fluctuations do not repeatedly switch state.",
       "lesson": "rs-hysteresis",
       "section": "Choose two thresholds"
+    },
+    "field": {
+      "name": "Field",
+      "definition": "A variable declared inside a class but outside its methods. An instance field retains its value between calls while the object exists.",
+      "lesson": "oc-scope",
+      "section": "Find where the variables live"
+    },
+    "local_variable": {
+      "name": "Local variable",
+      "definition": "A variable declared inside a method or block, available within its scope. Its declaration is executed each time the program reaches it.",
+      "lesson": "oc-scope",
+      "section": "Find where the variables live"
+    },
+    "scope": {
+      "name": "Scope",
+      "definition": "The part of a program where a declared name can be used.",
+      "lesson": "oc-scope",
+      "section": "Find where the variables live"
+    },
+    "refactoring": {
+      "name": "Refactoring",
+      "definition": "Reorganizing code without intentionally changing its observable behavior.",
+      "lesson": "oc-return",
+      "section": "Verify the refactoring"
     }
   },
   "lessons": [
@@ -3579,6 +3622,518 @@ window.CURRICULUM = {
       ]
     },
     {
+      "id": "oc-scope",
+      "label": "OC-01",
+      "objective": "oc",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "Java 17 / WPILib 2026 TimedRobot"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; toolchain and hardware validation pending"
+      },
+      "gitReminder": [
+        "before"
+      ],
+      "title": "Remember a value between method calls",
+      "learn": "Recognize where a variable can be used and why a field can remember information between calls.",
+      "why": "Our motor program works. Soon we'll want the robot to remember things, such as whether an action has already started. Before we add that behavior, let's see where to keep that information.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "Your working single-motor project from Controller Motor Control",
+        "Driver Station (if testing on the training robot)"
+      ],
+      "recall": [
+        "mm-declare",
+        "mm-output",
+        "mc-deadband",
+        "mc-boolean"
+      ],
+      "sections": [
+        {
+          "title": "Find where the variables live",
+          "text": "Open your saved single-motor project from MC-10. Keep the robot Disabled in Driver Station. We'll organize the existing project, not create another motor program.\n\n- A [[field]] is declared inside the class, outside its methods. Our `motor` and `controller` are fields.\n- A [[local_variable]] is declared inside a method or block. In MC-10, `forward` is a local variable inside the connected-controller branch.\n- [[scope]] describes where a name can be used in code. `forward` belongs to that branch; other methods cannot refer directly to it.\n\nA local declaration is initialized again each time execution reaches it. A field retains its value between calls unless code changes it or the object is recreated."
+        },
+        {
+          "title": "Add a field to remember a message",
+          "text": "We want a message to appear once, not 50 times per second. Add this beside your existing motor and controller fields.",
+          "code": {
+            "file": "Robot.java · fields",
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "private boolean announced = false;",
+            "parts": [
+              [
+                "announced",
+                "A [[flag]] that remembers whether the message has already appeared."
+              ],
+              [
+                "false",
+                "Its starting value. We have not printed the message yet."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Print only once",
+          "text": "Insert the highlighted lines into the existing `robotPeriodic()` method. If it does not exist, add the entire method once inside Robot, outside its other methods. Do not put motor commands here.",
+          "code": {
+            "file": "Robot.java · robotPeriodic()",
+            "highlights": [
+              {
+                "from": 3,
+                "to": 6
+              }
+            ],
+            "text": "@Override\npublic void robotPeriodic() {\n    if (!announced) {\n        System.out.println(\"Robot program ready\");\n        announced = true;\n    }\n}",
+            "copyText": "if (!announced) {\n    System.out.println(\"Robot program ready\");\n    announced = true;\n}",
+            "parts": [
+              [
+                "!announced",
+                "Is the message still unprinted?"
+              ],
+              [
+                "System.out.println(...)",
+                "Sends one line of text to the console."
+              ],
+              [
+                "announced = true",
+                "Remembers that the message has been printed. Information remembered by the program is its [[state]]."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Follow the next few calls",
+          "text": "- First call: `announced` is `false`. Print the message and set it to `true`.\n- Second call: `!announced` is `false`. Skip the block.\n- Later calls: the flag is still `true`. Nothing prints.\n\nIf we declared and initialized `boolean announced = false;` inside robotPeriodic() before the condition instead, it would reset to `false` on every call. The message would repeat. Read that example; do not run the repeating-print version on the robot."
+        },
+        {
+          "title": "Check the result and clean up",
+          "steps": [
+            {
+              "text": "Save and build. If a mentor approves the deployment, keep Driver Station Disabled and look for one message in the console after deployment. You do not need to enable the robot."
+            },
+            {
+              "text": "If a robot is unavailable, trace the calls with your mentor instead."
+            },
+            {
+              "text": "Remove the four print-test lines and the temporary `announced` field. Leave any existing unrelated code and the motor control unchanged."
+            },
+            {
+              "text": "Build again."
+            }
+          ]
+        }
+      ],
+      "errors": [
+        [
+          "Cannot find symbol: announced",
+          "Check the spelling and that the field is inside Robot, outside all methods. See [Put code in the right place](#dbg-scope) for optional debugging practice."
+        ]
+      ],
+      "completion": [
+        "I can distinguish a field from a local variable in my program.",
+        "I observed or traced why the message appears only once.",
+        "I removed the temporary print code and built the project."
+      ]
+    },
+    {
+      "id": "oc-constants",
+      "label": "OC-02",
+      "objective": "oc",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "Java 17",
+          "WPILib 2026 TimedRobot / XboxController",
+          "Phoenix 6 TalonFX 26.x"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; toolchain and hardware validation pending"
+      },
+      "title": "Give your settings names",
+      "learn": "Use named constants to keep settings in one place.",
+      "why": "Our motor code has numbers for deadband and maximum output. If we change the deadband, we have to find both comparisons and remember to change both. A named setting makes that easier.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "Your single-motor practice project"
+      ],
+      "recall": [
+        "mc-deadband",
+        "oc-scope",
+        "mm-declare"
+      ],
+      "sections": [
+        {
+          "title": "Declare two constants",
+          "text": "A [[constant]] is a programming term for a value that stays fixed while the program runs. In Java, we commonly use `static final` for shared numeric constants.\n\nAdd these fields outside all methods, next to your existing declarations. The numbers shown are the MC-10 examples; use the same mentor-approved values you already tested. We are not adjusting the rig's settings in this lesson.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 2
+              }
+            ],
+            "text": "private static final double DEADBAND = 0.05;\nprivate static final double OUTPUT_LIMIT = 0.10;",
+            "parts": [
+              [
+                "static",
+                "This setting belongs to the class rather than to each individual Robot object."
+              ],
+              [
+                "final",
+                "Java prevents us from assigning a different value after initialization."
+              ],
+              [
+                "double",
+                "A numeric type that can represent decimal values."
+              ],
+              [
+                "DEADBAND",
+                "The name of the centered-stick threshold."
+              ],
+              [
+                "OUTPUT_LIMIT",
+                "The name of the approved maximum output magnitude."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Recognize the naming convention",
+          "text": "Java is case-sensitive. Programmers use different capitalization to make the purpose of a name easier to recognize.\n\nCapital letters do not make a constant; `final` prevents reassignment. To tune a constant later, edit its declaration and rebuild.",
+          "parts": [
+            [
+              "lowerCamelCase",
+              "Variables and methods, like `leftMotor` or `getLeftY()`."
+            ],
+            [
+              "UPPER_SNAKE_CASE",
+              "Constants, like `OUTPUT_LIMIT`."
+            ],
+            [
+              "UpperCamelCase (PascalCase)",
+              "Class names, like `Robot` or `TalonFX`."
+            ]
+          ]
+        },
+        {
+          "title": "Replace the old numbers",
+          "text": "Use the hand-written deadband version from MC-10, not the optional MathUtil illustration. Replace the existing teleopPeriodic() body as shown, preserving the controller check, both zero-output branches and `teleopExit()`.",
+          "code": {
+            "file": "Robot.java · teleopPeriodic()",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 5,
+                "to": 6
+              }
+            ],
+            "highlightLabel": "The same calculations now refer to named settings.",
+            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = -controller.getLeftY();\n        if (forward > DEADBAND || forward < -DEADBAND) {\n            motor.set(forward * OUTPUT_LIMIT);\n        } else {\n            motor.set(0.0);\n        }\n    } else {\n        motor.set(0.0);\n    }\n}"
+          }
+        },
+        {
+          "title": "Check what has changed",
+          "steps": [
+            {
+              "text": "Find the two uses of `DEADBAND` and the use of `OUTPUT_LIMIT`."
+            },
+            {
+              "text": "Explain which one decides when the motor should move, and which one limits the output."
+            },
+            {
+              "text": "Save and build with Driver Station Disabled. Build only; we'll test the completed refactoring later."
+            }
+          ]
+        }
+      ],
+      "errors": [
+        [
+          "Cannot assign a value to final variable",
+          "A constant is not a value that can be reassigned while the program runs. Edit its original declaration when tuning with mentor approval."
+        ]
+      ],
+      "completion": [
+        "I moved the two existing settings to class constants.",
+        "I recognize the naming styles and can explain why changing only the constant declaration updates all its references.",
+        "My program builds."
+      ]
+    },
+    {
+      "id": "oc-method",
+      "label": "OC-03",
+      "objective": "oc",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "Java 17",
+          "WPILib 2026 TimedRobot",
+          "Phoenix 6 TalonFX 26.x"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; toolchain and hardware validation pending"
+      },
+      "title": "Create a helper method that performs an action",
+      "learn": "Create and call your own method with a parameter.",
+      "why": "We want every motor request in this exercise to use the same output scale. Instead of repeating that calculation wherever we need it, let's give it a name.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "Your single-motor practice project"
+      ],
+      "recall": [
+        "mm-anatomy",
+        "oc-constants",
+        "mm-init"
+      ],
+      "sections": [
+        {
+          "title": "Define the helper",
+          "text": "We have already called methods written by other programmers, such as `motor.set(...)`. Now write our own inside Robot, outside all existing methods.",
+          "code": {
+            "file": "Robot.java · new helper method",
+            "highlights": [
+              {
+                "from": 1,
+                "to": 3
+              }
+            ],
+            "text": "private void setScaledOutput(double input) {\n    motor.set(input * OUTPUT_LIMIT);\n}",
+            "parts": [
+              [
+                "private",
+                "The helper is for direct use inside Robot."
+              ],
+              [
+                "void",
+                "Performs an action without returning a value."
+              ],
+              [
+                "setScaledOutput",
+                "The name of our new method."
+              ],
+              [
+                "double input",
+                "A [[parameter]]: a named input to the method, accessible within it. Here it represents a controller reading from -1.0 to 1.0."
+              ],
+              [
+                "motor.set(...)",
+                "Uses the existing motor field and output constant to send the request."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Call the method",
+          "text": "Replace the positive/negative proportional request and both zero-output requests inside teleopPeriodic() with calls to the helper. Keep the connection guard and deadband exactly as before. Leave `teleopExit()` unchanged.",
+          "code": {
+            "file": "Robot.java · teleopPeriodic()",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 6,
+                "to": 8
+              },
+              {
+                "from": 11,
+                "to": 11
+              }
+            ],
+            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = -controller.getLeftY();\n        if (forward > DEADBAND || forward < -DEADBAND) {\n            setScaledOutput(forward);\n        } else {\n            setScaledOutput(0.0);\n        }\n    } else {\n        setScaledOutput(0.0);\n    }\n}",
+            "parts": [
+              [
+                "setScaledOutput(forward)",
+                "Passes the joystick value as an [[argument]] to our helper."
+              ],
+              [
+                "setScaledOutput(0.0)",
+                "Passes zero using the same method. The resulting request is still zero."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Follow a call",
+          "text": "Defining the method alone does not make it run. Only calling it does.\n\nSuppose `forward` is 0.5 and `OUTPUT_LIMIT` is 0.10.",
+          "steps": [
+            {
+              "text": "Java enters `setScaledOutput()` with `input` equal to 0.5."
+            },
+            {
+              "text": "The calculation requests 0.05 from the motor."
+            },
+            {
+              "text": "The helper finishes, and Java continues where it was called."
+            }
+          ]
+        },
+        {
+          "title": "Check your code",
+          "text": "Save and build with Driver Station Disabled. Build only; do not deploy this intermediate step."
+        }
+      ],
+      "errors": [
+        [
+          "Illegal start of expression",
+          "Check that the new method is inside the Robot class, not inside teleopPeriodic()."
+        ],
+        [
+          "Method cannot be applied to given types",
+          "Check the spelling and that the call supplies one numeric argument."
+        ]
+      ],
+      "completion": [
+        "I can identify the method declaration, name, parameter and a call to it.",
+        "I can explain why the helper performs an action but returns no value.",
+        "My program builds."
+      ]
+    },
+    {
+      "id": "oc-return",
+      "label": "OC-04",
+      "objective": "oc",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "Java 17",
+          "WPILib 2026 TimedRobot / XboxController",
+          "Phoenix 6 TalonFX 26.x"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; toolchain and hardware validation pending"
+      },
+      "gitReminder": [
+        "after"
+      ],
+      "title": "Create a helper method that returns a value",
+      "learn": "Return a calculated value and use it in another part of your program.",
+      "why": "Soon we'll have two joystick axes, sensors and several different calculations. A method that gives us a result lets us reuse the same calculation instead of duplicating it.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "Your single-motor practice project",
+        "2026 Driver Station and mentor-approved rig if testing"
+      ],
+      "recall": [
+        "oc-method",
+        "oc-constants",
+        "mc-relational"
+      ],
+      "sections": [
+        {
+          "title": "Write a method that calculates deadband",
+          "text": "A [[return_value]] is the result a method gives back to the code that called it. Add this helper inside Robot, outside other methods.",
+          "code": {
+            "file": "Robot.java · new helper method",
+            "highlights": [
+              {
+                "from": 1,
+                "to": 6
+              }
+            ],
+            "text": "private double centered(double input) {\n    if (input >= -DEADBAND && input <= DEADBAND) {\n        return 0.0;\n    }\n    return input;\n}",
+            "parts": [
+              [
+                "double",
+                "Before the method name, this means the result must be a number of type double."
+              ],
+              [
+                "double input",
+                "Inside the parentheses, this defines a parameter of type double."
+              ],
+              [
+                "return 0.0",
+                "Gives zero back and immediately exits the method."
+              ],
+              [
+                "return input",
+                "If the first return did not run, gives back the original value."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Compare the types of results",
+          "text": "- `getAButton()` returns a `boolean`.\n- `getLeftY()` returns a `double`.\n- A method could also return an `int` or a `String`.\n- `setScaledOutput(...)` is `void`: it returns no value.\n\nA non-void method must return a compatible value on every path that finishes normally."
+        },
+        {
+          "title": "Follow two example calls",
+          "text": "With our example `DEADBAND` of 0.05:\n\n- `centered(0.02)` returns 0.0.\n- `centered(-0.6)` returns -0.6.\n\nTry predicting the results of `centered(0.5)` and `centered(-0.05)`. Returning a value does not print it or move a motor."
+        },
+        {
+          "title": "Use both helpers",
+          "text": "Replace the whole existing teleopPeriodic() body, keeping the constants, both helper methods, controller initialization and teleopExit() neutral request.",
+          "code": {
+            "file": "Robot.java · teleopPeriodic()",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 4,
+                "to": 5
+              }
+            ],
+            "highlightLabel": "Get a corrected reading and pass it to the output helper.",
+            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = centered(-controller.getLeftY());\n        setScaledOutput(forward);\n    } else {\n        setScaledOutput(0.0);\n    }\n}",
+            "parts": [
+              [
+                "centered(-controller.getLeftY())",
+                "Calculates and returns the deadband-corrected forward value."
+              ],
+              [
+                "setScaledOutput(forward)",
+                "Takes that value and requests the scaled motor output."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Verify the refactoring",
+          "text": "We reorganized the code without intending to change its behavior. This kind of improvement is called [[refactoring]].\n\nZero output is not a physical safety stop.",
+          "steps": [
+            {
+              "text": "Save and build with Driver Station Disabled. Check the same approved deadband and output limit as in MC-10."
+            },
+            {
+              "text": "Trace centered, positive, negative and disconnected inputs. Check that each produces the same result as before."
+            },
+            {
+              "text": "If the rig is available, have your mentor verify code, controller slot, motor ID, current/output limits, direction, physical cutoff and a clear secured unloaded rig before deploying. Deploy while Disabled."
+            },
+            {
+              "text": "With controls centered, enable Teleop briefly under mentor supervision only. Compare with the previous motor behavior. Disable immediately for unexpected movement; do not approach until motion stops and the rig is safe."
+            },
+            {
+              "text": "Leave the rig disabled. If hardware is unavailable, record actual testing as pending and discuss your build and traces with a mentor."
+            },
+            {
+              "text": "Commit the working code and push to the approved repository."
+            }
+          ]
+        }
+      ],
+      "errors": [
+        [
+          "Missing return statement",
+          "Trace every path through centered(). Make sure a double is returned even when the condition is false."
+        ],
+        [
+          "The behavior changed",
+          "Disable. Compare the old and new settings, conditions and order of operations. Keep the controller guard and zero-output request."
+        ]
+      ],
+      "completion": [
+        "I can explain the difference between a void method and a method with a return value.",
+        "I can trace a joystick value through both helpers.",
+        "I built and traced or safely tested the refactored motor program, and saved the checkpoint."
+      ]
+    },
+    {
       "id": "td-two-motors",
       "label": "TD-01",
       "objective": "td",
@@ -4474,12 +5029,13 @@ window.CURRICULUM = {
         "td-normalize",
         "mm-declare",
         "mc-deadband",
-        "mc-proportional"
+        "mc-proportional",
+        "oc-constants"
       ],
       "sections": [
         {
           "title": "Name the two tuning values",
-          "text": "A [[constant]] is a programming term for a value that stays fixed while the program runs. Java commonly declares shared numeric constants with `static` `final`.\n\n- `final` prevents reassignment.\n- `static` makes the field belong to the class, rather than each separate Robot object.\n\nPut the two fields below inside the Robot class, outside its methods. `DRIVE_LIMIT` is the motor output ceiling; `TURN_SCALE` adjusts turning input before mixing.",
+          "text": "Reuse the [[constant]] pattern from Organize your code. This is the separate TankDrive project, so declare its own two settings.\n\nPut the two fields below inside the Robot class, outside its methods. `DRIVE_LIMIT` is the motor output ceiling; `TURN_SCALE` adjusts turning input before mixing.",
           "code": {
             "file": "Robot.java · fields",
             "copy": false,
@@ -4518,24 +5074,6 @@ window.CURRICULUM = {
               ]
             ]
           }
-        },
-        {
-          "title": "Recognize naming conventions",
-          "text": "Java is case-sensitive: driveLimit and `DRIVE_LIMIT` are different names. Programmers follow naming conventions to communicate what a name represents. These conventions help humans read code; capitalization does not turn a variable into a constant.",
-          "parts": [
-            [
-              "lowerCamelCase",
-              "Variables and methods, for example `leftMotor`, `turnScale` or `getLeftY()`. Start lowercase and capitalize each following word."
-            ],
-            [
-              "UPPER_SNAKE_CASE",
-              "Constants, for example `DRIVE_LIMIT`. Use uppercase letters and underscores between words so fixed settings stand out."
-            ],
-            [
-              "UpperCamelCase (PascalCase)",
-              "Class names, for example Robot, `TalonFX` or `XboxController`."
-            ]
-          ]
         },
         {
           "title": "Shape the input",
@@ -4673,38 +5211,18 @@ window.CURRICULUM = {
         "mm-declare",
         "mm-anatomy",
         "mc-boolean",
-        "td-tank"
+        "td-tank",
+        "oc-method",
+        "oc-return"
       ],
       "sections": [
         {
-          "title": "Decide what a method gives back",
-          "text": "In Java, a function inside a class is called a method. A [[return_value]] is the result a method gives back to its caller.\n\n- `getAButton()` returns a `boolean`.\n- `getLeftY()` returns a `double`.\n- `motor.set(...)` performs an action and does not return a value.\n\nThe return type appears immediately before the method name. A method returning `double` must return a compatible numeric value on every path that completes normally. A `void` method can use `return;` to exit early but cannot return a value.",
-          "parts": [
-            [
-              "double",
-              "Returns a number that can have decimals."
-            ],
-            [
-              "int",
-              "Returns a whole number."
-            ],
-            [
-              "boolean",
-              "Returns `true` or `false`."
-            ],
-            [
-              "String",
-              "Returns text."
-            ],
-            [
-              "void",
-              "Returns no value; the method can still perform an action."
-            ]
-          ]
+          "title": "Identify what we can reuse",
+          "text": "Recall from our single-motor program that a helper may calculate a [[return_value]] or perform an action. Here we will reuse the deadband calculation for two joystick axes, then move driving math into one method that accepts two inputs."
         },
         {
           "title": "Remove repeated deadband code",
-          "text": "We used almost identical deadband logic for the forward and turn axes. Create a method named centered inside Robot, outside `teleopPeriodic()` and all other methods.\n\nA [[parameter]] is a named input declared inside a method's parentheses. When calling centered, Java supplies the argument's value to input.\n\nThe keyword `return` immediately exits the method and gives a compatible value back to the caller. Here the return type is `double`.",
+          "text": "We used almost identical deadband logic for the forward and turn axes. Create a method named centered inside Robot, outside `teleopPeriodic()` and all other methods.\n\nRecall that a [[parameter]] is the named input to a helper. Here we use the same centered logic as OC-04, with the example deadband used in TankDrive. Keep the actual mentor-approved deadband.",
           "code": {
             "file": "Robot.java · helper method",
             "copy": true,
@@ -4991,7 +5509,9 @@ window.CURRICULUM = {
       "recall": [
         "bd-open",
         "mc-boolean",
-        "mc-controller"
+        "mc-controller",
+        "mm-declare",
+        "mm-output"
       ],
       "sections": [
         {
@@ -5790,7 +6310,8 @@ window.CURRICULUM = {
       "recall": [
         "am-while",
         "mm-anatomy",
-        "mm-output"
+        "mm-output",
+        "oc-scope"
       ],
       "sections": [
         {
@@ -5889,41 +6410,17 @@ window.CURRICULUM = {
       ],
       "recall": [
         "am-periodic",
-        "mm-declare"
+        "mm-declare",
+        "oc-scope"
       ],
       "sections": [
         {
-          "title": "Compare two places to declare a value",
-          "text": "The field `calls` belongs to the Robot object and persists between method calls. A local variable declared inside a method is created again each time that method runs. The information a program remembers about what it is doing is its [[state]]."
+          "title": "Use the counter from the previous lesson",
+          "text": "In Organize your code, we used a Boolean [[flag]] so a message would appear only once. Here we want to announce when the five-call sequence from AM-04 finishes.\n\nThe `calls` field already remembers how many calls have happened. If it were declared inside robotPeriodic(), it would reset every time. We need both the counter and a flag to remember our [[state]]."
         },
         {
-          "title": "Predict the local-variable version",
-          "text": "Read this illustration only; do not deploy it, because it would print on every periodic call.",
-          "code": {
-            "file": "Robot.java · illustration only",
-            "copy": false,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 7
-              }
-            ],
-            "text": "public void robotPeriodic() {\n    int calls = 0;\n    if (calls < 5) {\n        calls++;\n        System.out.println(calls);\n    }\n}",
-            "parts": [
-              [
-                "int calls = 0",
-                "Resets the local counter each time the method runs."
-              ],
-              [
-                "calls++",
-                "Always produces 1 in this example, never reaches 5."
-              ]
-            ]
-          }
-        },
-        {
-          "title": "Use a Boolean flag",
-          "text": "Keep the previous safe counter example, or remove its printing before trying this separate print-once version. Add this field alongside other fields. A [[flag]] records a yes/no situation.",
+          "title": "Declare a completion flag",
+          "text": "Keep the existing `calls` field. Add this field beside it.",
           "code": {
             "file": "Robot.java · fields",
             "copy": true,
@@ -5933,53 +6430,55 @@ window.CURRICULUM = {
                 "to": 1
               }
             ],
-            "text": "private boolean announced = false;"
+            "text": "private boolean finished = false;"
           }
         },
         {
-          "title": "Remember whether an action happened",
-          "text": "Replace the contents of `robotPeriodic()` with the following; no motor calls.",
+          "title": "Announce the end of the sequence",
+          "text": "Replace the contents of robotPeriodic() with the following. The first block is the previous counter; the second checks whether counting has finished.",
           "code": {
             "file": "Robot.java · inside robotPeriodic()",
             "copy": true,
             "highlights": [
               {
-                "from": 1,
-                "to": 4
+                "from": 5,
+                "to": 8
               }
             ],
-            "text": "if (!announced) {\n    System.out.println(\"Ready\");\n    announced = true;\n}",
+            "text": "if (calls < 5) {\n    calls++;\n    System.out.println(calls);\n}\nif (calls >= 5 && !finished) {\n    System.out.println(\"Sequence complete\");\n    finished = true;\n}",
             "parts": [
               [
-                "!announced",
-                "Only enter while we have not announced."
+                "calls >= 5 && !finished",
+                "The count has reached five and we have not yet announced completion."
               ],
               [
-                "announced = true",
-                "Remember that the action already happened."
+                "finished = true",
+                "Remember that the announcement happened."
               ]
             ]
           }
         },
         {
           "title": "Test without motor movement",
-          "text": "Do not use Thread.sleep(), Timer.delay() or a waiting loop to make robot periodic code take longer. Instead, let each call check the time and remember what happened.",
           "steps": [
             {
-              "text": "Run with outputs disabled. Observe one message."
+              "text": "With Driver Station Disabled, run the print-only example or trace the calls."
             },
             {
-              "text": "Explain what will happen on the next call without writing a new loop."
+              "text": "Observe the five numbers followed by one completion message."
             },
             {
-              "text": "Remove the print-only experiments before the next lesson."
+              "text": "Predict what happens on the next periodic call. Both conditions are false."
+            },
+            {
+              "text": "Remove the two temporary fields (`calls` and `finished`) and the print-only contents of robotPeriodic() before the timer lesson."
             }
           ]
         }
       ],
       "completion": [
         "I can distinguish a field from a local variable.",
-        "I can explain how a flag prevents a one-time action from repeating."
+        "I can explain how the counter and completion flag work together."
       ]
     },
     {
@@ -6636,7 +7135,8 @@ window.CURRICULUM = {
       ],
       "recall": [
         "am-repeat",
-        "mm-anatomy"
+        "mm-anatomy",
+        "oc-method"
       ],
       "sections": [
         {
@@ -7064,7 +7564,10 @@ window.CURRICULUM = {
       "recall": [
         "rs-display",
         "mc-boolean",
-        "mc-relational"
+        "mc-relational",
+        "oc-scope",
+        "oc-constants",
+        "oc-method"
       ],
       "sections": [
         {
@@ -7250,7 +7753,8 @@ window.CURRICULUM = {
         "rs-valid",
         "mc-else",
         "mc-relational",
-        "mm-test"
+        "mm-test",
+        "oc-return"
       ],
       "sections": [
         {
@@ -7484,7 +7988,9 @@ window.CURRICULUM = {
       "recall": [
         "rs-slow",
         "rs-valid",
-        "mc-boolean"
+        "mc-boolean",
+        "oc-scope",
+        "oc-method"
       ],
       "sections": [
         {
