@@ -163,5 +163,15 @@
     "original": "assets/mc-usb-connected.png",
     "path": "lessons/MC/MC-01-02.png",
     "pending": true
+  },
+  {
+    "original": "assets/TD-01-01.png",
+    "path": "lessons/TD/TD-01-01.png",
+    "pending": true
+  },
+  {
+    "original": "assets/TD-02-01.png",
+    "path": "lessons/TD/TD-02-01.png",
+    "pending": true
   }
 ]

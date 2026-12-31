@@ -122,7 +122,15 @@
       ],
       "title": "Drive a tank robot",
       "goal": "Combine two motors into a controllable drivetrain.",
-      "lessons": []
+      "lessons": [
+        "td-two-motors",
+        "td-inversion",
+        "td-tank",
+        "td-arcade",
+        "td-normalize",
+        "td-scale",
+        "td-methods"
+      ]
     },
     {
       "id": "bd",
@@ -288,6 +296,41 @@
       "name": "Deploy",
       "definition": "Transfer the built robot program to the robot controller so it can run there.",
       "lesson": "mm-deploy"
+    },
+    "differential": {
+      "name": "Differential drive",
+      "definition": "A drivetrain with independent left and right sides. The difference between their movement turns the robot.",
+      "lesson": "td-two-motors"
+    },
+    "inversion": {
+      "name": "Motor inversion",
+      "definition": "A motor-controller setting that changes which physical direction corresponds to a positive output request.",
+      "lesson": "td-inversion"
+    },
+    "tankdrive": {
+      "name": "Tank steering",
+      "definition": "A control scheme where each joystick input independently controls one side of a differential drivetrain.",
+      "lesson": "td-tank"
+    },
+    "arcadedrive": {
+      "name": "Arcade steering",
+      "definition": "A control scheme where the driver requests forward movement and turning, and code converts those requests into left and right outputs.",
+      "lesson": "td-arcade"
+    },
+    "normalization": {
+      "name": "Normalization",
+      "definition": "Scaling both output requests by the same factor when needed to keep them inside their allowed range while preserving their ratio.",
+      "lesson": "td-normalize"
+    },
+    "constant": {
+      "name": "Constant",
+      "definition": "A named value intended not to change while the program runs; Java final prevents reassignment.",
+      "lesson": "td-scale"
+    },
+    "parameter": {
+      "name": "Parameter",
+      "definition": "A named input declared by a method. A caller supplies an argument for it when calling the method.",
+      "lesson": "td-methods"
     }
   }
 }

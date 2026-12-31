@@ -123,7 +123,15 @@ window.CURRICULUM = {
       ],
       "title": "Drive a tank robot",
       "goal": "Combine two motors into a controllable drivetrain.",
-      "lessons": []
+      "lessons": [
+        "td-two-motors",
+        "td-inversion",
+        "td-tank",
+        "td-arcade",
+        "td-normalize",
+        "td-scale",
+        "td-methods"
+      ]
     },
     {
       "id": "bd",
@@ -289,6 +297,41 @@ window.CURRICULUM = {
       "name": "Deploy",
       "definition": "Transfer the built robot program to the robot controller so it can run there.",
       "lesson": "mm-deploy"
+    },
+    "differential": {
+      "name": "Differential drive",
+      "definition": "A drivetrain with independent left and right sides. The difference between their movement turns the robot.",
+      "lesson": "td-two-motors"
+    },
+    "inversion": {
+      "name": "Motor inversion",
+      "definition": "A motor-controller setting that changes which physical direction corresponds to a positive output request.",
+      "lesson": "td-inversion"
+    },
+    "tankdrive": {
+      "name": "Tank steering",
+      "definition": "A control scheme where each joystick input independently controls one side of a differential drivetrain.",
+      "lesson": "td-tank"
+    },
+    "arcadedrive": {
+      "name": "Arcade steering",
+      "definition": "A control scheme where the driver requests forward movement and turning, and code converts those requests into left and right outputs.",
+      "lesson": "td-arcade"
+    },
+    "normalization": {
+      "name": "Normalization",
+      "definition": "Scaling both output requests by the same factor when needed to keep them inside their allowed range while preserving their ratio.",
+      "lesson": "td-normalize"
+    },
+    "constant": {
+      "name": "Constant",
+      "definition": "A named value intended not to change while the program runs; Java final prevents reassignment.",
+      "lesson": "td-scale"
+    },
+    "parameter": {
+      "name": "Parameter",
+      "definition": "A named input declared by a method. A caller supplies an argument for it when calling the method.",
+      "lesson": "td-methods"
     }
   },
   "lessons": [
@@ -3227,6 +3270,865 @@ window.CURRICULUM = {
         [
           "WPILib MathUtil Java API (2026)",
           "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/MathUtil.html"
+        ]
+      ]
+    },
+    {
+      "id": "td-two-motors",
+      "label": "TD-01",
+      "objective": "td",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 TimedRobot / XboxController",
+          "Phoenix 6 TalonFX 26.x",
+          "Mentor-approved two-Talon-FX differential drive training rig"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "documentation-checked; toolchain and hardware validation pending"
+      },
+      "gitReminder": [
+        "before"
+      ],
+      "title": "Control two motors independently",
+      "learn": "Declare and initialize two motor objects, then control the two sides independently.",
+      "why": "Our next win is a robot that can drive and steer. A [[differential]] robot has a left and a right side, and we can control each separately.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Mentor-approved, supported tank chassis with two Talon FX controllers"
+      ],
+      "recall": [
+        "mm-hardware",
+        "mm-declare",
+        "mm-init",
+        "mc-controller",
+        "mc-else-if",
+        "mm-deploy"
+      ],
+      "sections": [
+        {
+          "title": "Identify the two drive sides",
+          "text": "Ask your mentor to identify the front, the left and right drive motors, their actual CAN IDs, and their CAN bus. Our example uses one Talon FX per side on the roboRIO built-in CAN bus. If the old tank bot uses different controllers or multiple independently controlled motors per side, ask the mentor for a compatible setup rather than guessing. Use only a mentor-approved tank-drive training chassis with wheels securely clear of the floor, secured on suitable rated supports, and no loose objects near moving parts. A mentor must confirm motor IDs, output/current limits, direction, E-stop/physical cutoff, clear test area and code before enabling. Keep the robot disabled while editing or deploying; start with controls centered or released. Test briefly under supervision, then disable. Disable immediately for unexpected motion; do not approach until motion stops and the rig is made safe.",
+          "image": "lessons/TD/TD-01-01.png",
+          "caption": "Mentor-approved tank chassis with front and left/right drive sides identified, supported with wheels clear of the floor."
+        },
+        {
+          "title": "Create a separate practice project",
+          "text": "Create a Java Timed Robot project named TankDrive using the same assigned WPILib season. Follow the previous project creation, vendor dependency and Git instructions; do not edit the competition program or overwrite FirstMotor. Verify Phoenix 6 is installed in the project, then add the imports alongside the existing ones.",
+          "code": {
+            "file": "Robot.java · imports (excerpt)",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 2
+              }
+            ],
+            "highlightLabel": "Both classes were introduced in earlier lessons.",
+            "text": "import com.ctre.phoenix6.hardware.TalonFX;\nimport edu.wpi.first.wpilibj.XboxController;"
+          }
+        },
+        {
+          "title": "Declare the drive motor objects",
+          "text": "Instead of a single field named motor, give each of these new fields a name that says which physical side it controls. Declare them inside the Robot class, outside its methods.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 3
+              }
+            ],
+            "highlightLabel": "Three object references, each with a descriptive name.",
+            "text": "private TalonFX leftMotor;\nprivate TalonFX rightMotor;\nprivate XboxController controller;"
+          }
+        },
+        {
+          "title": "Initialize all three objects",
+          "text": "Add these lines to the existing Robot() constructor. IDs 1 and 2 and controller slot 0 are examples ONLY. Enter the actual verified IDs and Driver Station slot before any build or deployment. Do not reassign a motor's hardware CAN ID in this exercise.",
+          "code": {
+            "file": "Robot.java · constructor (excerpt)",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 2,
+                "to": 4
+              }
+            ],
+            "highlightLabel": "Each motor object addresses a different physical controller.",
+            "text": "public Robot() {\n    leftMotor = new TalonFX(1);\n    rightMotor = new TalonFX(2);\n    controller = new XboxController(0);\n    // Keep any existing setup instructions.\n}"
+          }
+        },
+        {
+          "title": "Request neutral when Teleop ends",
+          "text": "If teleopExit() already exists, add the two stop requests inside it; otherwise add the complete method inside the class, outside other methods. Leave other robot modes unmodified.",
+          "code": {
+            "file": "Robot.java · teleopExit()",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 3,
+                "to": 4
+              }
+            ],
+            "highlightLabel": "Both sides must receive neutral requests when leaving Teleop.",
+            "text": "@Override\npublic void teleopExit() {\n    leftMotor.stopMotor();\n    rightMotor.stopMotor();\n}"
+          }
+        },
+        {
+          "title": "Test one side at a time",
+          "text": "Replace the body of the existing teleopPeriodic() method with the following. A alone requests movement on the left; B alone requests movement on the right. Both held, neither held or no connected gamepad requests zero. The ! means NOT. 0.10 is an example output ceiling, not a safe default. Use only the lower or otherwise explicitly approved limit for both sides of this particular supported rig.",
+          "code": {
+            "file": "Robot.java · teleopPeriodic()",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 3,
+                "to": 11
+              }
+            ],
+            "highlightLabel": "Choose one side; explicitly request zero for the other.",
+            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected() && controller.getAButton() && !controller.getBButton()) {\n        leftMotor.set(0.10);\n        rightMotor.set(0.0);\n    } else if (controller.isConnected() && controller.getBButton() && !controller.getAButton()) {\n        leftMotor.set(0.0);\n        rightMotor.set(0.10);\n    } else {\n        leftMotor.set(0.0);\n        rightMotor.set(0.0);\n    }\n}"
+          }
+        },
+        {
+          "title": "Observe and verify",
+          "text": "Save, build and deploy while disabled after mentor inspection. With the robot secured and the mentor's permission, enable briefly and test A alone and B alone, releasing between tests. Confirm that only the expected side is driven. Disable. We are identifying each motor here, not assuming that both positive requests already point the robot forward."
+        }
+      ],
+      "errors": [
+        [
+          "The wrong side moves",
+          "Disable. Check the physical mapping and verified IDs with a mentor; do not change them by trial and error."
+        ],
+        [
+          "Both sides move unexpectedly",
+          "Disable. Check the actual chassis configuration for followers, other controllers or old output code."
+        ]
+      ],
+      "completion": [
+        "I identified the actual hardware and created a separate working practice project.",
+        "I can explain why the two TalonFX objects have different names and IDs.",
+        "Under mentor supervision, I verified each button controls the intended side and releasing it requests zero on both sides."
+      ],
+      "refs": [
+        [
+          "WPILib 2026 drive classes and coordinate conventions",
+          "https://docs.wpilib.org/en/2026/docs/software/hardware-apis/motors/wpi-drive-classes.html"
+        ],
+        [
+          "WPILib 2026 gamepads",
+          "https://docs.wpilib.org/en/2026/docs/software/basic-programming/joystick.html"
+        ],
+        [
+          "Phoenix 6 TalonFX Java API (26.x)",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/TalonFX.html"
+        ]
+      ]
+    },
+    {
+      "id": "td-inversion",
+      "label": "TD-02",
+      "objective": "td",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 TimedRobot / XboxController",
+          "Phoenix 6 TalonFX 26.x",
+          "Mentor-approved two-Talon-FX differential drive training rig",
+          "Phoenix 6 MotorOutputConfigs.Inverted; Phoenix Tuner X (mentor configuration)"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "documentation-checked; toolchain and hardware validation pending"
+      },
+      "title": "Make positive output mean forward",
+      "learn": "Recognize motor inversion and establish a consistent robot-forward sign convention.",
+      "why": "Left and right motors may be mounted in opposite orientations. We want positive output to mean forward for both sides, so driving math does not need to account for mounting direction everywhere.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Mentor-approved, supported tank chassis with two Talon FX controllers",
+        "Phoenix Tuner X (mentor-operated)"
+      ],
+      "recall": [
+        "td-two-motors",
+        "mm-experiment",
+        "mc-axis"
+      ],
+      "sections": [
+        {
+          "title": "Choose what forward means",
+          "text": "On our supported chassis, imagine it rolling toward its front. The top of each wheel's tread should move toward the front relative to the chassis. With wheels clear of the floor, observe the direction during brief, separate positive-output tests using TD-01. The direction of each motor shaft depends on its mounting and gearbox, not just which side it is on. Use only a mentor-approved tank-drive training chassis with wheels securely clear of the floor, secured on suitable rated supports, and no loose objects near moving parts. A mentor must confirm motor IDs, output/current limits, direction, E-stop/physical cutoff, clear test area and code before enabling. Keep the robot disabled while editing or deploying; start with controls centered or released. Test briefly under supervision, then disable. Disable immediately for unexpected motion; do not approach until motion stops and the rig is made safe."
+        },
+        {
+          "title": "Use a controller setting to fix direction",
+          "text": "Phoenix 6 calls this setting `MotorOutputConfigs.Inverted`. The [[inversion]] setting determines which direction a positive output request means from the front of the motor. Ask your mentor to inspect the existing controller configuration in Phoenix Tuner X and, if needed, change only the verified side's inversion setting while disabled. Do not reset configurations or overwrite current limits, output limits or neutral mode. The mentor should verify the saved setting; we'll cover configuring devices in a later objective.",
+          "image": "lessons/TD/TD-02-01.png",
+          "caption": "Phoenix Tuner X showing the Talon FX Motor Output inversion setting on the actual assigned controller.",
+          "parts": [
+            [
+              "CounterClockwise_Positive",
+              "Positive output requests counterclockwise motor shaft movement when viewed from the motor's front."
+            ],
+            [
+              "Clockwise_Positive",
+              "Positive output requests clockwise motor shaft movement. Do not assume which option belongs to which side."
+            ]
+          ]
+        },
+        {
+          "title": "Recognize that setting in Java",
+          "text": "This is an illustration of the setting in Phoenix 6 Java, not code to deploy in this beginner lesson. `MotorOutputConfigs` contains several settings; the `Inverted` field is one of them. Changing the Java object alone does not change the real controller. Applying a configuration safely requires reading the existing settings, changing only the intended field, applying and checking the result. Here the mentor handles the actual configuration.",
+          "code": {
+            "file": "Illustration only · Phoenix 6 configuration object",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 5,
+                "to": 5
+              }
+            ],
+            "highlightLabel": "An example setting, not a universal choice and not a complete hardware configuration.",
+            "text": "import com.ctre.phoenix6.configs.MotorOutputConfigs;\nimport com.ctre.phoenix6.signals.InvertedValue;\n\nMotorOutputConfigs output = new MotorOutputConfigs();\noutput.Inverted = InvertedValue.Clockwise_Positive;"
+          }
+        },
+        {
+          "title": "Recheck both sides",
+          "text": "After the mentor has verified the configured directions and limits, repeat the single-side A/B tests on supports. Each side's positive output should now move the top of the tread toward the front. Disable and record the left/right configuration in your practice project notes. We will assume this convention in the next lessons; do not negate right-side commands to compensate again."
+        }
+      ],
+      "errors": [
+        [
+          "A positive request still turns a side backward",
+          "Disable. Ask the mentor to verify the actual device, inversion, mounting and gearbox. Do not mask a hardware configuration error with random sign changes."
+        ],
+        [
+          "I see different options in Tuner X",
+          "Use the assigned library/firmware version and mentor guidance; do not update firmware or reset configurations during this lesson."
+        ]
+      ],
+      "completion": [
+        "I can explain why mirrored mounting can require different inversion settings.",
+        "With my mentor, I confirmed positive requests correspond to robot-forward on both sides.",
+        "I recorded the verified settings without changing unrelated configuration."
+      ],
+      "refs": [
+        [
+          "WPILib 2026 drive classes and coordinate conventions",
+          "https://docs.wpilib.org/en/2026/docs/software/hardware-apis/motors/wpi-drive-classes.html"
+        ],
+        [
+          "WPILib 2026 gamepads",
+          "https://docs.wpilib.org/en/2026/docs/software/basic-programming/joystick.html"
+        ],
+        [
+          "Phoenix 6 TalonFX Java API (26.x)",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/TalonFX.html"
+        ],
+        [
+          "Phoenix 6 MotorOutputConfigs",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/configs/MotorOutputConfigs.html"
+        ],
+        [
+          "Phoenix 6 InvertedValue",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/signals/InvertedValue.html"
+        ]
+      ]
+    },
+    {
+      "id": "td-tank",
+      "label": "TD-03",
+      "objective": "td",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 TimedRobot / XboxController",
+          "Phoenix 6 TalonFX 26.x",
+          "Mentor-approved two-Talon-FX differential drive training rig"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "documentation-checked; toolchain and hardware validation pending"
+      },
+      "title": "Drive with two sticks: tank steering",
+      "learn": "Use one joystick per side to control the chassis.",
+      "why": "The easiest steering scheme for a two-sided robot is one stick per motor. Now we can combine two pieces of what we learned with one motor.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Mentor-approved, supported tank chassis with two Talon FX controllers"
+      ],
+      "recall": [
+        "td-inversion",
+        "mc-axis",
+        "mc-relational",
+        "mc-deadband"
+      ],
+      "sections": [
+        {
+          "title": "Map the sticks",
+          "text": "[[tankdrive]] uses the left stick Y axis for the left motor and the right stick Y axis for the right motor. Driver Station typically reports forward stick motion as negative; the minus signs in code make forward stick movement a positive request. This is joystick sign conversion, not motor inversion.",
+          "parts": [
+            [
+              "Both sticks forward",
+              "Both sides request forward rotation."
+            ],
+            [
+              "Left forward, right backward",
+              "The left travels forward and the right backward, so the chassis would rotate right."
+            ],
+            [
+              "Both centered",
+              "Both sides request zero."
+            ]
+          ]
+        },
+        {
+          "title": "Reuse proportional input and deadband",
+          "text": "Replace only the contents of the existing teleopPeriodic() method in the TankDrive practice project. Keep the controller setup and both motors' teleopExit() neutral requests. Each side uses the same logic from our one-motor objective. 0.10 is an example output ceiling, not a safe default. Use only the lower or otherwise explicitly approved limit for both sides of this particular supported rig.",
+          "code": {
+            "file": "Robot.java · teleopPeriodic()",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 3,
+                "to": 20
+              }
+            ],
+            "highlightLabel": "Each stick controls its own side, with independent deadband and zero requests.",
+            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double left = -controller.getLeftY();\n        double right = -controller.getRightY();\n    \n        if (left > 0.10 || left < -0.10) {\n            leftMotor.set(left * 0.10);\n        } else {\n            leftMotor.set(0.0);\n        }\n    \n        if (right > 0.10 || right < -0.10) {\n            rightMotor.set(right * 0.10);\n        } else {\n            rightMotor.set(0.0);\n        }\n    } else {\n        leftMotor.set(0.0);\n        rightMotor.set(0.0);\n    }\n}"
+          }
+        },
+        {
+          "title": "Try tank steering",
+          "text": "Use only a mentor-approved tank-drive training chassis with wheels securely clear of the floor, secured on suitable rated supports, and no loose objects near moving parts. A mentor must confirm motor IDs, output/current limits, direction, E-stop/physical cutoff, clear test area and code before enabling. Keep the robot disabled while editing or deploying; start with controls centered or released. Test briefly under supervision, then disable. Disable immediately for unexpected motion; do not approach until motion stops and the rig is made safe. With the chassis on supports, start from centered sticks. Try moving just the left stick, just the right stick, both forward, then opposite directions. Observe wheel movement, not actual chassis travel. Disable after the test.",
+          "hints": [
+            {
+              "title": "Try a gentler response",
+              "text": "Change the output scale for both sides to a smaller approved value. Keep the centered region and connection guard."
+            }
+          ]
+        }
+      ],
+      "errors": [
+        [
+          "One joystick controls both sides",
+          "Disable. Check the separate getLeftY() and getRightY() calls and motor names."
+        ],
+        [
+          "The direction is opposite what I expected",
+          "Check Driver Station axis signs and the verified motor inversion separately."
+        ]
+      ],
+      "completion": [
+        "I can describe how each stick maps to a side.",
+        "With the mentor I observed both sides respond independently and return to zero output when centered.",
+        "I predicted how opposite-side movement would turn the chassis."
+      ],
+      "refs": [
+        [
+          "WPILib 2026 drive classes and coordinate conventions",
+          "https://docs.wpilib.org/en/2026/docs/software/hardware-apis/motors/wpi-drive-classes.html"
+        ],
+        [
+          "WPILib 2026 gamepads",
+          "https://docs.wpilib.org/en/2026/docs/software/basic-programming/joystick.html"
+        ],
+        [
+          "Phoenix 6 TalonFX Java API (26.x)",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/TalonFX.html"
+        ]
+      ]
+    },
+    {
+      "id": "td-arcade",
+      "label": "TD-04",
+      "objective": "td",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 TimedRobot / XboxController",
+          "Phoenix 6 TalonFX 26.x",
+          "Mentor-approved two-Talon-FX differential drive training rig"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "documentation-checked; toolchain and hardware validation pending"
+      },
+      "title": "Mix forward and turn: arcade steering",
+      "learn": "Calculate left and right requests using forward and turn inputs.",
+      "why": "Many drivers prefer one stick for both going forward and turning. We can translate those two inputs into independent motor requests using simple arithmetic.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Mentor-approved, supported tank chassis with two Talon FX controllers"
+      ],
+      "recall": [
+        "td-tank",
+        "mc-axis",
+        "mc-proportional"
+      ],
+      "sections": [
+        {
+          "title": "Map one stick to two requests",
+          "text": "[[arcadedrive]] uses the stick's up/down movement as forward and left/right movement as turn. Here we use `-controller.getLeftY()` and `controller.getLeftX()`. Positive turn means a right turn in this exercise: the left side moves faster than the right. Later library APIs may define positive rotation differently."
+        },
+        {
+          "title": "Combine the numbers",
+          "text": "Add turn to the left request and subtract turn from the right. These are normalized requests before multiplying by our approved output ceiling.",
+          "parts": [
+            [
+              "Forward = 0.5; turn = 0.0",
+              "Left = 0.5; right = 0.5. Both travel forward."
+            ],
+            [
+              "Forward = 0.0; turn = 0.5",
+              "Left = 0.5; right = -0.5. Turn right in place."
+            ],
+            [
+              "Forward = 0.5; turn = 0.2",
+              "Left = 0.7; right = 0.3. Curve right."
+            ],
+            [
+              "Forward = 0.5; turn = -0.2",
+              "Left = 0.3; right = 0.7. Curve left."
+            ]
+          ]
+        },
+        {
+          "title": "Write the calculation — build only",
+          "text": "Replace only the contents of the existing teleopPeriodic() method in the TankDrive practice project. Keep the controller setup and both motors' teleopExit() neutral requests. This intermediate example has a deliberate limitation: combined requests can exceed 1.0 and therefore exceed our approved software output ceiling after scaling. Build only. Do not deploy or enable this example on the chassis. The next lesson adds the required normalization.",
+          "code": {
+            "file": "Robot.java · teleopPeriodic() — build only",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 14,
+                "to": 15
+              }
+            ],
+            "highlightLabel": "The two highlighted arithmetic expressions mix forward and turn.",
+            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = -controller.getLeftY();\n        double turn = controller.getLeftX();\n    \n        if (forward >= -0.10 && forward <= 0.10) {\n            forward = 0.0;\n        }\n        if (turn >= -0.10 && turn <= 0.10) {\n            turn = 0.0;\n        }\n    \n        double left = forward + turn;\n        double right = forward - turn;\n        leftMotor.set(left * 0.10);\n        rightMotor.set(right * 0.10);\n    } else {\n        leftMotor.set(0.0);\n        rightMotor.set(0.0);\n    }\n}"
+          }
+        },
+        {
+          "title": "Predict what happens at the edge",
+          "text": "Try calculating left and right for forward = 0.8 and turn = 0.6. The left request becomes 1.4 and the right becomes 0.2. If we multiply by 0.10, the left requests 0.14 — above our example ceiling. This is why we cannot just deploy the previous code.",
+          "hints": [
+            {
+              "title": "How can we keep both requests within range?",
+              "text": "Think about dividing both by the largest magnitude when it is above 1.0."
+            }
+          ]
+        }
+      ],
+      "errors": [
+        [
+          "The values go over 1.0",
+          "That is the limitation we are about to fix. Do not test the incomplete program on real hardware."
+        ]
+      ],
+      "completion": [
+        "I can calculate left/right requests from forward and turn inputs.",
+        "I understand why a mixed output can exceed the original input range.",
+        "I did not deploy or run the intentionally incomplete mix."
+      ],
+      "refs": [
+        [
+          "WPILib 2026 drive classes and coordinate conventions",
+          "https://docs.wpilib.org/en/2026/docs/software/hardware-apis/motors/wpi-drive-classes.html"
+        ],
+        [
+          "WPILib 2026 gamepads",
+          "https://docs.wpilib.org/en/2026/docs/software/basic-programming/joystick.html"
+        ],
+        [
+          "Phoenix 6 TalonFX Java API (26.x)",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/TalonFX.html"
+        ]
+      ]
+    },
+    {
+      "id": "td-normalize",
+      "label": "TD-05",
+      "objective": "td",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 TimedRobot / XboxController",
+          "Phoenix 6 TalonFX 26.x",
+          "Mentor-approved two-Talon-FX differential drive training rig"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "documentation-checked; toolchain and hardware validation pending"
+      },
+      "title": "Keep mixed outputs inside their limits",
+      "learn": "Normalize both mixed motor requests before applying the output ceiling.",
+      "why": "A controller can ask for more than one action at once. We need to stay within the permitted output range while preserving the intended balance between the two sides.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Mentor-approved, supported tank chassis with two Talon FX controllers"
+      ],
+      "recall": [
+        "td-arcade",
+        "mc-proportional",
+        "mc-relational"
+      ],
+      "sections": [
+        {
+          "title": "Compare the two magnitudes",
+          "text": "In the previous example, left = 1.4 and right = 0.2. Simply limiting the left to 1.0 changes the ratio between the two sides. [[normalization]] means dividing both requests by the largest magnitude when that magnitude is above 1.0. For 1.4 and 0.2, divide both by 1.4: approximately 1.0 and 0.143. Their ratio is preserved."
+        },
+        {
+          "title": "Find the largest absolute value",
+          "text": "Java's built-in Math class supplies Math.abs() and Math.max(). Absolute value means distance from zero, irrespective of sign. We must compare magnitudes so reverse requests are handled correctly.",
+          "parts": [
+            [
+              "Math.abs(-1.4)",
+              "Returns 1.4."
+            ],
+            [
+              "Math.max(1.4, 0.2)",
+              "Returns 1.4."
+            ],
+            [
+              "largest > 1.0",
+              "Only divide when the largest magnitude is above the limit, avoiding division by zero."
+            ]
+          ]
+        },
+        {
+          "title": "Add normalization before scaling",
+          "text": "Replace only the contents of the existing teleopPeriodic() method in the TankDrive practice project. Keep the controller setup and both motors' teleopExit() neutral requests. 0.10 is an example output ceiling, not a safe default. Use only the lower or otherwise explicitly approved limit for both sides of this particular supported rig. Divide before multiplying by the approved limit. The disconnected and centered cases still request zero.",
+          "code": {
+            "file": "Robot.java · teleopPeriodic()",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 16,
+                "to": 20
+              }
+            ],
+            "highlightLabel": "Find the largest magnitude, then divide both requests by it only when needed.",
+            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = -controller.getLeftY();\n        double turn = controller.getLeftX();\n    \n        if (forward >= -0.10 && forward <= 0.10) {\n            forward = 0.0;\n        }\n        if (turn >= -0.10 && turn <= 0.10) {\n            turn = 0.0;\n        }\n    \n        double left = forward + turn;\n        double right = forward - turn;\n        double largest = Math.max(Math.abs(left), Math.abs(right));\n        if (largest > 1.0) {\n            left = left / largest;\n            right = right / largest;\n        }\n        leftMotor.set(left * 0.10);\n        rightMotor.set(right * 0.10);\n    } else {\n        leftMotor.set(0.0);\n        rightMotor.set(0.0);\n    }\n}"
+          }
+        },
+        {
+          "title": "Check the output before moving",
+          "text": "On paper, test forward = -0.8, turn = -0.6. Predict both mixed outputs, then normalize them and apply the ceiling. Neither final magnitude should exceed the permitted limit. With the mentor, save, build and deploy the complete corrected program while disabled. Use only a mentor-approved tank-drive training chassis with wheels securely clear of the floor, secured on suitable rated supports, and no loose objects near moving parts. A mentor must confirm motor IDs, output/current limits, direction, E-stop/physical cutoff, clear test area and code before enabling. Keep the robot disabled while editing or deploying; start with controls centered or released. Test briefly under supervision, then disable. Disable immediately for unexpected motion; do not approach until motion stops and the rig is made safe. Test forward, turn, and a combined request briefly on supports; disable after testing.",
+          "hints": [
+            {
+              "title": "Why not just clamp each output separately?",
+              "text": "Clamping changes the left/right ratio if just one side hits the limit. Normalizing both preserves that ratio; exact wheel speed still depends on hardware."
+            }
+          ]
+        }
+      ],
+      "errors": [
+        [
+          "A turn feels different when also moving forward",
+          "Review the mix and normalization calculations first. This simple open-loop method does not guarantee a particular turn rate."
+        ]
+      ],
+      "completion": [
+        "I can explain why normalization preserves the ratio.",
+        "I verified by calculation that both outputs stay inside the approved limit.",
+        "I demonstrated or explained the corrected arcade-steering response on the supported rig."
+      ],
+      "refs": [
+        [
+          "WPILib 2026 drive classes and coordinate conventions",
+          "https://docs.wpilib.org/en/2026/docs/software/hardware-apis/motors/wpi-drive-classes.html"
+        ],
+        [
+          "WPILib 2026 gamepads",
+          "https://docs.wpilib.org/en/2026/docs/software/basic-programming/joystick.html"
+        ],
+        [
+          "Phoenix 6 TalonFX Java API (26.x)",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/TalonFX.html"
+        ]
+      ]
+    },
+    {
+      "id": "td-scale",
+      "label": "TD-06",
+      "objective": "td",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 TimedRobot / XboxController",
+          "Phoenix 6 TalonFX 26.x",
+          "Mentor-approved two-Talon-FX differential drive training rig"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "documentation-checked; toolchain and hardware validation pending"
+      },
+      "title": "Make driving easier to control",
+      "learn": "Use named constant settings and a gentle response curve.",
+      "why": "Small joystick movements should be easy for the driver to control. Named values make the program simpler to adjust without hunting for numbers.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Mentor-approved, supported tank chassis with two Talon FX controllers"
+      ],
+      "recall": [
+        "td-normalize",
+        "mc-deadband",
+        "mc-proportional"
+      ],
+      "sections": [
+        {
+          "title": "Name the two tuning values",
+          "text": "Put these fields inside the Robot class, outside its methods. A [[constant]] is a named setting that does not get reassigned while our program runs. Java's final keyword prevents reassignment; static means the field belongs to the class rather than each separate Robot object. DRIVE_LIMIT is a motor output ceiling; TURN_SCALE adjusts turning input before mixing. These values have different jobs.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 2
+              }
+            ],
+            "highlightLabel": "Use your mentor-approved output limit; the turn scale is an example.",
+            "text": "private static final double DRIVE_LIMIT = 0.10;\nprivate static final double TURN_SCALE = 0.50;",
+            "parts": [
+              [
+                "DRIVE_LIMIT",
+                "An example maximum magnitude for either side after normalization."
+              ],
+              [
+                "TURN_SCALE",
+                "A fraction from zero to one that reduces the turning request."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Shape the input",
+          "text": "A linear joystick response can feel sensitive near the center. Multiplying the input by its absolute value (x * Math.abs(x)) makes small inputs smaller while preserving sign. For example 0.5 becomes 0.25, -0.5 becomes -0.25, and 1.0 stays 1.0. This is a simple response curve, not measured speed control."
+        },
+        {
+          "title": "Shape, mix, normalize, scale",
+          "text": "Replace only the contents of the existing teleopPeriodic() method in the TankDrive practice project. Keep the controller setup and both motors' teleopExit() neutral requests. Preserve the connection check and deadband from before. Apply the response curve, reduce the turn input, mix the two requests, normalize and then multiply by DRIVE_LIMIT.",
+          "code": {
+            "file": "Robot.java · teleopPeriodic()",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 14,
+                "to": 15
+              }
+            ],
+            "highlightLabel": "New response-curve and turn-scale lines.",
+            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = -controller.getLeftY();\n        double turn = controller.getLeftX();\n    \n        if (forward >= -0.10 && forward <= 0.10) {\n            forward = 0.0;\n        }\n        if (turn >= -0.10 && turn <= 0.10) {\n            turn = 0.0;\n        }\n    \n        forward = forward * Math.abs(forward);\n        turn = turn * Math.abs(turn) * TURN_SCALE;\n    \n        double left = forward + turn;\n        double right = forward - turn;\n        double largest = Math.max(Math.abs(left), Math.abs(right));\n        if (largest > 1.0) {\n            left = left / largest;\n            right = right / largest;\n        }\n        leftMotor.set(left * DRIVE_LIMIT);\n        rightMotor.set(right * DRIVE_LIMIT);\n    } else {\n        leftMotor.set(0.0);\n        rightMotor.set(0.0);\n    }\n}"
+          }
+        },
+        {
+          "title": "Experiment with control feel",
+          "text": "Use only a mentor-approved tank-drive training chassis with wheels securely clear of the floor, secured on suitable rated supports, and no loose objects near moving parts. A mentor must confirm motor IDs, output/current limits, direction, E-stop/physical cutoff, clear test area and code before enabling. Keep the robot disabled while editing or deploying; start with controls centered or released. Test briefly under supervision, then disable. Disable immediately for unexpected motion; do not approach until motion stops and the rig is made safe. Try a gentle joystick movement and compare its behavior to the previous linear version. With the mentor, try making the steering more or less sensitive by changing TURN_SCALE within zero to one; keep DRIVE_LIMIT within the approved bound. A smaller setting should request less turning. Disable before editing.",
+          "hints": [
+            {
+              "title": "Where do we tune the response?",
+              "text": "TURN_SCALE changes turning; DRIVE_LIMIT caps both motor outputs. To compare a linear response, omit the curve multiplication but keep deadband, normalization and the approved output ceiling."
+            }
+          ]
+        }
+      ],
+      "errors": [
+        [
+          "The motor no longer moves at small inputs",
+          "The curve produces very small output near center; friction and controller limits may prevent movement. Do not increase the approved output limit to compensate."
+        ]
+      ],
+      "completion": [
+        "I can explain why we use named constants and distinguish the turn scale from the motor output ceiling.",
+        "I can predict the response-curve output for positive and negative input.",
+        "I changed or explained a permitted setting and compared its behavior."
+      ],
+      "refs": [
+        [
+          "WPILib 2026 drive classes and coordinate conventions",
+          "https://docs.wpilib.org/en/2026/docs/software/hardware-apis/motors/wpi-drive-classes.html"
+        ],
+        [
+          "WPILib 2026 gamepads",
+          "https://docs.wpilib.org/en/2026/docs/software/basic-programming/joystick.html"
+        ],
+        [
+          "Phoenix 6 TalonFX Java API (26.x)",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/TalonFX.html"
+        ]
+      ]
+    },
+    {
+      "id": "td-methods",
+      "label": "TD-07",
+      "objective": "td",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "WPILib 2026 TimedRobot / XboxController",
+          "Phoenix 6 TalonFX 26.x",
+          "Mentor-approved two-Talon-FX differential drive training rig"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "documentation-checked; toolchain and hardware validation pending"
+      },
+      "gitReminder": [
+        "after"
+      ],
+      "title": "Organize drive code into reusable methods",
+      "learn": "Remove repeated logic using helper methods with parameters and return values.",
+      "why": "Our teleopPeriodic() method is getting longer. We can organize the reusable parts into named methods so the main routine says what we want the robot to do.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 FRC Driver Station",
+        "Xbox-compatible controller",
+        "Mentor-approved, supported tank chassis with two Talon FX controllers"
+      ],
+      "recall": [
+        "td-scale",
+        "mm-anatomy",
+        "mc-boolean",
+        "td-tank"
+      ],
+      "sections": [
+        {
+          "title": "Remove repeated deadband code",
+          "text": "We used almost identical deadband logic for the forward and turn axes. Create a method named centered inside the Robot class, outside teleopPeriodic() and all other methods. A [[parameter]] is a named variable declared inside the parentheses of a method. When we call this method, Java supplies the argument's value to input. A return statement gives a value back to the caller and exits the method.",
+          "code": {
+            "file": "Robot.java · helper method",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 6
+              }
+            ],
+            "highlightLabel": "One helper handles either axis.",
+            "text": "private double centered(double input) {\n    if (input >= -0.10 && input <= 0.10) {\n        return 0.0;\n    }\n    return input;\n}",
+            "parts": [
+              [
+                "private",
+                "Other code in this Robot class can use this helper."
+              ],
+              [
+                "double",
+                "The method returns a numeric value."
+              ],
+              [
+                "centered(double input)",
+                "The name and one numeric parameter."
+              ],
+              [
+                "return 0.0",
+                "Return zero if the input is in the deadband."
+              ],
+              [
+                "return input",
+                "Otherwise return the supplied value."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Extract the driving calculation",
+          "text": "Create a second new method inside the Robot class, outside the other methods. Move the response curve, turn scaling, mixing, normalization and bounded output requests into it. This method has two parameters. The word void means it does not return a value; instead it sends motor requests. Keep the same previously approved DRIVE_LIMIT and TURN_SCALE fields.",
+          "code": {
+            "file": "Robot.java · drive helper",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "highlightLabel": "The two parameters represent desired forward and turn inputs.",
+            "text": "private void drive(double forward, double turn) {\n    forward = forward * Math.abs(forward);\n    turn = turn * Math.abs(turn) * TURN_SCALE;\n\n    double left = forward + turn;\n    double right = forward - turn;\n    double largest = Math.max(Math.abs(left), Math.abs(right));\n    if (largest > 1.0) {\n        left = left / largest;\n        right = right / largest;\n    }\n\n    leftMotor.set(left * DRIVE_LIMIT);\n    rightMotor.set(right * DRIVE_LIMIT);\n}",
+            "parts": [
+              [
+                "forward, turn",
+                "Two numeric parameters supplied by the caller."
+              ],
+              [
+                "void",
+                "No value is returned to the caller."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Call the helpers from teleopPeriodic()",
+          "text": "Replace only the contents of the existing teleopPeriodic() method in the TankDrive practice project. Keep the controller setup and both motors' teleopExit() neutral requests. Only teleopPeriodic() reads the controller. The centered() method handles deadband; drive() handles the math and motor requests. If disconnected, call drive(0.0, 0.0), which requests zero on both sides. Keep both stopMotor() calls in teleopExit().",
+          "code": {
+            "file": "Robot.java · teleopPeriodic()",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 4,
+                "to": 6
+              }
+            ],
+            "highlightLabel": "Read the inputs using one helper and send both to the drive helper.",
+            "text": "@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = centered(-controller.getLeftY());\n        double turn = centered(controller.getLeftX());\n        drive(forward, turn);\n    } else {\n        drive(0.0, 0.0);\n    }\n}"
+          }
+        },
+        {
+          "title": "Verify the same behavior",
+          "text": "We have reorganized the program without intending to change how it drives. Predict results for centered, forward, right turn and combined input before testing. Use only a mentor-approved tank-drive training chassis with wheels securely clear of the floor, secured on suitable rated supports, and no loose objects near moving parts. A mentor must confirm motor IDs, output/current limits, direction, E-stop/physical cutoff, clear test area and code before enabling. Keep the robot disabled while editing or deploying; start with controls centered or released. Test briefly under supervision, then disable. Disable immediately for unexpected motion; do not approach until motion stops and the rig is made safe. Under the mentor's supervision, verify the supported chassis behaves like the previous version. Only if the mentor separately authorizes a controlled floor-driving session, with a clear bounded test area, safety spotter, verified limits and no people in the path, may you drive the tank on the floor. Otherwise the supported-wheel test completes this learning objective."
+        },
+        {
+          "title": "Recognize what the library offers",
+          "text": "WPILib provides a DifferentialDrive helper for the same family of drivetrains, with tankDrive(), arcadeDrive() and curvatureDrive() methods. We implemented a simple mix ourselves to understand it first. The library may use a different rotation sign convention, deadband and input shaping; do not paste its method into this program alongside our existing output code. When you need a production drivetrain, look at the matching-season documentation with a mentor."
+        },
+        {
+          "title": "Save your working project",
+          "text": "Leave the chassis disabled and make a meaningful commit, then push to the approved repository when connected. You've achieved our goal: a controllable tank drivetrain. Next we can use the chassis to learn feedback, automation, or improved drive accuracy when those objectives become available."
+        }
+      ],
+      "errors": [
+        [
+          "Illegal start of expression",
+          "Check that both helper methods are inside the Robot class but outside teleopPeriodic() and other methods."
+        ],
+        [
+          "Method cannot be applied to given types",
+          "Check the number and types of arguments when calling centered() and drive()."
+        ],
+        [
+          "The refactored program drives differently",
+          "Disable. Compare the old and new calculations, ensure constants and the order of operations stayed the same, and check for leftover motor commands."
+        ]
+      ],
+      "completion": [
+        "I can explain the difference between a parameter, an argument, a returned value and void.",
+        "I extracted the repeated deadband and driving logic into methods.",
+        "I demonstrated or explained the supported chassis's movement with the same approved settings, left it disabled and saved a working version."
+      ],
+      "refs": [
+        [
+          "WPILib 2026 drive classes and coordinate conventions",
+          "https://docs.wpilib.org/en/2026/docs/software/hardware-apis/motors/wpi-drive-classes.html"
+        ],
+        [
+          "WPILib 2026 gamepads",
+          "https://docs.wpilib.org/en/2026/docs/software/basic-programming/joystick.html"
+        ],
+        [
+          "Phoenix 6 TalonFX Java API (26.x)",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/TalonFX.html"
+        ],
+        [
+          "WPILib DifferentialDrive Java API (2026)",
+          "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/drive/DifferentialDrive.html"
         ]
       ]
     }
