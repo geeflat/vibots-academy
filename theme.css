@@ -119,3 +119,5 @@
 .lesson-bullets+p,.step-list+p{margin-top:10px}
 .lesson-step p+.step-list,.lesson-step p+.lesson-bullets{margin-top:8px}
 .accordion .lesson-bullets{margin:0 14px 14px;padding-left:23px;color:var(--muted);font-size:14px}
+
+.reference-checkpoint .reference-body{padding:0 14px 14px;min-width:0}.reference-checkpoint .reference-body p{padding:0;color:var(--ink)}

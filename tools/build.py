@@ -18,6 +18,7 @@ HEADINGS = {
     "Tools you'll use": 'tools', 'Remember from previous lessons': 'recall',
     'Steps in this lesson': 'sections', 'Get an error?': 'errors',
     'Ready to move on?': 'completion', 'Further reading': 'refs',
+    'Reference checkpoint': 'reference',
 }
 REQUIRED = {'learn','why','tools','sections','completion'}
 LINK = re.compile(r'^\[([^\]]+)\]\((.+)\)$')
@@ -220,6 +221,11 @@ def parse_lesson(path):
             if any(not href.startswith('#') for _,href in refs): raise ValueError('Recap links must point to a lesson ID (#id)')
             lesson[key]=[href[1:] for _,href in refs]
         elif key=='refs': lesson[key]=links(body)
+        elif key=='reference':
+            reference=section('Reference checkpoint',body,folder)
+            if set(reference)-{'title','text','code'} or not reference.get('text') or not reference.get('code') or reference['code'].get('copy') is not False:
+                raise ValueError('Reference checkpoint needs explanatory prose and one read-only code example (copy: false)')
+            lesson[key]=reference
         elif key in ('sections','errors'):
             leading,parts=split_headings(body,3)
             if leading: raise ValueError(f'Expected ### headings in {heading}')
@@ -260,6 +266,7 @@ def compile_curriculum():
         if o.get('recommendedNext') and o['recommendedNext'] not in objectives: raise ValueError('Unknown recommended objective')
         for id in o['lessons']:
             if lessons[id]['objective']!=o['id']: raise ValueError('Incorrect objective for '+id)
+            if 'reference' in lessons[id] and id != o['lessons'][-1]: raise ValueError('Reference checkpoint must be in the final lesson: '+id)
     def prerequisite_closure(id):
         return {ancestor for parent in objectives[id].get('requires', [])
                 for ancestor in (parent, *prerequisite_closure(parent))}

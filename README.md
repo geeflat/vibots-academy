@@ -120,3 +120,5 @@ Additional real capture requests (do not fabricate):
 - `lessons/BD/BD-02-01.png`: read-only Boolean widget showing the actual button state.
 - `lessons/RS/RS-02-01.png`: stationary approved REV 2m Distance Sensor and test target with a known distance.
 - `lessons/RS/RS-03-01.png`: Elastic distance and validity widgets from the tested sensor.
+
+OC review: explicit scope/placement illustrations, a runtime field-vs-local trace, preservation of approved settings, argument/parameter and nested-call traces, and a collapsed, non-copyable cumulative reference in OC-04. TD-07 reuses a named deadband constant. No objective dependencies or lesson IDs changed.

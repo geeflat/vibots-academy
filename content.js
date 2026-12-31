@@ -3656,6 +3656,36 @@ window.CURRICULUM = {
           "text": "Open your saved single-motor project from MC-10. Keep the robot Disabled in Driver Station. We'll organize the existing project, not create another motor program.\n\n- A [[field]] is declared inside the class, outside its methods. Our `motor` and `controller` are fields.\n- A [[local_variable]] is declared inside a method or block. In MC-10, `forward` is a local variable inside the connected-controller branch.\n- [[scope]] describes where a name can be used in code. `forward` belongs to that branch; other methods cannot refer directly to it.\n\nA local declaration is initialized again each time execution reaches it. A field retains its value between calls unless code changes it or the object is recreated."
         },
         {
+          "title": "Locate the fields and the local variable",
+          "text": "**Illustration only — do not add the following code to your project.** Find the corresponding declarations in your existing Robot.java from MC-10. The comments label the locations; the actual motor program contains additional code.",
+          "code": {
+            "file": "Illustration only — do not add to Robot.java",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 2,
+                "to": 3
+              },
+              {
+                "from": 6,
+                "to": 9
+              }
+            ],
+            "highlightLabel": "The fields are outside all methods; forward is inside the if block.",
+            "text": "public class Robot extends TimedRobot {\n    private TalonFX motor; // Field\n    private XboxController controller; // Field\n\n    public void teleopPeriodic() {\n        if (controller.isConnected()) { // Start of block\n            double forward = -controller.getLeftY();\n            // Existing motor control\n        } // End of forward's scope\n    }\n}",
+            "parts": [
+              [
+                "motor, controller",
+                "Names of fields accessible inside Robot's methods."
+              ],
+              [
+                "forward",
+                "The name of a local variable. The braces of the connected-controller `if` block limit where this name can be used."
+              ]
+            ]
+          }
+        },
+        {
           "title": "Add a field to remember a message",
           "text": "We want a message to appear once, not 50 times per second. Add this beside your existing motor and controller fields.",
           "code": {
@@ -3669,6 +3699,10 @@ window.CURRICULUM = {
             "text": "private boolean announced = false;",
             "parts": [
               [
+                "boolean",
+                "The type of our field; it stores `true` or `false`."
+              ],
+              [
                 "announced",
                 "The name of our Boolean field. We use this field as a [[flag]] to remember whether the message has already appeared."
               ],
@@ -3681,7 +3715,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Print only once",
-          "text": "Insert the highlighted lines into the existing `robotPeriodic()` method. If it does not exist, add the entire method once inside Robot, outside its other methods. Do not put motor commands here.",
+          "text": "- If `robotPeriodic()` already exists, insert only the highlighted lines between its opening and closing braces.\n- If `robotPeriodic()` does not exist, add the entire method shown inside the Robot class, outside all other methods. The Copy new code button copies only the highlighted block, not the full method.\n- Do not put motor requests in `robotPeriodic()` for this exercise.",
           "code": {
             "file": "Robot.java · robotPeriodic()",
             "highlights": [
@@ -3710,7 +3744,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Follow the next few calls",
-          "text": "- First call: `announced` is `false`. Print the message and set it to `true`.\n- Second call: `!announced` is `false`. Skip the block.\n- Later calls: the flag is still `true`. Nothing prints."
+          "text": "- First call: `announced` is `false`. Print the message and set it to `true`.\n- Second call: `!announced` is `false`. Skip the block.\n- Later calls: the flag is still `true`. Nothing prints.\n- Disable and re-enable Teleop without restarting the program: the field still remembers `true`.\n- Restart or redeploy the robot program: the field is initialized to `false` again, so the message prints once.\n\nThe field remembers information while the program is running; it is not permanent storage."
         },
         {
           "title": "Compare with a local variable",
@@ -3738,16 +3772,19 @@ window.CURRICULUM = {
           "title": "Check the result and clean up",
           "steps": [
             {
-              "text": "Save and build. If a mentor approves the deployment, keep Driver Station Disabled and look for one message in the console after deployment. You do not need to enable the robot."
+              "text": "Save and build. If a mentor approves the deployment, keep Driver Station Disabled and look for `Robot program ready` in the robot output console in VS Code, as in [Build and deploy your motor program](#mm-deploy). You do not need to enable the robot."
             },
             {
               "text": "If a robot is unavailable, trace the calls with your mentor instead."
             },
             {
-              "text": "Remove the four print-test lines added in Print only once and the temporary `announced` field added in Add a field to remember a message. Leave any existing unrelated code and the motor control unchanged."
+              "text": "Remove only the temporary `if (!announced) { ... }` block, including its closing brace, from `robotPeriodic()`."
             },
             {
-              "text": "Build again."
+              "text": "Remove the temporary field declaration `private boolean announced = false;` from the class fields. If you created an empty `robotPeriodic()` solely for the experiment, leave it empty or remove that empty method. Keep unrelated code and motor control unchanged."
+            },
+            {
+              "text": "Build again. Building checks the laptop project; it does not change the program already deployed to the robot. Keep the robot Disabled; the approved OC-04 deployment updates the robot."
             }
           ]
         }
@@ -3780,7 +3817,7 @@ window.CURRICULUM = {
       },
       "title": "Give your settings names",
       "learn": "Use named constants to keep settings in one place.",
-      "why": "Our motor code has numbers for deadband and maximum output. If we change the deadband, we have to find both comparisons and remember to change both. A named setting makes that easier.",
+      "why": "Our motor code has numbers for deadband and maximum output. If we change the deadband, we have to find both comparisons and remember to change both. A named setting makes that easier. Reorganizing code without intentionally changing its behavior is called refactoring.",
       "tools": [
         "WPILib VS Code (2026)",
         "Your single-motor practice project"
@@ -3793,7 +3830,7 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Declare two constants",
-          "text": "A [[constant]] is a programming term for a value that stays fixed while the program runs. In Java, we commonly use `static final` for shared numeric constants.\n\nAdd these fields outside all methods, next to your existing declarations. The numbers shown are the MC-10 examples; use the same mentor-approved values you already tested. We are not adjusting the rig's settings in this lesson.",
+          "text": "A [[constant]] is a programming term for a value that stays fixed while the program runs. In Java, we commonly use `static final` for shared numeric constants.",
           "code": {
             "file": "Robot.java · fields",
             "copy": false,
@@ -3806,8 +3843,12 @@ window.CURRICULUM = {
             "text": "private static final double DEADBAND = 0.05;\nprivate static final double OUTPUT_LIMIT = 0.10;",
             "parts": [
               [
+                "private",
+                "Restricts direct use to the Robot class."
+              ],
+              [
                 "static",
-                "This setting belongs to the class rather than to each individual Robot object."
+                "The setting belongs to the class rather than to each Robot object. We only need one shared setting for now."
               ],
               [
                 "final",
@@ -3823,10 +3864,26 @@ window.CURRICULUM = {
               ],
               [
                 "OUTPUT_LIMIT",
-                "The name of the approved maximum output magnitude."
+                "The name of the constant holding the approved maximum output magnitude."
+              ],
+              [
+                "= 0.05 / = 0.10",
+                "Initialize the constants to the two example values. Use your existing approved values."
+              ],
+              [
+                ";",
+                "Ends each declaration."
               ]
             ]
-          }
+          },
+          "steps": [
+            {
+              "text": "Check your saved MC-10 program and note its mentor-approved deadband threshold and output limit. If you used the optional library deadband, return to the [hand-written MC-10 version](#mc-deadband), preserving the approved settings. That version is the baseline for the refactoring."
+            },
+            {
+              "text": "Add the following two fields outside all methods, next to your existing declarations. Use the values you noted rather than the sample numbers if they differ. Do not tune the values in this lesson."
+            }
+          ]
         },
         {
           "title": "Recognize the naming convention",
@@ -3848,7 +3905,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Replace the old numbers",
-          "text": "Use the hand-written deadband version from MC-10, not the optional MathUtil illustration. Replace the existing teleopPeriodic() body as shown, preserving the controller check, both zero-output branches and `teleopExit()`.",
+          "text": "Replace only the three numeric occurrences used for deadband comparison and output scaling, as highlighted below. Use `DEADBAND`, `-DEADBAND` and `OUTPUT_LIMIT`. Keep the controller check, both zero-output branches and `teleopExit()` unchanged.",
           "code": {
             "file": "Robot.java · teleopPeriodic()",
             "copy": false,
@@ -3918,16 +3975,18 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Define the helper",
-          "text": "We have already called methods written by other programmers, such as `motor.set(...)`. Now write our own inside Robot, outside all existing methods.",
+          "text": "We have already called methods written by other programmers, such as `motor.set(...)`. Now write our own inside Robot, outside all existing methods.\n\nAdd only the highlighted helper below. Locate the closing brace of `teleopPeriodic()` and insert the new method after it, before the final closing brace of the Robot class (other methods may follow). Keep the existing code; the comments show omitted code for orientation.",
           "code": {
-            "file": "Robot.java · new helper method",
+            "file": "Robot.java · class excerpt",
             "highlights": [
               {
-                "from": 1,
-                "to": 3
+                "from": 7,
+                "to": 9
               }
             ],
-            "text": "private void setScaledOutput(double input) {\n    motor.set(input * OUTPUT_LIMIT);\n}",
+            "highlightLabel": "Add only the highlighted helper, after the teleopPeriodic closing brace.",
+            "text": "public class Robot extends TimedRobot {\n    // Existing fields and methods\n    public void teleopPeriodic() {\n        // Existing controller and motor code\n    } // End of teleopPeriodic()\n\n    private void setScaledOutput(double input) {\n        motor.set(input * OUTPUT_LIMIT);\n    }\n\n    // Keep all other methods\n} // End of Robot class",
+            "copyText": "private void setScaledOutput(double input) {\n    motor.set(input * OUTPUT_LIMIT);\n}",
             "parts": [
               [
                 "private",
@@ -3942,8 +4001,12 @@ window.CURRICULUM = {
                 "The name of our new method."
               ],
               [
-                "double input",
-                "A [[parameter]]: a named input to the method, accessible within it. Here it represents a controller reading from -1.0 to 1.0."
+                "double",
+                "The numeric type of the parameter."
+              ],
+              [
+                "input",
+                "The name of the [[parameter]], accessible within this method. The helper expects a normalized input from -1.0 to 1.0 and does not clamp values outside that range. The controller reading or zero supplied by our existing code meets that expectation."
               ],
               [
                 "motor.set(...)",
@@ -3954,7 +4017,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Call the method",
-          "text": "Replace the positive/negative proportional request and both zero-output requests inside teleopPeriodic() with calls to the helper. Keep the connection guard and deadband exactly as before. Leave `teleopExit()` unchanged.",
+          "text": "Replace the proportional `motor.set(forward * OUTPUT_LIMIT)` request and both `motor.set(0.0)` requests inside `teleopPeriodic()` with calls to the helper. Keep the connection guard and deadband exactly as before. Leave `teleopExit()` unchanged.",
           "code": {
             "file": "Robot.java · teleopPeriodic()",
             "copy": false,
@@ -3983,16 +4046,16 @@ window.CURRICULUM = {
         },
         {
           "title": "Follow a call",
-          "text": "Defining the method alone does not make it run. Only calling it does.\n\nSuppose `forward` is 0.5 and `OUTPUT_LIMIT` is 0.10.",
+          "text": "WPILib automatically calls `teleopPeriodic()`. Our custom `setScaledOutput(...)` helper runs when our own code calls it. The argument supplies the value of the parameter; the names do not need to match.\n\nSuppose `forward` is `0.5` and `OUTPUT_LIMIT` is `0.10`.",
           "steps": [
             {
-              "text": "Java enters `setScaledOutput()` with `input` equal to 0.5."
+              "text": "The call `setScaledOutput(forward)` supplies the current value of `forward` to the parameter named `input`."
             },
             {
-              "text": "The calculation requests 0.05 from the motor."
+              "text": "Java executes the helper body with `input` equal to `0.5`, so the calculation requests `0.05` from the motor."
             },
             {
-              "text": "The helper finishes, and Java continues where it was called."
+              "text": "The helper finishes, and Java returns to the calling method and continues with the next instruction."
             }
           ]
         },
@@ -4067,11 +4130,11 @@ window.CURRICULUM = {
               ],
               [
                 "double input",
-                "Inside the parentheses, this defines a parameter of type double."
+                "Inside the parentheses, `double` is the type of the parameter and `input` is its name."
               ],
               [
                 "return 0.0",
-                "Gives zero back and immediately exits the method."
+                "Gives zero back and immediately exits only the helper, returning control to its caller. The robot program continues."
               ],
               [
                 "return input",
@@ -4090,7 +4153,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Use both helpers",
-          "text": "Replace the whole existing teleopPeriodic() body, keeping the constants, both helper methods, controller initialization and teleopExit() neutral request.",
+          "text": "Replace only the body of `teleopPeriodic()` (the instructions between its opening and closing braces). Keep the method declaration, the constants, both helper methods, controller initialization and `teleopExit()` neutral request.",
           "code": {
             "file": "Robot.java · teleopPeriodic()",
             "copy": false,
@@ -4115,6 +4178,30 @@ window.CURRICULUM = {
           }
         },
         {
+          "title": "Follow the nested calls",
+          "text": "With the example `DEADBAND = 0.05` and `OUTPUT_LIMIT = 0.10`, suppose `controller.getLeftY()` returns `-0.6`.",
+          "steps": [
+            {
+              "text": "Java evaluates `controller.getLeftY()`, obtaining `-0.6`."
+            },
+            {
+              "text": "The leading minus sign changes the value to `0.6`."
+            },
+            {
+              "text": "Java calls `centered(0.6)`. The value is outside the deadband, so the helper returns `0.6`."
+            },
+            {
+              "text": "Java assigns the returned value to `forward`."
+            },
+            {
+              "text": "`setScaledOutput(forward)` receives `0.6` and requests `0.06` from the motor."
+            },
+            {
+              "text": "Compare with a centered reading of `-0.02`: the signed input is `0.02`, `centered()` returns `0.0`, and the output helper requests zero."
+            }
+          ]
+        },
+        {
           "title": "Verify the refactoring",
           "text": "We reorganized the code without intending to change its behavior. This kind of improvement is called [[refactoring]].\n\nZero output is not a physical safety stop.",
           "steps": [
@@ -4122,7 +4209,7 @@ window.CURRICULUM = {
               "text": "Save and build with Driver Station Disabled. Check the same approved deadband and output limit as in MC-10."
             },
             {
-              "text": "Trace centered, positive, negative and disconnected inputs. Check that each produces the same result as before."
+              "text": "Trace centered, positive, negative and disconnected inputs using your own approved settings. With the examples, a signed input at either boundary (`-0.05` or `0.05`) requests zero; `0.5` requests `0.05`, `-0.5` requests `-0.05`, and a disconnected controller requests zero. Confirm MC-10 and OC-04 match."
             },
             {
               "text": "If the rig is available, have your mentor verify code, controller slot, motor ID, current/output limits, direction, physical cutoff and a clear secured unloaded rig before deploying. Deploy while Disabled."
@@ -4134,7 +4221,7 @@ window.CURRICULUM = {
               "text": "Leave the rig disabled. If hardware is unavailable, record actual testing as pending and discuss your build and traces with a mentor."
             },
             {
-              "text": "Commit the working code and push to the approved repository."
+              "text": "Commit the working code. Push it if your practice project has an approved GitHub repository; otherwise a local commit is sufficient."
             }
           ]
         }
@@ -4149,6 +4236,15 @@ window.CURRICULUM = {
           "Disable. Compare the old and new settings, conditions and order of operations. Keep the controller guard and zero-output request."
         ]
       ],
+      "reference": {
+        "title": "Reference checkpoint",
+        "text": "**Reference only — compare with your own completed program.** This excerpt shows the two constants, helpers, Teleop callback and neutral request together. It is not a replacement for Robot.java. Keep the motor/controller declarations, verified CAN ID, USB slot, imports, constructor, any other existing code and your mentor-approved settings. The temporary OC-01 print exercise should be removed.",
+        "code": {
+          "file": "Robot.java · final excerpt (reference only)",
+          "copy": false,
+          "text": "private static final double DEADBAND = 0.05;\nprivate static final double OUTPUT_LIMIT = 0.10;\n\nprivate double centered(double input) {\n    if (input >= -DEADBAND && input <= DEADBAND) {\n        return 0.0;\n    }\n    return input;\n}\n\nprivate void setScaledOutput(double input) {\n    motor.set(input * OUTPUT_LIMIT);\n}\n\n@Override\npublic void teleopPeriodic() {\n    if (controller.isConnected()) {\n        double forward = centered(-controller.getLeftY());\n        setScaledOutput(forward);\n    } else {\n        setScaledOutput(0.0);\n    }\n}\n\n@Override\npublic void teleopExit() {\n    motor.stopMotor();\n}"
+        }
+      },
       "completion": [
         "I can explain the difference between a void method and a method with a return value.",
         "I can trace a joystick value through both helpers.",
@@ -5243,6 +5339,21 @@ window.CURRICULUM = {
           "text": "Recall from our single-motor program that a helper may calculate a [[return_value]] or perform an action. Here we will reuse the deadband calculation for two joystick axes, then move driving math into one method that accepts two inputs."
         },
         {
+          "title": "Name the deadband setting",
+          "text": "As in [Give your settings names](#oc-constants), place a constant beside `DRIVE_LIMIT` and `TURN_SCALE`. Keep the shared mentor-approved deadband used for both axes in TD-06. If your axes use different thresholds, ask your mentor to preserve those settings separately rather than changing how the chassis responds.",
+          "code": {
+            "file": "Robot.java · fields",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "private static final double DEADBAND = 0.05;"
+          }
+        },
+        {
           "title": "Remove repeated deadband code",
           "text": "We used almost identical deadband logic for the forward and turn axes. Create a method named centered inside Robot, outside `teleopPeriodic()` and all other methods.\n\nRecall that a [[parameter]] is the named input to a helper. Here we use the same centered logic as OC-04, with the example deadband used in TankDrive. Keep the actual mentor-approved deadband.",
           "code": {
@@ -5255,7 +5366,7 @@ window.CURRICULUM = {
               }
             ],
             "highlightLabel": "One helper handles either axis.",
-            "text": "private double centered(double input) {\n    if (input >= -0.05 && input <= 0.05) {\n        return 0.0;\n    }\n    return input;\n}",
+            "text": "private double centered(double input) {\n    if (input >= -DEADBAND && input <= DEADBAND) {\n        return 0.0;\n    }\n    return input;\n}",
             "parts": [
               [
                 "private",
@@ -5282,7 +5393,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Follow a returned value",
-          "text": "Suppose we call `centered(0.03)`.\n\n- The condition inside the method is `true`.\n- `return 0.0` exits immediately.\n- The calling expression becomes 0.0.\n- In `double forward = centered(0.03);`, Java assigns `0.0` to `forward`.\n\nNow try `centered(-0.5)`. It skips the first return and returns -0.5. Returning a value does not print it."
+          "text": "Suppose `DEADBAND` is the example `0.05` and we call `centered(0.03)`.\n\n- The condition inside the method is `true`.\n- `return 0.0` exits immediately.\n- The calling expression becomes 0.0.\n- In `double forward = centered(0.03);`, Java assigns `0.0` to `forward`.\n\nNow try `centered(-0.5)`. It skips the first return and returns -0.5. Returning a value does not print it."
         },
         {
           "title": "Extract the driving calculation",
