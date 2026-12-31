@@ -140,9 +140,16 @@
     "pending": false
   },
   {
-    "original": "assets/mm-driver-station-disabled.png",
+    "original": "https://docs.wpilib.org/en/2026/_images/run-robot.png",
     "path": "lessons/MM/MM-07.a-03.png",
-    "pending": true
+    "pending": false,
+    "source": "https://docs.wpilib.org/en/2026/docs/zero-to-robot/step-4/running-test-program.html",
+    "credit": "FIRST and other WPILib contributors",
+    "license": "CC BY 4.0",
+    "softwareVersion": "Driver Station 15.0b3 (older legacy interface; same status concept)",
+    "profile": "roborio-2026",
+    "reviewed": "2026-12-31",
+    "modified": false
   },
   {
     "original": "assets/Screenshot 2026-12-30 194704.png",
@@ -150,9 +157,16 @@
     "pending": false
   },
   {
-    "original": "assets/mm-deploy-success.png",
+    "original": "https://docs.wpilib.org/en/2026/_images/build-successful.png",
     "path": "lessons/MM/MM-07.b-02.png",
-    "pending": true
+    "pending": false,
+    "source": "https://docs.wpilib.org/en/2026/docs/software/vscode-overview/deploying-robot-code.html",
+    "credit": "FIRST and other WPILib contributors",
+    "license": "CC BY 4.0",
+    "softwareVersion": "Older WPILib VS Code / Gradle Java Deploy example republished in 2026 documentation",
+    "profile": "roborio-2026",
+    "reviewed": "2026-12-31",
+    "modified": false
   },
   {
     "original": "assets/Screenshot 2026-12-30 194813.png",
@@ -160,9 +174,16 @@
     "pending": false
   },
   {
-    "original": "assets/mc-usb-connected.png",
+    "original": "https://docs.wpilib.org/en/2026/_images/ds-usb-tab.png",
     "path": "lessons/MC/MC-01-02.png",
-    "pending": true
+    "pending": false,
+    "source": "https://docs.wpilib.org/en/2026/docs/software/driverstation/driver-station.html",
+    "credit": "FIRST and other WPILib contributors",
+    "license": "CC BY 4.0",
+    "softwareVersion": "Driver Station 24.0b96; 2026 documentation",
+    "profile": "roborio-2026",
+    "reviewed": "2026-12-31",
+    "modified": false
   },
   {
     "original": "assets/TD-01-01.png",
@@ -170,8 +191,27 @@
     "pending": true
   },
   {
-    "original": "assets/TD-02-01.png",
+    "original": "https://v6.docs.ctr-electronics.com/en/stable/_images/tunerx-configs.png",
     "path": "lessons/TD/TD-02-01.png",
-    "pending": true
+    "pending": false,
+    "source": "https://v6.docs.ctr-electronics.com/en/stable/docs/tuner/configs.html",
+    "credit": "CTR Electronics",
+    "license": "CC BY-NC-ND 4.0",
+    "softwareVersion": "Phoenix Tuner X 2026.0.6.0; simulated Talon FX with Phoenix 6 25.50.2.0 firmware; not a training rig setting",
+    "profile": "roborio-2026",
+    "reviewed": "2026-12-31",
+    "modified": false
+  },
+  {
+    "path": "lessons/MM/MM-07.a-04.png",
+    "original": "https://docs.wpilib.org/en/2026/_images/ds-setup.png",
+    "pending": false,
+    "source": "https://docs.wpilib.org/en/2026/docs/software/driverstation/driver-station.html",
+    "credit": "FIRST and other WPILib contributors",
+    "license": "CC BY 4.0",
+    "softwareVersion": "Driver Station 24.0b96; 2026 documentation",
+    "profile": "roborio-2026",
+    "reviewed": "2026-12-31",
+    "modified": false
   }
 ]

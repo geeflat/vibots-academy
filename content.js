@@ -1544,12 +1544,14 @@ window.CURRICULUM = {
               "caption": "Driver Station before connecting: No Robot Communication, with Teleoperated mode selected."
             },
             {
-              "text": "With your mentor, power the prepared rig and connect your laptop using its assigned USB or Ethernet connection. Use only the identified training roboRIO. In the Setup (gear) tab confirm the assigned team number, normally 5167."
+              "text": "With your mentor, power the prepared rig and connect your laptop using its assigned USB or Ethernet connection. Use only the identified training roboRIO. In the Setup (gear) tab confirm the assigned team number, normally 5167.",
+              "image": "lessons/MM/MM-07.a-04.png",
+              "caption": "The team number field in the Setup tab. The pictured team 330 is an example, not our number. Source: FIRST and WPILib contributors, CC BY 4.0."
             },
             {
               "text": "In the Operation tab select Teleoperated mode, verify the Communications indicator is healthy and confirm the robot is Disabled. Robot Code may still be missing before deployment. A joystick is not needed for this exercise.",
               "image": "lessons/MM/MM-07.a-03.png",
-              "caption": "Driver Station connected to the assigned roboRIO, with Teleoperated selected and the robot disabled."
+              "caption": "Example of a connected, disabled legacy Driver Station in Teleoperated mode. The screen is older (version 15); look for the same status indicators, not the pictured team number. Source: FIRST and WPILib contributors, CC BY 4.0."
             }
           ]
         },
@@ -1590,6 +1592,10 @@ window.CURRICULUM = {
         [
           "WPILib 2026 Driver Station",
           "https://docs.wpilib.org/en/2026/docs/software/driverstation/driver-station.html"
+        ],
+        [
+          "WPILib 2026 test program and connection screenshots",
+          "https://docs.wpilib.org/en/2026/docs/zero-to-robot/step-4/running-test-program.html"
         ],
         [
           "FIRST Safety Manual",
@@ -1661,7 +1667,7 @@ window.CURRICULUM = {
             {
               "text": "Check the terminal for the successful deployment result and the robot output console. Confirm the Driver Station Communications and Robot Code indicators are healthy and that the robot remains Disabled.",
               "image": "lessons/MM/MM-07.b-02.png",
-              "caption": "Successful deployment result and robot program output."
+              "caption": "Example Java Deploy terminal with BUILD SUCCESSFUL (1) and RioLog (2), from an older WPILib editor. Verify your own deploy task and Driver Station indicators; the example project is not ours. Source: FIRST and WPILib contributors, CC BY 4.0."
             }
           ]
         },
@@ -2314,7 +2320,7 @@ window.CURRICULUM = {
           "title": "Observe button and joystick inputs",
           "text": "Select the connected controller in that tab. Press A and B, then move the left stick up and down. Watch the corresponding button indicators and axis values. Record the USB slot, not the axis number, for the next lesson. If the controller is missing or has a different mapping, ask a mentor.",
           "image": "lessons/MC/MC-01-02.png",
-          "caption": "Controller selected in USB Order with live button and axis indicators (capture pending)."
+          "caption": "Example Xbox controller in slot 0, with axes and button indicators. Your slot and values may differ. Source: FIRST and WPILib contributors, CC BY 4.0."
         }
       ],
       "errors": [
@@ -3468,7 +3474,7 @@ window.CURRICULUM = {
           "title": "Use a controller setting to fix direction",
           "text": "Phoenix 6 calls this setting `MotorOutputConfigs.Inverted`. The [[inversion]] setting determines which direction a positive output request means from the front of the motor. Ask your mentor to inspect the existing controller configuration in Phoenix Tuner X and, if needed, change only the verified side's inversion setting while disabled. Do not reset configurations or overwrite current limits, output limits or neutral mode. The mentor should verify the saved setting; we'll cover configuring devices in a later objective.",
           "image": "lessons/TD/TD-02-01.png",
-          "caption": "Phoenix Tuner X showing the Talon FX Motor Output inversion setting on the actual assigned controller.",
+          "caption": "Phoenix Tuner X 2026: Motor Output is at the lower right, and Inverted is the direction setting. CTRE’s screenshot uses a simulated device; never copy the displayed settings to our rig. Source: CTR Electronics, CC BY-NC-ND 4.0.",
           "parts": [
             [
               "CounterClockwise_Positive",
@@ -3528,6 +3534,10 @@ window.CURRICULUM = {
         [
           "Phoenix 6 TalonFX Java API (26.x)",
           "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/TalonFX.html"
+        ],
+        [
+          "Phoenix Tuner X configuration documentation",
+          "https://v6.docs.ctr-electronics.com/en/stable/docs/tuner/configs.html"
         ],
         [
           "Phoenix 6 MotorOutputConfigs",
