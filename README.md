@@ -122,3 +122,5 @@ Additional real capture requests (do not fabricate):
 - `lessons/RS/RS-03-01.png`: Elastic distance and validity widgets from the tested sensor.
 
 OC review: explicit scope/placement illustrations, a runtime field-vs-local trace, preservation of approved settings, argument/parameter and nested-call traces, and a collapsed, non-copyable cumulative reference in OC-04. TD-07 reuses a named deadband constant. No objective dependencies or lesson IDs changed.
+
+Practical learning pattern: TD-02, AM-07 and RS-03 now follow Observe → Deconstruct → Experiment using complete working examples, functional explanations and approved adjustment exercises. Foundational concepts still use Build → Explain → Experiment. No prerequisite or lesson-ID changes; original motor and sensor guard logic retained.

@@ -4588,8 +4588,8 @@ window.CURRICULUM = {
           ]
         },
         {
-          "title": "Set inversion during initialization",
-          "text": "Add the following code to the existing `Robot()` constructor, **after both motor objects have been initialized**.\n\nIn this example the right side needs `Clockwise_Positive`. Use the verified motor name and direction for your rig.\n\nThe code does three things:\n\n- Reads the motor's existing Motor Output settings.\n- Changes only `Inverted`.\n- Applies the updated settings.\n\nThis preserves the other settings. If reading or applying fails, the program stops during initialization. Ask your mentor and keep the robot disabled.",
+          "title": "Add the working configuration example",
+          "text": "Add the following code to the existing `Robot()` constructor, **after both motor objects have been initialized**.\n\nIn this example the right side needs `Clockwise_Positive`. Use the verified motor name and direction for your rig.\n\nUse the complete read/change/apply block below. The highlighted line is the setting you will adjust. The surrounding code preserves the other motor-output settings and stops program initialization if reading or writing fails. Leave those checks in place; keep Driver Station Disabled if an error occurs.\n\nThis is a working example for the verified right motor and example direction, not a universal hardware configuration. Ask your mentor to confirm the motor name and direction before entering the complete block.",
           "code": {
             "file": "Robot.java · inside the existing constructor",
             "copy": false,
@@ -4600,44 +4600,18 @@ window.CURRICULUM = {
               }
             ],
             "highlightLabel": "The highlighted instruction sets the verified shaft direction. The surrounding checks preserve the existing configuration and stop startup if a configuration request fails.",
-            "text": "MotorOutputConfigs output = new MotorOutputConfigs();\nif (!rightMotor.getConfigurator().refresh(output).isOK()) {\n    throw new IllegalStateException(\"Motor configuration read failed\");\n}\n\noutput.Inverted = InvertedValue.Clockwise_Positive;\nif (!rightMotor.getConfigurator().apply(output).isOK()) {\n    throw new IllegalStateException(\"Motor configuration write failed\");\n}",
-            "parts": [
-              [
-                "MotorOutputConfigs",
-                "The Phoenix 6 class (object type) for holding motor-output settings."
-              ],
-              [
-                "rightMotor.getConfigurator().refresh(output)",
-                "Reads the right motor's current settings into `output`."
-              ],
-              [
-                "output.Inverted",
-                "The field we change; it specifies the desired positive direction."
-              ],
-              [
-                "rightMotor.getConfigurator().apply(output)",
-                "Sends the updated settings to the real controller."
-              ],
-              [
-                "! ... .isOK()",
-                "Uses Boolean NOT to check whether either request failed."
-              ],
-              [
-                "throw new IllegalStateException(...)",
-                "Stops program initialization with an error message if the settings could not be read or written. We will cover errors like these in more detail later."
-              ]
-            ]
+            "text": "MotorOutputConfigs output = new MotorOutputConfigs();\nif (!rightMotor.getConfigurator().refresh(output).isOK()) {\n    throw new IllegalStateException(\"Motor configuration read failed\");\n}\n\noutput.Inverted = InvertedValue.Clockwise_Positive;\nif (!rightMotor.getConfigurator().apply(output).isOK()) {\n    throw new IllegalStateException(\"Motor configuration write failed\");\n}"
           }
         },
         {
-          "title": "Record the setting",
-          "text": "Configure the intended sides only.\n\nThe controller may retain the settings; have your mentor restore the previous settings when needed.",
+          "title": "Prepare the configuration before deploying",
+          "text": "Configure the intended sides only. Keep Driver Station Disabled (do not press Enable).\n\nThe controller may retain the settings; have your mentor restore the previous settings when needed.",
           "steps": [
             {
               "text": "Record the previous settings before applying changes."
             },
             {
-              "text": "If both sides require explicit directions, repeat the read, change and apply sequence for each side. Use a separate configuration object and the mentor-verified choices."
+              "text": "If both sides require explicit directions, repeat the read, change and apply sequence for each side. Use a separate configuration object with a distinct variable name (for example, `leftOutput` for a second block) and the mentor-verified choices. Keep the read and apply error checks for both."
             },
             {
               "text": "Keep this code in initialization, so it runs once rather than every time `teleopPeriodic()` runs."
@@ -4645,11 +4619,11 @@ window.CURRICULUM = {
           ]
         },
         {
-          "title": "Recheck both sides",
+          "title": "Observe the working configuration",
           "text": "Both sides should now use the same convention: positive means robot-forward. We will use that convention in the next lessons.",
           "steps": [
             {
-              "text": "Save, build and deploy while disabled."
+              "text": "With mentor approval, save, build and deploy while Driver Station is Disabled (do not press Enable)."
             },
             {
               "text": "Ask the mentor to verify startup succeeded, the configured directions and the existing limits."
@@ -4659,6 +4633,52 @@ window.CURRICULUM = {
             },
             {
               "text": "Disable and record the left/right configuration in your practice project notes."
+            }
+          ]
+        },
+        {
+          "title": "Break down the working example",
+          "text": "The configuration block combines three operations. You do not need to write the Phoenix configuration API from scratch; you need to understand which part you are changing.",
+          "parts": [
+            [
+              "Read",
+              "`MotorOutputConfigs output = new MotorOutputConfigs();` declares and creates the settings object; `rightMotor.getConfigurator().refresh(output)` reads the current settings from the controller into it."
+            ],
+            [
+              "Change",
+              "`output.Inverted = InvertedValue.Clockwise_Positive;` assigns the requested direction to the `Inverted` field. This is the setting we are learning to change."
+            ],
+            [
+              "Apply",
+              "`rightMotor.getConfigurator().apply(output)` sends the updated settings to the physical controller."
+            ],
+            [
+              "Keep the checks",
+              "Both `if (!...isOK())` conditions check whether an operation failed. If it failed, `throw new IllegalStateException(...)` stops program initialization with an error message. Do not remove those checks."
+            ]
+          ],
+          "hints": [
+            {
+              "title": "What does the chain of method calls do?",
+              "text": "Each call uses the result of the preceding one. For example, getConfigurator() returns a configuration helper; refresh(output) uses it to read the settings, and isOK() checks whether that request succeeded. You can revisit this pattern when reading other vendor examples."
+            }
+          ]
+        },
+        {
+          "title": "Experiment with the inversion setting",
+          "text": "The goal is for a positive request to move the top of each tread toward the front. Under mentor supervision, investigate how selecting the opposite InvertedValue changes a single side's response. If the current direction is already correct, you can predict the opposite behavior without changing hardware.",
+          "steps": [
+            {
+              "text": "Keep Driver Station Disabled before editing. Record the approved direction for the side you are working on."
+            },
+            {
+              "text": "With your mentor, change only the `InvertedValue` in that side's assignment if a trial is approved. Keep the motor name, configuration reads, writes, limits and failure checks intact."
+            },
+            {
+              "text": "Build and deploy while Disabled. Recheck startup, limits, the supported chassis and clear test area before briefly repeating the positive A/B test with your mentor."
+            },
+            {
+              "text": "Disable. Restore and verify the correct direction before continuing. Do not leave an experimental direction in the working project."
             }
           ]
         }
@@ -6789,7 +6809,7 @@ window.CURRICULUM = {
       ],
       "sections": [
         {
-          "title": "Prepare MotorSequence",
+          "title": "Set up the working pulse example",
           "steps": [
             {
               "text": "Remove all print-only timer experiments, including startup and periodic printing."
@@ -6801,12 +6821,12 @@ window.CURRICULUM = {
               "text": "Reuse the motor and controller imports, verified declarations and constructor setup from [Controller Motor Control](#mc-controller) and [Initialize the motor object](#mm-init). Use the names `motor` and `controller`."
             },
             {
-              "text": "Keep the robot disabled. Leave other robot modes empty; add the following fields once."
+              "text": "Keep Driver Station Disabled (do not press Enable). Leave other robot modes empty. Assemble the fields, mode-entry/exit methods and periodic method in the following steps before deploying. None of the partial examples are ready to deploy."
             }
           ]
         },
         {
-          "title": "Remember whether we may start",
+          "title": "Add the two flags",
           "text": "Keep the Timer import and existing timer field; remove the old finished field. Add these fields beside it.",
           "code": {
             "file": "Robot.java · fields",
@@ -6861,8 +6881,8 @@ window.CURRICULUM = {
           }
         },
         {
-          "title": "Start once and check time",
-          "text": "Replace the existing `teleopPeriodic()`. Use the verified output in place of the example 0.10. A held button at entry cannot start motion.",
+          "title": "Add the pulse control method",
+          "text": "Replace only the existing `teleopPeriodic()` body (between its braces). Use the mentor-approved output and pulse duration in place of the example `0.10` and `0.5` seconds. Keep the entire two-part control method, both mode reset methods and the two flags. A held button at entry cannot start motion.",
           "code": {
             "file": "Robot.java · teleopPeriodic()",
             "copy": false,
@@ -6876,25 +6896,11 @@ window.CURRICULUM = {
                 "to": 23
               }
             ],
-            "text": "@Override\npublic void teleopPeriodic() {\n    if (!controller.isConnected()) {\n        armed = false;\n        running = false;\n        timer.stop();\n    } else if (!controller.getAButton()) {\n        armed = true;\n        running = false;\n        timer.stop();\n    } else if (armed && !running) {\n        armed = false;\n        running = true;\n        timer.restart();\n    }\n\n    if (running && !timer.hasElapsed(0.5)) {\n        motor.set(0.10);\n    } else {\n        running = false;\n        motor.stopMotor();\n        timer.stop();\n    }\n}",
-            "parts": [
-              [
-                "timer.restart()",
-                "Starts the clock once when a new armed press begins."
-              ],
-              [
-                "running && !timer.hasElapsed(0.5)",
-                "Request output only before the time limit."
-              ],
-              [
-                "armed = false",
-                "Prevents a held button from immediately starting another pulse."
-              ]
-            ]
+            "text": "@Override\npublic void teleopPeriodic() {\n    if (!controller.isConnected()) {\n        armed = false;\n        running = false;\n        timer.stop();\n    } else if (!controller.getAButton()) {\n        armed = true;\n        running = false;\n        timer.stop();\n    } else if (armed && !running) {\n        armed = false;\n        running = true;\n        timer.restart();\n    }\n\n    if (running && !timer.hasElapsed(0.5)) {\n        motor.set(0.10);\n    } else {\n        running = false;\n        motor.stopMotor();\n        timer.stop();\n    }\n}"
           }
         },
         {
-          "title": "Test the sequence on the bench",
+          "title": "Observe the complete working pulse",
           "text": "Only test on an approved single-motor rig with no attached moving mechanism. Keep the emergency cutoff accessible. The example 0.10 is not a safe default: your mentor must approve the actual output, current limits, duration, motor direction and code. Disable immediately for unexpected motion; do not approach until motion stops and the rig is safe.",
           "steps": [
             {
@@ -6904,10 +6910,85 @@ window.CURRICULUM = {
               "text": "Confirm the mentor-approved IDs, output/current limits and cutoff. Build and deploy while disabled."
             },
             {
-              "text": "With mentor approval, enable Teleop with A released. Press A and hold briefly past the mentor-approved time. Confirm the motor stops even if A stays held. Release A and try a shorter press; it should stop on release. Check that holding A when entering Teleop cannot start motion."
+              "text": "With mentor approval, enable Teleop with A released. Press A and hold briefly past the mentor-approved time. Confirm the motor stops even if A stays held."
             },
             {
-              "text": "Disable. Save and commit the tested code."
+              "text": "Release A and try a shorter press; the motor should stop on release. Check that holding A when entering Teleop cannot start motion."
+            },
+            {
+              "text": "Disable. Save and commit the working example before experimenting."
+            }
+          ]
+        },
+        {
+          "title": "Break down the first part — when may a pulse start?",
+          "text": "Look at the first `if` / `else if` chain in the working `teleopPeriodic()`. It makes decisions about the two flags and timer; it does not send a moving output request.",
+          "parts": [
+            [
+              "Controller disconnected",
+              "Set both flags false and stop the timer. Holding A when the connection returns cannot start the motor."
+            ],
+            [
+              "A released",
+              "Set `armed = true` and `running = false`. Now a new press may start a pulse."
+            ],
+            [
+              "A held and armed",
+              "Set `armed = false`, set `running = true`, and call `timer.restart()` once. The timer will not keep restarting while A stays held."
+            ]
+          ]
+        },
+        {
+          "title": "Break down the second part — when may the motor move?",
+          "text": "Look at the second `if` block in the working method. The motor receives a nonzero request only while `running` is true and the timer has not reached the approved limit.",
+          "parts": [
+            [
+              "running && !timer.hasElapsed(0.5)",
+              "In the example a pulse is active and has not reached half a second."
+            ],
+            [
+              "else",
+              "When either condition is false, clear the running flag, request neutral and stop the timer."
+            ],
+            [
+              "teleopInit() and teleopExit()",
+              "Reset both flags, stop the timer and request neutral on entering or leaving Teleop. They keep the sequence from carrying across enable sessions."
+            ]
+          ]
+        },
+        {
+          "title": "Follow a pulse through several calls",
+          "text": "Start with A released in enabled Teleop. Read the following sequence; no code changes or new hardware actions are needed for the trace.\n\n- A released: `armed = true`, `running = false`.\n- First call with A held: `armed = false`, `running = true`; the timer restarts.\n- A held before timeout: both flags stay the same; the motor request continues.\n- A held at timeout: the second block sets `running = false` and requests neutral; `armed` stays false.\n- A still held: neither flag is true, so a new pulse cannot start.\n- A released again: `armed = true`. The next press can start another pulse."
+        },
+        {
+          "title": "Experiment with the working pulse",
+          "text": "Try one approved change at a time. Keep all connection, release-to-arm, timing, mode-entry/exit and zero-output checks intact. Do not experiment by bypassing a flag or removing a stop request on real hardware.",
+          "steps": [
+            {
+              "text": "With Driver Station Disabled, try to make the pulse shorter using a mentor-approved duration. Alternatively, try a lower approved output or a different nonconflicting button agreed with your mentor."
+            },
+            {
+              "text": "Find and change only the appropriate duration, output or button condition in `teleopPeriodic()`. Use the corresponding controller button when testing."
+            },
+            {
+              "text": "Recheck the approved rig and physical cutoff, build and deploy while Disabled, then repeat the same supervised test. Verify release, timeout, disconnect behavior through an approved procedure, and mode entry/exit as before."
+            },
+            {
+              "text": "Disable, restore the original approved working settings (or save the newly approved settings) and commit. If no hardware is available, predict the result from the code and leave hardware validation pending."
+            }
+          ],
+          "hints": [
+            {
+              "title": "Which part sets the duration?",
+              "text": "The argument to `timer.hasElapsed(...)` is the duration in seconds."
+            },
+            {
+              "title": "Which part changes how fast the motor is requested to move?",
+              "text": "The argument to `motor.set(...)` determines the normalized output request, not an exact speed."
+            },
+            {
+              "title": "Which part chooses the button?",
+              "text": "The first condition uses `controller.getAButton()` to check whether A has been released. Keep the release check when changing buttons."
             }
           ]
         }
@@ -7704,8 +7785,8 @@ window.CURRICULUM = {
       ],
       "sections": [
         {
-          "title": "Distinguish three checks",
-          "text": "- Is the range valid? The REV library reports whether the last measurement was valid.\n- Is the value sensible? Check for an actual number in our mentor-tested distance range.\n- Is the reading recent? A [[stale]] reading can look perfectly reasonable but no longer describe the current world.\n\nA valid reading alone is not permission to move. Keep all outputs disabled throughout this lesson."
+          "title": "Add a working validity display",
+          "text": "We want Elastic to show a distance and a yes/no indicator telling us whether the reading passes all our checks. We will assemble the complete sensor-checking example, observe the indicator, then look at why it changes.\n\nKeep Driver Station Disabled (do not press Enable) throughout this lesson. This project has no motor-output calls. Do not use the distance or validity value to control a motor yet."
         },
         {
           "title": "Import the helper types",
@@ -7752,8 +7833,8 @@ window.CURRICULUM = {
           }
         },
         {
-          "title": "Read and validate the measurement",
-          "text": "Add this helper inside the Robot class, outside any other method. Read the timestamp, take the distance and then compare the timestamp to the current robot clock. The SDK measures in the background; checking the timestamp again rejects an update observed during our reads. This is a conservative diagnostic guard, not a guarantee of atomic or safety-rated measurements.",
+          "title": "Add the complete measurement helper",
+          "text": "Add the complete helper inside the Robot class, outside any other method. Keep every comparison in the Boolean expression; we will examine the checks individually after observing the dashboard. This is a conservative diagnostic guard, not a guarantee of synchronized or safety-rated measurements.",
           "code": {
             "file": "Robot.java · new updateDistance() method",
             "copy": false,
@@ -7767,29 +7848,7 @@ window.CURRICULUM = {
                 "to": 13
               }
             ],
-            "text": "private void updateDistance() {\n    double measuredAt = distanceSensor.getTimestamp();\n    distanceM = distanceSensor.getRange(Unit.kMillimeters) / 1000.0;\n    double age = Timer.getFPGATimestamp() - measuredAt;\n\n    distanceValid = distanceSensor.isEnabled()\n        && distanceSensor.isRangeValid()\n        && measuredAt >= 0.0\n        && measuredAt == distanceSensor.getTimestamp()\n        && age >= 0.0 && age <= MAX_AGE_S\n        && Double.isFinite(distanceM)\n        && distanceM >= MIN_RANGE_M\n        && distanceM <= MAX_RANGE_M;\n}",
-            "parts": [
-              [
-                "getTimestamp()",
-                "Returns the time of the last successful measurement. Before the first reading, the SDK returns a negative timestamp."
-              ],
-              [
-                "age",
-                "The name of a local variable holding how long ago the measurement was taken; the maximum age limits the use of stale values."
-              ],
-              [
-                "isEnabled() / isRangeValid()",
-                "Both must be true. Sensor enabled is independent of Driver Station Enable."
-              ],
-              [
-                "Double.isFinite(distanceM)",
-                "Checks that the number is neither NaN nor infinity."
-              ],
-              [
-                "distanceValid",
-                "The name of the validity flag. Its value is `true` only when all of the conditions are true. If any check fails, the later motor logic must block movement."
-              ]
-            ]
+            "text": "private void updateDistance() {\n    double measuredAt = distanceSensor.getTimestamp();\n    distanceM = distanceSensor.getRange(Unit.kMillimeters) / 1000.0;\n    double age = Timer.getFPGATimestamp() - measuredAt;\n\n    distanceValid = distanceSensor.isEnabled()\n        && distanceSensor.isRangeValid()\n        && measuredAt >= 0.0\n        && measuredAt == distanceSensor.getTimestamp()\n        && age >= 0.0 && age <= MAX_AGE_S\n        && Double.isFinite(distanceM)\n        && distanceM >= MIN_RANGE_M\n        && distanceM <= MAX_RANGE_M;\n}"
           }
         },
         {
@@ -7808,13 +7867,13 @@ window.CURRICULUM = {
           }
         },
         {
-          "title": "Check the invalid cases",
+          "title": "Observe the working validity display",
           "text": "This is a conservative teaching guard, not a safety-rated sensor or guarantee of synchronized samples.",
           "image": "lessons/RS/RS-03-01.png",
           "caption": "Elastic showing the measured distance and validity indicator from the approved distance sensor.",
           "steps": [
             {
-              "text": "Build and deploy with all outputs disabled. Add DistanceValid to Elastic."
+              "text": "Build and deploy with Driver Station Disabled (do not press Enable). Add the DistanceValid Boolean display to Elastic beside the measured distance from RS-02."
             },
             {
               "text": "With a suitable stationary target, confirm the Boolean becomes true only after new valid measurements arrive."
@@ -7827,6 +7886,56 @@ window.CURRICULUM = {
             },
             {
               "text": "Observe the validity flag on loss/recovery. If the status behavior is not reliable, stop here and ask your mentor before proceeding."
+            }
+          ]
+        },
+        {
+          "title": "Distinguish three checks",
+          "text": "Now examine the working `updateDistance()` helper. A number alone does not tell us whether the measurement is usable. The Boolean expression requires all three categories of checks to pass.",
+          "parts": [
+            [
+              "Sensor status",
+              "`distanceSensor.isEnabled()` and `distanceSensor.isRangeValid()` must both return true. The sensor's enabled state is independent of Driver Station Enable."
+            ],
+            [
+              "Sensible range",
+              "`Double.isFinite(distanceM)` rejects NaN and infinity. The following comparisons require the distance to be between the mentor-approved `MIN_RANGE_M` and `MAX_RANGE_M`, inclusive."
+            ],
+            [
+              "Recent reading",
+              "A [[stale]] reading can look perfectly sensible but no longer describe the current world. The timestamp and age comparisons require an actual, recent reading, and reject an update observed during the read sequence."
+            ]
+          ]
+        },
+        {
+          "title": "Follow the measurement age",
+          "text": "`measuredAt` is the name of a local variable holding the timestamp of the last successful measurement. The SDK returns a negative timestamp before the first reading.\n\nFor example, if the clock reads `12.20` seconds and the measurement happened at `12.10` seconds, the age is roughly `0.10` seconds. With the example maximum age of `0.15` seconds, that age passes the time-limit check. If the measurement occurred at `11.90`, the age would be roughly `0.30` seconds and the check would fail.\n\n- `measuredAt >= 0.0` requires an actual measurement timestamp.\n- `measuredAt == distanceSensor.getTimestamp()` rejects a timestamp update observed during the reads. Equality does not guarantee synchronized measurements.\n- `age >= 0.0 && age <= MAX_AGE_S` rejects negative or overly old ages."
+        },
+        {
+          "title": "Experiment with the range check",
+          "text": "The goal is to see how one condition affects the overall Boolean result. Keep the robot Disabled and the working example's full guard intact.",
+          "steps": [
+            {
+              "text": "Record the original mentor-approved range constants. With a stationary target at a valid distance, observe the distance and the validity indicator."
+            },
+            {
+              "text": "With mentor approval, temporarily narrow the accepted range using `MIN_RANGE_M` or `MAX_RANGE_M`. Do not widen the validated range, increase the age limit, or remove any checks."
+            },
+            {
+              "text": "Build and deploy while Disabled. Move the target within and outside the newly accepted interval and observe the indicator. A value can be valid according to the sensor yet rejected by our range condition."
+            },
+            {
+              "text": "Restore the original approved range, rebuild and deploy while Disabled; verify the complete validity guard again before continuing to motor-control lessons. Leave any actual sensor or communication validation pending if not tested."
+            }
+          ],
+          "hints": [
+            {
+              "title": "Why did DistanceValid turn false?",
+              "text": "Any false condition in an AND expression makes the result false. The distance can look reasonable while the sensor's status, timestamp or accepted-range check rejects it."
+            },
+            {
+              "title": "How do I investigate stale data?",
+              "text": "Trace the age examples above or use mentor-approved diagnostic simulation. Never bypass the timing guard or disconnect live wiring."
             }
           ]
         }

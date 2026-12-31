@@ -94,3 +94,12 @@ The build also checks that explicit recap links and glossary markers point to ma
 ### Optional cumulative reference
 
 For the final lesson of an objective, an optional `## Reference checkpoint` section renders as a closed-by-default accordion before completion criteria. Use explanatory prose and one Java code block with metadata `"copy": false`. Show the pieces assembled in that objective, not a replacement for the student's project. Explicitly identify omitted initialization/imports, existing code and mentor-approved settings that must be kept. Use a reference to compare the result, not an extra required exercise.
+
+### Teach enough code for FRC
+
+The academy teaches students to understand, adapt and safely test real FRC robot programs, including code templates and shared existing repositories. It is not a general-purpose Java bootcamp. Teach foundational Java concepts when they unblock a useful robot goal; put deeper language or framework details in optional hints, references or future lessons when appropriate.
+
+Use two complementary lesson patterns:
+
+- **Build → Explain → Experiment:** introduce a small new concept by adding it to familiar working code.
+- **Observe → Deconstruct → Experiment:** for a more complex combination of familiar concepts or vendor/API boilerplate, provide the complete working example with precise placement and required safety checks, observe the approved behavior, explain the functional sections, then offer goal-oriented changes. Intermediate or illustrative examples must not be deployed. Do not expect students to independently reinvent library configuration or established robot code. Give students agency to modify behavior with meaningful, mentor-approved experiments; preserve all safety and validity guards.
