@@ -252,8 +252,18 @@ def compile_curriculum():
             if not (ROOT/path).is_file():
                 if path not in pending: raise ValueError('Missing screenshot: '+path)
                 missing.add(path)
-    for t in data['terms'].values():
+    for key, t in data['terms'].items():
         if t['lesson'] not in lessons: raise ValueError('Unknown glossary lesson: '+t['lesson'])
+        source = lessons[t['lesson']]
+        marker = '[[' + key + ']]'
+        if t.get('section'):
+            if not any(s['title'] == t['section'] for s in source['sections']):
+                raise ValueError('Unknown glossary source step for ' + key + ': ' + t['section'])
+        elif not any(marker in json.dumps(s) for s in source['sections']) and marker not in source['why']:
+            raise ValueError('Glossary term needs an original teaching step or a source marker: ' + key)
+    for l in lessons.values():
+        for marker in re.findall(r'\[\[(\w+)\]\]', json.dumps(l)):
+            if marker not in data['terms']: raise ValueError(l['id']+' has unknown glossary marker '+marker)
     for reminder in data.get('gitReminders',{}).values():
         if any(id not in lessons for id in reminder['links']): raise ValueError('Invalid Git reminder link')
     data['lessons']=[lessons[id] for id in order]

@@ -160,22 +160,26 @@
     "project": {
       "name": "Project",
       "definition": "A folder of related files that together make up your robot program.",
-      "lesson": "gs-project"
+      "lesson": "gs-project",
+      "section": "Choose the starter project"
     },
     "wpilib": {
       "name": "WPILib",
       "definition": "A collection of tools and code libraries designed for programming FIRST Robotics Competition robots.",
-      "lesson": "gs-tools"
+      "lesson": "gs-tools",
+      "section": "Identify the programming tools"
     },
     "build": {
       "name": "Build",
       "definition": "Turn source code into a form the computer can run and check for errors that prevent it from building.",
-      "lesson": "gs-open-project"
+      "lesson": "gs-open-project",
+      "section": "Build the starter program"
     },
     "git": {
       "name": "Git",
       "definition": "A version control tool that records changes, lets you recover earlier versions, and helps multiple people work on and combine changes to the same project.",
-      "lesson": "gs-git-init"
+      "lesson": "gs-git-init",
+      "section": "Initialize the repository"
     },
     "repo": {
       "name": "Repository",
@@ -190,22 +194,26 @@
     "github": {
       "name": "GitHub",
       "definition": "An online service that hosts Git repositories so team members can share code, work from different computers, and review proposed changes. It is separate from Git itself.",
-      "lesson": "gs-github"
+      "lesson": "gs-github",
+      "section": "Understand how the team shares code"
     },
     "class": {
       "name": "Class",
       "definition": "A description of a kind of object, containing code and data that belong together.",
-      "lesson": "mm-anatomy"
+      "lesson": "mm-anatomy",
+      "section": "Recognize the structure"
     },
     "method": {
       "name": "Method",
       "definition": "A named block of code that performs a task when it is called. Some methods are called automatically by the robot framework.",
-      "lesson": "mm-anatomy"
+      "lesson": "mm-anatomy",
+      "section": "Recognize the structure"
     },
     "import": {
       "name": "Import",
       "definition": "Lets Java refer to a class from another package by its shorter class name.",
-      "lesson": "mm-import"
+      "lesson": "mm-import",
+      "section": "Add the import"
     },
     "variable": {
       "name": "Variable",
@@ -225,12 +233,14 @@
     "private": {
       "name": "private",
       "definition": "Limits direct access to the field to code within its declaring class (with Java's nested-class access rules).",
-      "lesson": "mm-declare"
+      "lesson": "mm-declare",
+      "section": "Declare the variable"
     },
     "semicolon": {
       "name": "Semicolon",
       "definition": "Marks the end of many Java statements, including the field declaration in this lesson.",
-      "lesson": "mm-declare"
+      "lesson": "mm-declare",
+      "section": "Declare the variable"
     },
     "controller": {
       "name": "Motor controller",
@@ -240,37 +250,44 @@
     "library": {
       "name": "Library",
       "definition": "A collection of reusable software that a program can use instead of writing everything from scratch.",
-      "lesson": "mm-hardware"
+      "lesson": "mm-hardware",
+      "section": "Check the project's library"
     },
     "can": {
       "name": "CAN bus",
       "definition": "A communication network that allows the robot controller and connected devices to exchange messages.",
-      "lesson": "mm-init"
+      "lesson": "mm-init",
+      "section": "Find the device ID"
     },
     "canid": {
       "name": "CAN ID",
       "definition": "A configured identification number for a device on a CAN bus. Verify it against the actual physical hardware.",
-      "lesson": "mm-init"
+      "lesson": "mm-init",
+      "section": "Find the device ID"
     },
     "initialize": {
       "name": "Initialization",
       "definition": "Giving a variable its initial useful value or preparing an object for use.",
-      "lesson": "mm-init"
+      "lesson": "mm-init",
+      "section": "Create the object"
     },
     "argument": {
       "name": "Argument",
       "definition": "Information supplied inside the parentheses when calling a method or constructor.",
-      "lesson": "mm-init"
+      "lesson": "mm-init",
+      "section": "Create the object"
     },
     "teleop": {
       "name": "Teleop",
       "definition": "The robot operating mode intended for driver control.",
-      "lesson": "mm-output"
+      "lesson": "mm-output",
+      "section": "Find teleopPeriodic()"
     },
     "output": {
       "name": "Motor output",
       "definition": "A request for motor controller output; a normalized output value does not promise a particular measured speed.",
-      "lesson": "mm-output"
+      "lesson": "mm-output",
+      "section": "Understand the number"
     },
     "boolean": {
       "name": "Boolean",
@@ -295,7 +312,8 @@
     "deploy": {
       "name": "Deploy",
       "definition": "Transfer the built robot program to the robot controller so it can run there.",
-      "lesson": "mm-deploy"
+      "lesson": "mm-deploy",
+      "section": "Deploy to the training roboRIO"
     },
     "differential": {
       "name": "Differential drive",
@@ -324,12 +342,27 @@
     },
     "constant": {
       "name": "Constant",
-      "definition": "A named value intended not to change while the program runs; Java final prevents reassignment.",
+      "definition": "A named value that stays fixed during execution. Java commonly uses static final for shared numeric constants; final prevents reassignment.",
       "lesson": "td-scale"
     },
     "parameter": {
       "name": "Parameter",
       "definition": "A named input declared by a method. A caller supplies an argument for it when calling the method.",
+      "lesson": "td-methods"
+    },
+    "double": {
+      "name": "double",
+      "definition": "A Java numeric type that can represent values with decimal places.",
+      "lesson": "mm-declare"
+    },
+    "int": {
+      "name": "int",
+      "definition": "A Java numeric type for whole numbers (integers).",
+      "lesson": "mm-declare"
+    },
+    "return_value": {
+      "name": "Return value",
+      "definition": "The result a method gives back to its caller. Its declared return type determines what type of value it can return; void means no value.",
       "lesson": "td-methods"
     }
   }

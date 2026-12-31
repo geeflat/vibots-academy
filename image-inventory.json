@@ -200,7 +200,8 @@
     "softwareVersion": "Phoenix Tuner X 2026.0.6.0; simulated Talon FX with Phoenix 6 25.50.2.0 firmware; not a training rig setting",
     "profile": "roborio-2026",
     "reviewed": "2026-12-31",
-    "modified": false
+    "modified": false,
+    "note": "Retained unmodified for a future Phoenix Tuner X lesson; not currently shown in TD-02."
   },
   {
     "path": "lessons/MM/MM-07.a-04.png",
@@ -213,5 +214,14 @@
     "profile": "roborio-2026",
     "reviewed": "2026-12-31",
     "modified": false
+  },
+  {
+    "original": "Original Vi-Bots Academy instructional graph: y=x and y=x*abs(x)",
+    "path": "lessons/TD/TD-06-01.png",
+    "pending": false,
+    "source": "Generated from exact normalized input/response formulas",
+    "profile": "roborio-2026",
+    "reviewed": "2026-12-31",
+    "kind": "diagram"
   }
 ]

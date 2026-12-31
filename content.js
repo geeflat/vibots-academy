@@ -161,22 +161,26 @@ window.CURRICULUM = {
     "project": {
       "name": "Project",
       "definition": "A folder of related files that together make up your robot program.",
-      "lesson": "gs-project"
+      "lesson": "gs-project",
+      "section": "Choose the starter project"
     },
     "wpilib": {
       "name": "WPILib",
       "definition": "A collection of tools and code libraries designed for programming FIRST Robotics Competition robots.",
-      "lesson": "gs-tools"
+      "lesson": "gs-tools",
+      "section": "Identify the programming tools"
     },
     "build": {
       "name": "Build",
       "definition": "Turn source code into a form the computer can run and check for errors that prevent it from building.",
-      "lesson": "gs-open-project"
+      "lesson": "gs-open-project",
+      "section": "Build the starter program"
     },
     "git": {
       "name": "Git",
       "definition": "A version control tool that records changes, lets you recover earlier versions, and helps multiple people work on and combine changes to the same project.",
-      "lesson": "gs-git-init"
+      "lesson": "gs-git-init",
+      "section": "Initialize the repository"
     },
     "repo": {
       "name": "Repository",
@@ -191,22 +195,26 @@ window.CURRICULUM = {
     "github": {
       "name": "GitHub",
       "definition": "An online service that hosts Git repositories so team members can share code, work from different computers, and review proposed changes. It is separate from Git itself.",
-      "lesson": "gs-github"
+      "lesson": "gs-github",
+      "section": "Understand how the team shares code"
     },
     "class": {
       "name": "Class",
       "definition": "A description of a kind of object, containing code and data that belong together.",
-      "lesson": "mm-anatomy"
+      "lesson": "mm-anatomy",
+      "section": "Recognize the structure"
     },
     "method": {
       "name": "Method",
       "definition": "A named block of code that performs a task when it is called. Some methods are called automatically by the robot framework.",
-      "lesson": "mm-anatomy"
+      "lesson": "mm-anatomy",
+      "section": "Recognize the structure"
     },
     "import": {
       "name": "Import",
       "definition": "Lets Java refer to a class from another package by its shorter class name.",
-      "lesson": "mm-import"
+      "lesson": "mm-import",
+      "section": "Add the import"
     },
     "variable": {
       "name": "Variable",
@@ -226,12 +234,14 @@ window.CURRICULUM = {
     "private": {
       "name": "private",
       "definition": "Limits direct access to the field to code within its declaring class (with Java's nested-class access rules).",
-      "lesson": "mm-declare"
+      "lesson": "mm-declare",
+      "section": "Declare the variable"
     },
     "semicolon": {
       "name": "Semicolon",
       "definition": "Marks the end of many Java statements, including the field declaration in this lesson.",
-      "lesson": "mm-declare"
+      "lesson": "mm-declare",
+      "section": "Declare the variable"
     },
     "controller": {
       "name": "Motor controller",
@@ -241,37 +251,44 @@ window.CURRICULUM = {
     "library": {
       "name": "Library",
       "definition": "A collection of reusable software that a program can use instead of writing everything from scratch.",
-      "lesson": "mm-hardware"
+      "lesson": "mm-hardware",
+      "section": "Check the project's library"
     },
     "can": {
       "name": "CAN bus",
       "definition": "A communication network that allows the robot controller and connected devices to exchange messages.",
-      "lesson": "mm-init"
+      "lesson": "mm-init",
+      "section": "Find the device ID"
     },
     "canid": {
       "name": "CAN ID",
       "definition": "A configured identification number for a device on a CAN bus. Verify it against the actual physical hardware.",
-      "lesson": "mm-init"
+      "lesson": "mm-init",
+      "section": "Find the device ID"
     },
     "initialize": {
       "name": "Initialization",
       "definition": "Giving a variable its initial useful value or preparing an object for use.",
-      "lesson": "mm-init"
+      "lesson": "mm-init",
+      "section": "Create the object"
     },
     "argument": {
       "name": "Argument",
       "definition": "Information supplied inside the parentheses when calling a method or constructor.",
-      "lesson": "mm-init"
+      "lesson": "mm-init",
+      "section": "Create the object"
     },
     "teleop": {
       "name": "Teleop",
       "definition": "The robot operating mode intended for driver control.",
-      "lesson": "mm-output"
+      "lesson": "mm-output",
+      "section": "Find teleopPeriodic()"
     },
     "output": {
       "name": "Motor output",
       "definition": "A request for motor controller output; a normalized output value does not promise a particular measured speed.",
-      "lesson": "mm-output"
+      "lesson": "mm-output",
+      "section": "Understand the number"
     },
     "boolean": {
       "name": "Boolean",
@@ -296,7 +313,8 @@ window.CURRICULUM = {
     "deploy": {
       "name": "Deploy",
       "definition": "Transfer the built robot program to the robot controller so it can run there.",
-      "lesson": "mm-deploy"
+      "lesson": "mm-deploy",
+      "section": "Deploy to the training roboRIO"
     },
     "differential": {
       "name": "Differential drive",
@@ -325,12 +343,27 @@ window.CURRICULUM = {
     },
     "constant": {
       "name": "Constant",
-      "definition": "A named value intended not to change while the program runs; Java final prevents reassignment.",
+      "definition": "A named value that stays fixed during execution. Java commonly uses static final for shared numeric constants; final prevents reassignment.",
       "lesson": "td-scale"
     },
     "parameter": {
       "name": "Parameter",
       "definition": "A named input declared by a method. A caller supplies an argument for it when calling the method.",
+      "lesson": "td-methods"
+    },
+    "double": {
+      "name": "double",
+      "definition": "A Java numeric type that can represent values with decimal places.",
+      "lesson": "mm-declare"
+    },
+    "int": {
+      "name": "int",
+      "definition": "A Java numeric type for whole numbers (integers).",
+      "lesson": "mm-declare"
+    },
+    "return_value": {
+      "name": "Return value",
+      "definition": "The result a method gives back to its caller. Its declared return type determines what type of value it can return; void means no value.",
       "lesson": "td-methods"
     }
   },
@@ -1235,6 +1268,32 @@ window.CURRICULUM = {
         {
           "title": "What does the code do?",
           "text": "It declares a [[variable]] named motor that can hold a reference to a TalonFX object. It does not yet create the object, connect to a device or make a motor move."
+        },
+        {
+          "title": "Recognize common data types",
+          "text": "Java needs to know what kind of information each variable holds. In private TalonFX motor;, TalonFX is the object type. Here are a few other types you will encounter. These are examples to read, not extra code to add to Robot.java. The type comes before the name, and an optional = gives the variable an initial value. Java is case-sensitive: String is spelled with an uppercase S; int, double and boolean are lowercase. Later we will use [[double]] values for joystick inputs and [[int]] values for identifiers and counts.",
+          "parts": [
+            [
+              "int canId = 1;",
+              "A whole number (integer). Useful for CAN IDs, button numbers and counts."
+            ],
+            [
+              "double power = 0.10;",
+              "A number that can have decimal places. Useful for motor requests and sensor readings."
+            ],
+            [
+              "boolean connected = false;",
+              "A true or false value. We will use these for decisions."
+            ],
+            [
+              "String message = \"Hello\";",
+              "Text. Useful for names, messages and dashboard labels."
+            ],
+            [
+              "TalonFX motor;",
+              "An object reference. The type tells Java which methods are available on the object."
+            ]
+          ]
         }
       ],
       "errors": [
@@ -1254,7 +1313,8 @@ window.CURRICULUM = {
       "completion": [
         "I declared a TalonFX variable inside the Robot class, outside all methods.",
         "I can identify the variable name, type, access modifier and terminating semicolon.",
-        "I can explain why this declaration does not yet initialize or move a motor."
+        "I can explain why this declaration does not yet initialize or move a motor.",
+        "I can recognize int, double, boolean and String as different kinds of data."
       ],
       "refs": [
         [
@@ -3404,6 +3464,7 @@ window.CURRICULUM = {
         "mm-declare",
         "mm-init",
         "mc-controller",
+        "mc-boolean",
         "mc-else-if",
         "mm-deploy"
       ],
@@ -3479,8 +3540,26 @@ window.CURRICULUM = {
           }
         },
         {
+          "title": "Combine three Boolean conditions",
+          "text": "In MC-03 we learned AND (&&) and NOT (!). Here we need three answers at once: is the controller connected, is A held, and is B NOT held? Think of them as three Boolean values named connected, a and b. The expression connected && a && !b is true only when all three checks pass, including the NOT B check. The right-side condition swaps A and B. If neither complete condition passes, the final else requests zero on both sides.",
+          "parts": [
+            [
+              "true && true && !false",
+              "The controller is connected and only A is held. NOT false becomes true, so all three checks are true. Move the left side."
+            ],
+            [
+              "true && true && !true",
+              "Both buttons are held. NOT true becomes false, so the whole condition is false. Do not move the left side."
+            ],
+            [
+              "false && true && !false",
+              "The controller is not connected. The first check is false, so the whole condition is false regardless of the buttons. Java stops checking as soon as an AND expression is known to be false."
+            ]
+          ]
+        },
+        {
           "title": "Test one side at a time",
-          "text": "Replace the body of the existing teleopPeriodic() method with the following. A alone requests movement on the left; B alone requests movement on the right. Both held, neither held or no connected gamepad requests zero. The ! means NOT. 0.10 is an example output ceiling, not a safe default. Use only the lower or otherwise explicitly approved limit for both sides of this particular supported rig.",
+          "text": "Replace the body of the existing teleopPeriodic() method with the following. A alone requests movement on the left; B alone requests movement on the right. Both held, neither held or no connected gamepad requests zero. Remember that ! means NOT. 0.10 is an example output ceiling, not a safe default. Use only the lower or otherwise explicitly approved limit for both sides of this particular supported rig.",
           "code": {
             "file": "Robot.java · teleopPeriodic()",
             "copy": false,
@@ -3512,6 +3591,7 @@ window.CURRICULUM = {
       "completion": [
         "I identified the actual hardware and created a separate working practice project.",
         "I can explain why the two TalonFX objects have different names and IDs.",
+        "I can predict the compound Boolean conditions when both, neither or only one button is held.",
         "Under mentor supervision, I verified each button controls the intended side and releasing it requests zero on both sides."
       ],
       "refs": [
@@ -3539,7 +3619,7 @@ window.CURRICULUM = {
           "WPILib 2026 TimedRobot / XboxController",
           "Phoenix 6 TalonFX 26.x",
           "Mentor-approved two-Talon-FX differential drive training rig",
-          "Phoenix 6 MotorOutputConfigs.Inverted; Phoenix Tuner X (mentor configuration)"
+          "Phoenix 6 26.x MotorOutputConfigs.Inverted; TalonFXConfigurator.refresh/apply; StatusCode.isOK"
         ],
         "reviewed": "2026-12-31",
         "status": "documentation-checked; toolchain and hardware validation pending"
@@ -3551,8 +3631,7 @@ window.CURRICULUM = {
         "WPILib VS Code (2026)",
         "2026 FRC Driver Station",
         "Xbox-compatible controller",
-        "Mentor-approved, supported tank chassis with two Talon FX controllers",
-        "Phoenix Tuner X (mentor-operated)"
+        "Mentor-approved, supported tank chassis with two Talon FX controllers"
       ],
       "recall": [
         "td-two-motors",
@@ -3565,40 +3644,79 @@ window.CURRICULUM = {
           "text": "On our supported chassis, imagine it rolling toward its front. The top of each wheel's tread should move toward the front relative to the chassis. With wheels clear of the floor, observe the direction during brief, separate positive-output tests using TD-01. The direction of each motor shaft depends on its mounting and gearbox, not just which side it is on. Use only a mentor-approved tank-drive training chassis with wheels securely clear of the floor, secured on suitable rated supports, and no loose objects near moving parts. A mentor must confirm motor IDs, output/current limits, direction, E-stop/physical cutoff, clear test area and code before enabling. Keep the robot disabled while editing or deploying; start with controls centered or released. Test briefly under supervision, then disable. Disable immediately for unexpected motion; do not approach until motion stops and the rig is made safe."
         },
         {
-          "title": "Use a controller setting to fix direction",
-          "text": "Phoenix 6 calls this setting `MotorOutputConfigs.Inverted`. The [[inversion]] setting determines which direction a positive output request means from the front of the motor. Ask your mentor to inspect the existing controller configuration in Phoenix Tuner X and, if needed, change only the verified side's inversion setting while disabled. Do not reset configurations or overwrite current limits, output limits or neutral mode. The mentor should verify the saved setting; we'll cover configuring devices in a later objective.",
-          "image": "lessons/TD/TD-02-01.png",
-          "caption": "Phoenix Tuner X 2026: Motor Output is at the lower right, and Inverted is the direction setting. CTRE’s screenshot uses a simulated device; never copy the displayed settings to our rig. Source: CTR Electronics, CC BY-NC-ND 4.0.",
+          "title": "Choose the correct direction in code",
+          "text": "The [[inversion]] setting tells a motor controller what a positive output request means. We want positive output to drive each side toward the front of the robot. Which motor shaft direction is needed depends on how the motor and gearbox are installed. Ask your mentor to identify the direction required for each side from the TD-01 tests. Do not change device settings in Phoenix Tuner X for this lesson.\n\nPhoenix 6 version 26.x uses MotorOutputConfigs.Inverted rather than the old setInverted() method. Add these imports near the top of Robot.java.",
+          "code": {
+            "file": "Robot.java · imports",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 2
+              }
+            ],
+            "text": "import com.ctre.phoenix6.configs.MotorOutputConfigs;\nimport com.ctre.phoenix6.signals.InvertedValue;"
+          },
           "parts": [
             [
               "CounterClockwise_Positive",
-              "Positive output requests counterclockwise motor shaft movement when viewed from the motor's front."
+              "Positive output requests counterclockwise shaft rotation viewed from the motor's front."
             ],
             [
               "Clockwise_Positive",
-              "Positive output requests clockwise motor shaft movement. Do not assume which option belongs to which side."
+              "Positive output requests clockwise shaft rotation. Neither choice is automatically correct for the left or right side."
             ]
           ]
         },
         {
-          "title": "Recognize that setting in Java",
-          "text": "This is an illustration of the setting in Phoenix 6 Java, not code to deploy in this beginner lesson. `MotorOutputConfigs` contains several settings; the `Inverted` field is one of them. Changing the Java object alone does not change the real controller. Applying a configuration safely requires reading the existing settings, changing only the intended field, applying and checking the result. Here the mentor handles the actual configuration.",
+          "title": "Set inversion during initialization",
+          "text": "Add the following code to the existing Robot() constructor AFTER both motor objects have been initialized. In this example the mentor has determined that the right side needs Clockwise_Positive. Use the verified motor name and direction for your rig, not these example choices. We read the existing Motor Output settings, change just Inverted, then apply the updated group. This preserves the other settings rather than applying factory defaults. If either operation fails, stop startup and ask your mentor; do not enable the robot.",
           "code": {
-            "file": "Illustration only · Phoenix 6 configuration object",
+            "file": "Robot.java · inside the existing constructor",
             "copy": false,
             "highlights": [
               {
-                "from": 5,
-                "to": 5
+                "from": 6,
+                "to": 6
               }
             ],
-            "highlightLabel": "An example setting, not a universal choice and not a complete hardware configuration.",
-            "text": "import com.ctre.phoenix6.configs.MotorOutputConfigs;\nimport com.ctre.phoenix6.signals.InvertedValue;\n\nMotorOutputConfigs output = new MotorOutputConfigs();\noutput.Inverted = InvertedValue.Clockwise_Positive;"
+            "highlightLabel": "The highlighted instruction sets the verified shaft direction. The surrounding checks preserve the existing configuration and stop startup if a configuration request fails.",
+            "text": "MotorOutputConfigs output = new MotorOutputConfigs();\nif (!rightMotor.getConfigurator().refresh(output).isOK()) {\n    throw new IllegalStateException(\"Motor configuration read failed\");\n}\n\noutput.Inverted = InvertedValue.Clockwise_Positive;\nif (!rightMotor.getConfigurator().apply(output).isOK()) {\n    throw new IllegalStateException(\"Motor configuration write failed\");\n}",
+            "parts": [
+              [
+                "MotorOutputConfigs",
+                "A Phoenix 6 object that holds motor-output settings."
+              ],
+              [
+                "rightMotor.getConfigurator().refresh(output)",
+                "Reads the right motor's current settings into output."
+              ],
+              [
+                "output.Inverted",
+                "The field we change; it specifies the desired positive direction."
+              ],
+              [
+                "rightMotor.getConfigurator().apply(output)",
+                "Sends the updated settings to the real controller."
+              ],
+              [
+                "! ... .isOK()",
+                "Uses Boolean NOT to check whether either request failed."
+              ],
+              [
+                "throw new IllegalStateException(...)",
+                "Stops program initialization with an error message if the settings could not be read or written. We will cover errors like these in more detail later."
+              ]
+            ]
           }
         },
         {
+          "title": "Record the setting",
+          "text": "Configure the intended sides only. If both require explicit direction settings, repeat the read, change and apply sequence for each side using a separate configuration object and the mentor-verified choices. This is a one-time configuration during program initialization, not something to send every time teleopPeriodic() runs. The setting can persist on the motor controller, so keep a record of the prior settings and have the mentor restore them when needed."
+        },
+        {
           "title": "Recheck both sides",
-          "text": "After the mentor has verified the configured directions and limits, repeat the single-side A/B tests on supports. Each side's positive output should now move the top of the tread toward the front. Disable and record the left/right configuration in your practice project notes. We will assume this convention in the next lessons; do not negate right-side commands to compensate again."
+          "text": "Save, build and deploy while disabled. After the mentor has verified that startup succeeded, the configured directions and the existing limits, repeat the single-side A/B tests on supports. Each side's positive output should now move the top of the tread toward the front. Disable and record the left/right configuration in your practice project notes. We will assume this convention in the next lessons; do not negate right-side commands to compensate again."
         }
       ],
       "errors": [
@@ -3607,14 +3725,14 @@ window.CURRICULUM = {
           "Disable. Ask the mentor to verify the actual device, inversion, mounting and gearbox. Do not mask a hardware configuration error with random sign changes."
         ],
         [
-          "I see different options in Tuner X",
-          "Use the assigned library/firmware version and mentor guidance; do not update firmware or reset configurations during this lesson."
+          "Motor configuration read or write failed",
+          "Leave the robot disabled and check the error output with a mentor. Verify the assigned CAN IDs, bus, hardware and matching firmware/library. Do not bypass the error checks or reset the configuration."
         ]
       ],
       "completion": [
         "I can explain why mirrored mounting can require different inversion settings.",
         "With my mentor, I confirmed positive requests correspond to robot-forward on both sides.",
-        "I recorded the verified settings without changing unrelated configuration."
+        "I set the direction in Java during initialization, using the existing configuration and checking both operations."
       ],
       "refs": [
         [
@@ -3630,8 +3748,12 @@ window.CURRICULUM = {
           "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/TalonFX.html"
         ],
         [
-          "Phoenix Tuner X configuration documentation",
-          "https://v6.docs.ctr-electronics.com/en/stable/docs/tuner/configs.html"
+          "Phoenix 6 configuration in code",
+          "https://v6.docs.ctr-electronics.com/en/stable/docs/api-reference/api-usage/configuration.html"
+        ],
+        [
+          "TalonFXConfigurator Java API",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/configs/TalonFXConfigurator.html"
         ],
         [
           "Phoenix 6 MotorOutputConfigs",
@@ -3985,13 +4107,14 @@ window.CURRICULUM = {
       ],
       "recall": [
         "td-normalize",
+        "mm-declare",
         "mc-deadband",
         "mc-proportional"
       ],
       "sections": [
         {
           "title": "Name the two tuning values",
-          "text": "Put these fields inside the Robot class, outside its methods. A [[constant]] is a named setting that does not get reassigned while our program runs. Java's final keyword prevents reassignment; static means the field belongs to the class rather than each separate Robot object. DRIVE_LIMIT is a motor output ceiling; TURN_SCALE adjusts turning input before mixing. These values have different jobs.",
+          "text": "Put these fields inside the Robot class, outside its methods. A [[constant]] is a programming term for a value that stays fixed while the program runs. Java commonly declares shared numeric constants with the keywords static and final. They have different jobs: final prevents reassignment, static makes the field belong to the class rather than each separate Robot object. Java does not use a constant keyword for this declaration. DRIVE_LIMIT is a motor output ceiling; TURN_SCALE adjusts turning input before mixing.",
           "code": {
             "file": "Robot.java · fields",
             "copy": false,
@@ -4005,6 +4128,22 @@ window.CURRICULUM = {
             "text": "private static final double DRIVE_LIMIT = 0.10;\nprivate static final double TURN_SCALE = 0.50;",
             "parts": [
               [
+                "private",
+                "Restricts direct access to this class."
+              ],
+              [
+                "static",
+                "One class-level field, shared by instances of the class."
+              ],
+              [
+                "final",
+                "The value cannot be reassigned after initialization."
+              ],
+              [
+                "double",
+                "The numeric type; these settings can include decimals."
+              ],
+              [
                 "DRIVE_LIMIT",
                 "An example maximum magnitude for either side after normalization."
               ],
@@ -4016,8 +4155,28 @@ window.CURRICULUM = {
           }
         },
         {
+          "title": "Recognize naming conventions",
+          "text": "Java is case-sensitive: driveLimit and DRIVE_LIMIT are different names. Programmers follow naming conventions to communicate what a name represents. These conventions help humans read code; capitalization does not turn a variable into a constant.",
+          "parts": [
+            [
+              "lowerCamelCase",
+              "Variables and methods, for example leftMotor, turnScale or getLeftY(). Start lowercase and capitalize each following word."
+            ],
+            [
+              "UPPER_SNAKE_CASE",
+              "Constants, for example DRIVE_LIMIT. Use uppercase letters and underscores between words so fixed settings stand out."
+            ],
+            [
+              "UpperCamelCase (PascalCase)",
+              "Class names, for example Robot, TalonFX or XboxController."
+            ]
+          ]
+        },
+        {
           "title": "Shape the input",
-          "text": "A linear joystick response can feel sensitive near the center. Multiplying the input by its absolute value (x * Math.abs(x)) makes small inputs smaller while preserving sign. For example 0.5 becomes 0.25, -0.5 becomes -0.25, and 1.0 stays 1.0. This is a simple response curve, not measured speed control."
+          "text": "A linear joystick response (y = x) can feel sensitive near the center. Multiplying the input by its absolute value (y = x * abs(x)) squares the magnitude while keeping its original sign. Squaring x by itself would make negative inputs positive, losing reverse direction. For example 0.5 becomes 0.25, -0.5 becomes -0.25, and 1.0 stays 1.0. The curved response is gentler near center but still reaches full input at either end. The graph compares normalized values before deadband, mixing and the output ceiling; it is not a measured speed curve.",
+          "image": "lessons/TD/TD-06-01.png",
+          "caption": "Linear and sign-preserving squared response from -1 to +1. At x = 0.5, linear output is 0.5 and shaped output is 0.25. Negative inputs retain their sign."
         },
         {
           "title": "Shape, mix, normalize, scale",
@@ -4053,7 +4212,7 @@ window.CURRICULUM = {
         ]
       ],
       "completion": [
-        "I can explain why we use named constants and distinguish the turn scale from the motor output ceiling.",
+        "I can explain why we use named constants, recognize UPPER_SNAKE_CASE and distinguish the turn scale from the motor output ceiling.",
         "I can predict the response-curve output for positive and negative input.",
         "I changed or explained a permitted setting and compared its behavior."
       ],
@@ -4100,14 +4259,41 @@ window.CURRICULUM = {
       ],
       "recall": [
         "td-scale",
+        "mm-declare",
         "mm-anatomy",
         "mc-boolean",
         "td-tank"
       ],
       "sections": [
         {
+          "title": "Decide what a method gives back",
+          "text": "We already used methods that return information, such as getAButton() and getLeftY(), and methods that do something without returning information, such as motor.set(...). A method's return type tells Java what kind of value the calling code receives. In Java a function inside a class is called a method. A [[return_value]] is the result a method gives back to the code that called it. The method declaration's type appears immediately before its name. A method returning double must provide a compatible numeric value on every path that completes normally. A void method may use return; to exit early, but it cannot return a value.",
+          "parts": [
+            [
+              "double",
+              "Returns a number that can have decimals."
+            ],
+            [
+              "int",
+              "Returns a whole number."
+            ],
+            [
+              "boolean",
+              "Returns true or false."
+            ],
+            [
+              "String",
+              "Returns text."
+            ],
+            [
+              "void",
+              "Returns no value; the method can still perform an action."
+            ]
+          ]
+        },
+        {
           "title": "Remove repeated deadband code",
-          "text": "We used almost identical deadband logic for the forward and turn axes. Create a method named centered inside the Robot class, outside teleopPeriodic() and all other methods. A [[parameter]] is a named variable declared inside the parentheses of a method. When we call this method, Java supplies the argument's value to input. A return statement gives a value back to the caller and exits the method.",
+          "text": "We used almost identical deadband logic for the forward and turn axes. Create a method named centered inside the Robot class, outside teleopPeriodic() and all other methods. A [[parameter]] is a named variable declared inside the parentheses of a method. When we call this method, Java supplies the argument's value to input. The Java keyword return sends a compatible value back to the caller and immediately exits the method. Here the return type is double, so the caller receives a number.",
           "code": {
             "file": "Robot.java · helper method",
             "copy": true,
@@ -4126,7 +4312,7 @@ window.CURRICULUM = {
               ],
               [
                 "double",
-                "The method returns a numeric value."
+                "The return type, before centered, tells Java this method returns a double."
               ],
               [
                 "centered(double input)",
@@ -4138,14 +4324,18 @@ window.CURRICULUM = {
               ],
               [
                 "return input",
-                "Otherwise return the supplied value."
+                "Otherwise return the supplied double value. Java exits the method at this instruction."
               ]
             ]
           }
         },
         {
+          "title": "Follow a returned value",
+          "text": "Suppose we call centered(0.05). The condition inside the method is true, so return 0.0 exits the method immediately. The calling expression becomes 0.0. In double forward = centered(0.05);, Java assigns 0.0 to forward. Now try centered(-0.5). It skips the first return, returns -0.5, and the caller receives that number. The method does not print anything just because it returns a value."
+        },
+        {
           "title": "Extract the driving calculation",
-          "text": "Create a second new method inside the Robot class, outside the other methods. Move the response curve, turn scaling, mixing, normalization and bounded output requests into it. This method has two parameters. The word void means it does not return a value; instead it sends motor requests. Keep the same previously approved DRIVE_LIMIT and TURN_SCALE fields.",
+          "text": "Create a second new method inside the Robot class, outside the other methods. Move the response curve, turn scaling, mixing, normalization and bounded output requests into it. This method has two parameters. The word void means it does not return a value; instead it sends motor requests. We call drive(forward, turn); as an action, not as a value to assign to a variable. Keep the same previously approved DRIVE_LIMIT and TURN_SCALE fields.",
           "code": {
             "file": "Robot.java · drive helper",
             "copy": true,
@@ -4214,6 +4404,7 @@ window.CURRICULUM = {
       ],
       "completion": [
         "I can explain the difference between a parameter, an argument, a returned value and void.",
+        "I can predict the double returned by centered(0.05) and centered(-0.5).",
         "I extracted the repeated deadband and driving logic into methods.",
         "I demonstrated or explained the supported chassis's movement with the same approved settings, left it disabled and saved a working version."
       ],
