@@ -52,13 +52,12 @@ The objective is a complete instructional draft, not a statement that hardware v
 
 Before student use: verify the single-motor fixture, safe testing area, hardware limits, CAN ID, and mentor-controlled physical cutoff. Compile the edited Java project using the actual 2026-compatible Phoenix 6 dependency. Test Disabled, Teleop, disable and neutral behavior with the approved unloaded rig. Output values are examples, not measured speed or a guarantee of safety. Use the learner's assigned ID instead of guessing. Do not run the practice program on a competition robot.
 
-New screenshot capture requests (save in `assets/` using these provisional filenames):
-- `mm-vendordeps.png`: WPILib's Vendor Dependencies view showing the approved Phoenix 6 library.
-- `mm-driver-station-disabled.png`: connected 2026 Driver Station, visibly disabled; no private network details.
-- `mm-deploy-command.png`: command palette with Deploy Robot Code selected.
+Third batch: six screenshots supplied. The Vendor Dependencies overview (194941), Phoenix 6 installation selection (194922), disconnected Driver Station (194759), and deploy command palette (194704) are incorporated. Keep 194850 as an alternate vendor dependency capture and 194813 (Driver Station USB Order tab) for the future controller lesson. The screenshots do not establish that Phoenix 6 is installed or that a robot is connected.
+
+Remaining screenshot capture requests for Tuesday (save in `assets/` using these provisional filenames, or provide the original captures):
+- `mm-driver-station-disabled.png`: connected 2026 Driver Station, Teleoperated selected and visibly disabled; ideally with healthy Communications and Robot Code indicators.
 - `mm-deploy-success.png`: terminal/robot console after successful deployment to a training roboRIO.
-- `mm-driver-station-teleop.png`: Operation tab, Teleop selected and Disabled, prior to any movement.
-- Optional: a clear photo of the actual secured motor fixture (unpowered).
+- `mm-training-rig.png`: clear photo of the actual secured, unpowered motor fixture.
 Use mentor-approved captures without credentials, student identities or incidental network information. Until supplied, the UI renders clearly labeled screenshot placeholders rather than fabricated images.
 
 The shared section renderer supports `hints:[{title,text}]` for optional explanations and experiment hints. Challenges specify desired behavior rather than a required number or predetermined sequence of edits.
