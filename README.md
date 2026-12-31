@@ -103,14 +103,14 @@ Instructional review: short paragraphs and flat Markdown bullets render as disti
 
 - AM (11 lessons): print-only Java sequencing/loops, persistent fields and flags, WPILib timing, bounded button-triggered movement, cancellation, repetition and helper methods. Requires MC, not TD.
 - BD (6 lessons): Elastic read-only widgets and NetworkTables typed publishers, labels, live updates and topic browsing. Requires MC.
-- RS (7 lessons): stationary distance reading, telemetry, validity/freshness, threshold, proportional limiting, hysteresis, motor permission. Requires BD (which requires MC). CANrange is the documented Phoenix 6 example, not confirmed team inventory. If a different sensor is used, adapt RS-01 and RS-03 with the mentor and keep the remaining distance/validity interface.
+- RS (7 lessons): stationary distance reading, telemetry, validity/freshness, threshold, proportional limiting, hysteresis, motor permission. Requires BD (which requires MC). The team-confirmed standard training sensor is the REV 2m Distance Sensor (REV-31-1505), as used by the 2024 robot. RS-01 and RS-03 use its 2026.0.0 SDK, I2C port, explicit millimeter-to-meter conversion, validity flag and measurement timestamp. The remaining distance/validity interface is unchanged.
 - RD (2 lessons): joins TD and RS for straight-ahead distance-limited driving and deliberate reverse escape. Supported-wheel testing first; additional approval and test planning required for any floor use. Not guaranteed collision prevention.
 
-All are draft lessons for the 2026 legacy roboRIO environment. The site build checks links and structure, not hardware correctness or compilation of Java excerpts. Verify installed Phoenix 6/WPILib versions, real hardware, actual limits, sensor freshness/health behavior and safe cancellation before student use. The 2027 port is a separate compatibility review.
+All are draft lessons for the 2026 legacy roboRIO environment. The site build checks links and structure, not hardware correctness or compilation of Java excerpts. Verify installed Phoenix 6/WPILib versions, real hardware, actual limits, sensor freshness/health behavior and safe cancellation before student use. The 2027 port is a separate compatibility review; the REV 2026.0.0 SDK native library is for roboRIO (linuxathena), not confirmed on Systemcore. School IT/mentors: stage the [REV 2026 SDK ZIP](https://github.com/REVrobotics/2m-Distance-Sensor/releases/tag/v2026.0.0) and install the offline vendor library and Maven files before students receive laptops, following the [official installation instructions](https://github.com/REVrobotics/2m-Distance-Sensor/tree/v2026.0.0).
 
 Additional real capture requests (do not fabricate):
 - `lessons/AM/AM-06-01.png`: disabled/simulation console showing the timer example’s one-time message.
 - `lessons/BD/BD-01-01.png`: connected Elastic configuration on the training network (no personal information).
 - `lessons/BD/BD-02-01.png`: read-only Boolean widget showing the actual button state.
-- `lessons/RS/RS-02-01.png`: stationary approved distance sensor and test target with a known distance.
+- `lessons/RS/RS-02-01.png`: stationary approved REV 2m Distance Sensor and test target with a known distance.
 - `lessons/RS/RS-03-01.png`: Elastic distance and validity widgets from the tested sensor.

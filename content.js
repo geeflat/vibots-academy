@@ -6705,8 +6705,8 @@ window.CURRICULUM = {
           "WPILib 2026 NetworkTables (NT4) / TimedRobot",
           "Elastic (2026 WPILib tool)",
           "2026 Driver Station",
-          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
-          "Legacy roboRIO CAN bus"
+          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
+          "Legacy roboRIO I2C port"
         ],
         "reviewed": "2026-12-31",
         "status": "draft; bench-validation-pending"
@@ -6723,7 +6723,7 @@ window.CURRICULUM = {
         "2026 FRC Driver Station",
         "Xbox-compatible controller",
         "Elastic",
-        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)"
+        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port"
       ],
       "recall": [
         "bd-topics",
@@ -6733,16 +6733,16 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Identify the actual sensor",
-          "text": "The example is a CTRE CANrange time-of-flight sensor. It reports distance to an object within its configured field of view. Check with your mentor which model is available before continuing. If your team uses a different distance sensor, use its documentation and have the mentor adapt the reading code; the remaining lessons use meters and a validity flag regardless of vendor."
+          "text": "Our training sensor is the REV 2m Distance Sensor (REV-31-1505), the same model our 2024 robot used to detect a Note. It measures how long reflected light takes to return. This is called time of flight.\n\nThis sensor uses I2C, a communication connection different from CAN. Identify the roboRIO I2C port with your mentor. There is no motor-style CAN ID to enter."
         },
         {
           "title": "Prepare the sensor-only project",
           "steps": [
             {
-              "text": "Create a Java Timed Robot project named DistancePractice and initialize Git. Use approved Phoenix 6 and WPILib 2026 dependencies."
+              "text": "Create a Java Timed Robot project named DistancePractice and initialize Git using WPILib 2026."
             },
             {
-              "text": "Ask the mentor to prepare and verify the stationary sensor, CAN ID, CAN bus, electrical connections and sensor configuration with power disconnected when wiring."
+              "text": "Ask the mentor to verify the stationary sensor, I2C port, electrical connections and sensor mounting with power disconnected when wiring."
             },
             {
               "text": "Position a flat test object in its field of view. Keep motor outputs disabled. No motor calls are used in this lesson."
@@ -6750,23 +6750,41 @@ window.CURRICULUM = {
           ]
         },
         {
+          "title": "Add the vendor library",
+          "text": "Our approved training profile uses REV's 2026.0.0 distance sensor SDK, not the standard REVLib motor-controller dependency. School IT or a mentor should install the SDK's vendordeps and Maven files on the laptop in advance using the [REV 2026 installation instructions](https://github.com/REVrobotics/2m-Distance-Sensor/tree/v2026.0.0) and [release ZIP](https://github.com/REVrobotics/2m-Distance-Sensor/releases/tag/v2026.0.0).",
+          "steps": [
+            {
+              "text": "In VS Code, open the WPILib command palette and choose Manage Vendor Libraries."
+            },
+            {
+              "text": "Choose Install new libraries (offline)."
+            },
+            {
+              "text": "Select REV2mDistanceSensor and confirm. If the library is missing, ask a mentor to verify installation rather than trying a different season's SDK."
+            },
+            {
+              "text": "Build the project to verify the dependency."
+            }
+          ]
+        },
+        {
           "title": "Import the sensor class",
-          "text": "Add this alongside the other imports.",
+          "text": "Add these imports alongside the existing ones.",
           "code": {
             "file": "Robot.java · imports",
             "copy": true,
             "highlights": [
               {
                 "from": 1,
-                "to": 1
+                "to": 3
               }
             ],
-            "text": "import com.ctre.phoenix6.hardware.CANrange;"
+            "text": "import com.revrobotics.Rev2mDistanceSensor;\nimport com.revrobotics.Rev2mDistanceSensor.Port;\nimport com.revrobotics.Rev2mDistanceSensor.Unit;"
           }
         },
         {
           "title": "Create the sensor object",
-          "text": "Add this field in Robot, outside all methods. The example ID 3 is not a device setting. Replace it with the mentor-verified CAN ID; this constructor is for the legacy roboRIO built-in CAN bus.",
+          "text": "Add this field inside the Robot class, outside all methods. Our example uses the onboard I2C port, as in the 2024 robot. Use the mentor-verified port on the actual rig.",
           "code": {
             "file": "Robot.java · fields",
             "copy": false,
@@ -6776,79 +6794,104 @@ window.CURRICULUM = {
                 "to": 1
               }
             ],
-            "text": "private CANrange range = new CANrange(3);",
+            "text": "private Rev2mDistanceSensor distanceSensor = new Rev2mDistanceSensor(Port.kOnboard);",
             "parts": [
               [
-                "CANrange",
+                "Rev2mDistanceSensor",
                 "Class for this particular physical device."
               ],
               [
-                "range",
-                "Our name for the software object."
+                "distanceSensor",
+                "The name of the object we will refer to later."
               ],
               [
-                "3",
-                "Example configured device ID, not a distance."
+                "Port.kOnboard",
+                "Selects the onboard I2C port. If the approved setup uses the MXP I2C connection, use `Port.kMXP` instead."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Start automatic measurements",
+          "text": "Inside the existing `robotInit()` method, add the following statement (create the method once if it is absent). We only start measurements once; the library updates the reading in the background.",
+          "code": {
+            "file": "Robot.java · inside robotInit()",
+            "copy": true,
+            "highlights": [
+              {
+                "from": 1,
+                "to": 1
+              }
+            ],
+            "text": "distanceSensor.setAutomaticMode(true);",
+            "parts": [
+              [
+                "setAutomaticMode(true)",
+                "Tells the SDK to collect new measurements continuously. It is not a motor enable command."
               ]
             ]
           }
         },
         {
           "title": "Read the value",
-          "text": "Inside the empty robotPeriodic() method, add these lines. They calculate the value but do not display or use it yet.",
+          "text": "Inside the empty `robotPeriodic()` method, add this line. We explicitly ask for millimeters because the default `getRange()` unit is inches. Divide by 1000 to convert to meters for the rest of our sensor lessons.",
           "code": {
             "file": "Robot.java · inside robotPeriodic()",
             "copy": true,
             "highlights": [
               {
                 "from": 1,
-                "to": 2
+                "to": 1
               }
             ],
-            "text": "var signal = range.getDistance();\ndouble distanceM = signal.getValueAsDouble();",
+            "text": "double distanceM = distanceSensor.getRange(Unit.kMillimeters) / 1000.0;",
             "parts": [
               [
-                "var",
-                "Java works out the local variable type from the value on the right. It is still a typed variable."
+                "getRange(Unit.kMillimeters)",
+                "Reads the latest cached distance as a number, in millimeters."
               ],
               [
-                "range.getDistance()",
-                "Returns a status signal containing the latest cached sensor information, refreshed without waiting for a new measurement."
-              ],
-              [
-                "getValueAsDouble()",
-                "Read the numeric value. CANrange reports this signal in meters."
+                "/ 1000.0",
+                "Converts the value into meters."
               ],
               [
                 "distanceM",
-                "The distance reading, not proof that it is valid."
+                "Our distance reading. It may be invalid; the next lessons show how to recognize that."
               ]
             ]
           }
         },
         {
           "title": "Recognize the unit",
-          "text": "A [[measurement]] combines a number and unit. One meter equals 100 centimeters. A sensor pointed at a target 40 centimeters away should report approximately 0.40 m under suitable conditions. Range, material, alignment and sensor health affect readings. We will look at the actual value next."
+          "text": "A [[measurement]] combines a number and unit. One meter equals 100 centimeters or 1000 millimeters. A sensor pointed at a target 40 centimeters away should report approximately 0.40 m under suitable conditions. Range, material, alignment and sensor health affect readings. We will look at the actual value next."
         }
       ],
       "errors": [
         [
-          "CANrange is not recognized",
-          "Verify the approved Phoenix 6 dependency and correct import. If the hardware is not CANrange, ask your mentor for the matching library."
+          "Rev2mDistanceSensor is not recognized",
+          "Ask your mentor to verify that the REV distance sensor SDK 2026.0.0 was installed and selected offline, and check the imports. The sensor-specific native library is for the legacy roboRIO; validate readings on that hardware, not desktop simulation."
         ]
       ],
       "completion": [
-        "I identified the sensor, its library and verified device ID.",
+        "I identified the sensor, its library and verified I2C port.",
         "My project builds and I can identify the distance reading and unit."
       ],
       "refs": [
         [
-          "Phoenix 6 CANrange API (26.x)",
-          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/core/CoreCANrange.html"
+          "REV 2m Distance Sensor documentation",
+          "https://docs.revrobotics.com/rev-crossover-products/sensors/2m-distance"
         ],
         [
-          "Phoenix 6 measurement health",
-          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/signals/MeasurementHealthValue.html"
+          "REV 2m sensor Java library (2026)",
+          "https://github.com/REVrobotics/2m-Distance-Sensor/blob/v2026.0.0/Source/src/main/java/com/revrobotics/Rev2mDistanceSensor.java"
+        ],
+        [
+          "REV 2026 SDK installation",
+          "https://github.com/REVrobotics/2m-Distance-Sensor/tree/v2026.0.0"
+        ],
+        [
+          "Our 2024 intake sensor example",
+          "https://github.com/5167ViBots/2024CompBot/blob/dev/src/main/java/frc/robot/subsystems/IntakeSubsystem.java#L25-L38"
         ]
       ]
     },
@@ -6862,8 +6905,8 @@ window.CURRICULUM = {
           "WPILib 2026 NetworkTables (NT4) / TimedRobot",
           "Elastic (2026 WPILib tool)",
           "2026 Driver Station",
-          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
-          "Legacy roboRIO CAN bus"
+          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
+          "Legacy roboRIO I2C port"
         ],
         "reviewed": "2026-12-31",
         "status": "draft; bench-validation-pending"
@@ -6876,7 +6919,7 @@ window.CURRICULUM = {
         "2026 FRC Driver Station",
         "Xbox-compatible controller",
         "Elastic",
-        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)"
+        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port"
       ],
       "recall": [
         "rs-distance",
@@ -6916,7 +6959,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Publish the number",
-          "text": "Inside robotPeriodic(), after the two existing sensor-reading lines, add this one line. For now this is a raw diagnostic number, not permission to move.",
+          "text": "Inside robotPeriodic(), after the existing sensor-reading line, add this one line. For now this is a raw diagnostic number, not permission to move.",
           "code": {
             "file": "Robot.java · inside robotPeriodic()",
             "copy": true,
@@ -6932,7 +6975,7 @@ window.CURRICULUM = {
         {
           "title": "Observe known distances",
           "image": "lessons/RS/RS-02-01.png",
-          "caption": "Actual stationary distance sensor and flat test target positioned at a known distance.",
+          "caption": "Actual stationary REV 2m Distance Sensor and flat test target positioned at a known distance.",
           "steps": [
             {
               "text": "Build and deploy while disabled. Connect Elastic and add /Training/Distance_m as a read-only numeric widget."
@@ -6954,8 +6997,8 @@ window.CURRICULUM = {
       ],
       "errors": [
         [
-          "The display reads zero or never changes",
-          "Check actual sensor, ID, library, connections, measurement health and field of view with a mentor; keep outputs disabled."
+          "The display is negative or never changes",
+          "The library returns -1 for an invalid range (which becomes -0.001 m after conversion). Check the I2C port, connections, sensor setup, automatic mode and field of view with a mentor; keep outputs disabled."
         ]
       ],
       "completion": [
@@ -6964,12 +7007,12 @@ window.CURRICULUM = {
       ],
       "refs": [
         [
-          "Phoenix 6 CANrange API (26.x)",
-          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/core/CoreCANrange.html"
+          "REV 2m Distance Sensor documentation",
+          "https://docs.revrobotics.com/rev-crossover-products/sensors/2m-distance"
         ],
         [
-          "Phoenix 6 measurement health",
-          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/signals/MeasurementHealthValue.html"
+          "REV 2m sensor Java library (2026)",
+          "https://github.com/REVrobotics/2m-Distance-Sensor/blob/v2026.0.0/Source/src/main/java/com/revrobotics/Rev2mDistanceSensor.java"
         ]
       ]
     },
@@ -6983,21 +7026,21 @@ window.CURRICULUM = {
           "WPILib 2026 NetworkTables (NT4) / TimedRobot",
           "Elastic (2026 WPILib tool)",
           "2026 Driver Station",
-          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
-          "Legacy roboRIO CAN bus"
+          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
+          "Legacy roboRIO I2C port"
         ],
         "reviewed": "2026-12-31",
         "status": "draft; bench-validation-pending"
       },
       "title": "Decide whether a reading can be trusted",
-      "learn": "Use communication status, measurement health and freshness to recognize invalid data.",
+      "learn": "Use the sensor validity flag, measured distance and timestamp to recognize invalid or stale data.",
       "why": "A sensor returning a number does not mean the measurement is safe to use. Missing, stale or poor-quality distance must not authorize forward motion.",
       "tools": [
         "WPILib VS Code (2026)",
         "2026 FRC Driver Station",
         "Xbox-compatible controller",
         "Elastic",
-        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)"
+        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port"
       ],
       "recall": [
         "rs-display",
@@ -7007,114 +7050,89 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Distinguish three checks",
-          "text": "- Communication: did the controller receive a usable status signal?\n- Health: does the device consider the measurement good?\n- Freshness: is it recent, and is the sensor still making measurements rather than repeating an old one?\n\nA [[stale]] reading can look perfectly reasonable but no longer describe the current world. We will use a conservative validation helper. You do not need to memorize the vendor-specific methods; focus on the true/false result. Keep all outputs disabled throughout this lesson."
+          "text": "- Is the range valid? The REV library reports whether the last measurement was valid.\n- Is the value sensible? Check for an actual number in our mentor-tested distance range.\n- Is the reading recent? A [[stale]] reading can look perfectly reasonable but no longer describe the current world.\n\nA valid reading alone is not permission to move. Keep all outputs disabled throughout this lesson."
         },
         {
           "title": "Import the helper types",
-          "text": "Add these beside the existing imports. Timer provides the roboRIO clock; the sensor’s measurement clock is a different clock.",
+          "text": "Add these beside the existing imports. `Timer.getFPGATimestamp()` tells us the roboRIO's current time in seconds. The REV SDK uses the same clock to timestamp its measurements.",
           "code": {
             "file": "Robot.java · imports",
             "copy": true,
             "highlights": [
               {
                 "from": 1,
-                "to": 4
+                "to": 2
               }
             ],
-            "text": "import com.ctre.phoenix6.BaseStatusSignal;\nimport com.ctre.phoenix6.signals.MeasurementHealthValue;\nimport edu.wpi.first.wpilibj.Timer;\nimport edu.wpi.first.networktables.BooleanPublisher;"
+            "text": "import edu.wpi.first.wpilibj.Timer;\nimport edu.wpi.first.networktables.BooleanPublisher;"
           }
         },
         {
-          "title": "Remember the most recent measurement",
-          "text": "Add these fields in Robot. The age and range are illustrative; a mentor must validate both against the configured sensor and rig before using them for motion. `Double.NaN` is Java’s special not-a-number value.",
+          "title": "Remember the latest reading and validity",
+          "text": "Add these fields in Robot, outside all methods. The sample age limit and measurement range are illustrative; a mentor must validate them against the actual sensor and rig before using them for movement. The minimum of 0.05 m reflects the REV specification's 5 cm minimum; readings outside the mentor-tested range must not permit movement.",
           "code": {
             "file": "Robot.java · fields",
             "copy": false,
             "highlights": [
               {
                 "from": 1,
-                "to": 11
+                "to": 10
               }
             ],
-            "text": "private double distanceM = Double.NaN;\nprivate boolean distanceValid = false;\nprivate double lastSample = Double.NaN;\nprivate double sampleChangedAt = Double.NEGATIVE_INFINITY;\nprivate static final double MAX_AGE_S = 0.15;\nprivate static final double MAX_RANGE_M = 1.0;\nprivate BooleanPublisher validPub =\n    NetworkTableInstance.getDefault()\n        .getTable(\"Training\")\n        .getBooleanTopic(\"DistanceValid\")\n        .publish();",
+            "text": "private double distanceM = 0.0;\nprivate boolean distanceValid = false;\nprivate static final double MAX_AGE_S = 0.15;\nprivate static final double MIN_RANGE_M = 0.05;\nprivate static final double MAX_RANGE_M = 1.0;\nprivate BooleanPublisher validPub =\n    NetworkTableInstance.getDefault()\n        .getTable(\"Training\")\n        .getBooleanTopic(\"DistanceValid\")\n        .publish();",
             "parts": [
               [
-                "lastSample",
-                "Remembers the sensor’s own measurement-time value across calls."
+                "distanceM",
+                "The latest reading in meters."
               ],
               [
-                "sampleChangedAt",
-                "Stores the robot-clock time when a different measurement was observed. Negative infinity is a sentinel so startup cannot look fresh."
+                "distanceValid",
+                "A Boolean that tells us whether we may use the reading."
               ],
               [
-                "DistanceValid",
-                "A separate Boolean so the raw numeric value is never mistaken for permission."
-              ]
-            ]
-          }
-        },
-        {
-          "title": "Check communication freshness",
-          "text": "Add this helper inside the Robot class and outside all other methods. The library metadata describes when a signal was received. This check alone cannot prove the sensor made a new measurement.",
-          "code": {
-            "file": "Robot.java · new fresh() method",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 6
-              }
-            ],
-            "text": "private boolean fresh(BaseStatusSignal signal) {\n    double age = signal.getTimestamp().getLatency();\n    return signal.getStatus().isOK()\n        && signal.getTimestamp().isValid()\n        && age >= 0.0 && age <= MAX_AGE_S;\n}",
-            "parts": [
-              [
-                "getStatus().isOK()",
-                "Checks the status from the latest refresh."
-              ],
-              [
-                "getLatency()",
-                "Returns the signal timestamp age in seconds."
-              ],
-              [
-                "return",
-                "Gives the combined Boolean back to the caller."
+                "MAX_AGE_S",
+                "An example maximum allowed measurement age in seconds."
               ]
             ]
           }
         },
         {
           "title": "Read and validate the measurement",
-          "text": "Add a new updateDistance() method outside existing methods. This is vendor-specific support code; the important idea is that all checks must pass. Ask your mentor to review it against your actual firmware and update rate.",
+          "text": "Add this helper inside the Robot class, outside any other method. Read the timestamp, take the distance and then compare the timestamp to the current robot clock. The SDK measures in the background; checking the timestamp again rejects an update observed during our reads. This is a conservative diagnostic guard, not a guarantee of atomic or safety-rated measurements.",
           "code": {
             "file": "Robot.java · new updateDistance() method",
             "copy": false,
             "highlights": [
               {
-                "from": 8,
-                "to": 14
+                "from": 2,
+                "to": 4
               },
               {
-                "from": 16,
-                "to": 27
+                "from": 6,
+                "to": 13
               }
             ],
-            "text": "private void updateDistance() {\n    var distance = range.getDistance();\n    var health = range.getMeasurementHealth();\n    var measurement = range.getMeasurementTime();\n    double sample = measurement.getValueAsDouble();\n    double now = Timer.getFPGATimestamp();\n\n    distanceM = distance.getValueAsDouble();\n    boolean healthy = fresh(distance) && fresh(health)\n        && fresh(measurement)\n        && health.getValue() == MeasurementHealthValue.Good\n        && Double.isFinite(sample)\n        && Double.isFinite(distanceM)\n        && distanceM > 0.0 && distanceM <= MAX_RANGE_M;\n\n    if (!healthy) {\n        lastSample = Double.NaN;\n        sampleChangedAt = Double.NEGATIVE_INFINITY;\n    } else {\n        if (Double.isFinite(lastSample) && sample != lastSample) {\n            sampleChangedAt = now;\n        }\n        lastSample = sample;\n    }\n\n    distanceValid = healthy\n        && now - sampleChangedAt >= 0.0\n        && now - sampleChangedAt <= MAX_AGE_S;\n}",
+            "text": "private void updateDistance() {\n    double measuredAt = distanceSensor.getTimestamp();\n    distanceM = distanceSensor.getRange(Unit.kMillimeters) / 1000.0;\n    double age = Timer.getFPGATimestamp() - measuredAt;\n\n    distanceValid = distanceSensor.isEnabled()\n        && distanceSensor.isRangeValid()\n        && measuredAt >= 0.0\n        && measuredAt == distanceSensor.getTimestamp()\n        && age >= 0.0 && age <= MAX_AGE_S\n        && Double.isFinite(distanceM)\n        && distanceM >= MIN_RANGE_M\n        && distanceM <= MAX_RANGE_M;\n}",
             "parts": [
               [
-                "measurement",
-                "The sensor’s own most recent measurement timestamp; compare for change, not directly to the roboRIO clock."
+                "getTimestamp()",
+                "Returns the time of the last successful measurement. Before the first reading, the SDK returns a negative timestamp."
               ],
               [
-                "healthy",
-                "Checks signal status, health and sensible finite values. Limited or Bad health does not pass."
+                "age",
+                "How long ago the measurement was taken; the maximum age limits the use of stale values."
               ],
               [
-                "sample != lastSample",
-                "A change means we observed another measurement, even if the distance itself is unchanged."
+                "isEnabled() / isRangeValid()",
+                "Both must be true. Sensor enabled is independent of Driver Station Enable."
+              ],
+              [
+                "Double.isFinite(distanceM)",
+                "Checks that the number is neither NaN nor infinity."
               ],
               [
                 "distanceValid",
-                "True only with good data and recent observed measurement changes."
+                "True only when all of the conditions are true. If any check fails, the later motor logic must block movement."
               ]
             ]
           }
@@ -7150,7 +7168,7 @@ window.CURRICULUM = {
               "text": "Move the target out of the tested range or field of view and confirm the reading is not treated as valid."
             },
             {
-              "text": "With the mentor, test a sensor-communication loss using an approved test procedure or simulation. Never disconnect live CAN or power wiring."
+              "text": "With the mentor, test a sensor-communication loss using an approved test procedure or simulation. Never disconnect live I2C or power wiring. The REV native driver is roboRIO-specific; do not assume desktop simulation emulates this sensor."
             },
             {
               "text": "Observe the validity flag on loss/recovery. If the status behavior is not reliable, stop here and ask your mentor before proceeding."
@@ -7160,12 +7178,12 @@ window.CURRICULUM = {
       ],
       "errors": [
         [
-          "MeasurementHealthValue or a method is missing",
-          "Check the actual Phoenix 6 26.x library and CANrange firmware with a mentor. Do not delete validity checks just to make the code build."
+          "Rev2mDistanceSensor or a method is missing",
+          "Verify the approved REV 2m Distance Sensor SDK version 2026.0.0 and imports with a mentor. Do not delete validity checks just to make the code build."
         ],
         [
           "The valid flag stays false",
-          "Check status, target, units, timestamp age and measurement time. Do not increase the allowed age/range or bypass health checks without mentor validation."
+          "Check automatic mode, sensor enabled/valid status, the target, units and timestamp age. The library may temporarily report invalid data between measurements. Do not increase the allowed age/range or bypass validity checks without mentor validation."
         ]
       ],
       "completion": [
@@ -7174,16 +7192,12 @@ window.CURRICULUM = {
       ],
       "refs": [
         [
-          "Phoenix 6 CANrange API (26.x)",
-          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/core/CoreCANrange.html"
+          "REV 2m Distance Sensor documentation",
+          "https://docs.revrobotics.com/rev-crossover-products/sensors/2m-distance"
         ],
         [
-          "Phoenix 6 measurement health",
-          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/signals/MeasurementHealthValue.html"
-        ],
-        [
-          "Phoenix 6 status signal API",
-          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/BaseStatusSignal.html"
+          "REV 2m sensor Java library (2026)",
+          "https://github.com/REVrobotics/2m-Distance-Sensor/blob/v2026.0.0/Source/src/main/java/com/revrobotics/Rev2mDistanceSensor.java"
         ]
       ]
     },
@@ -7197,8 +7211,8 @@ window.CURRICULUM = {
           "WPILib 2026 NetworkTables (NT4) / TimedRobot",
           "Elastic (2026 WPILib tool)",
           "2026 Driver Station",
-          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
-          "Legacy roboRIO CAN bus"
+          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
+          "Legacy roboRIO I2C port"
         ],
         "reviewed": "2026-12-31",
         "status": "draft; bench-validation-pending"
@@ -7211,7 +7225,7 @@ window.CURRICULUM = {
         "2026 FRC Driver Station",
         "Xbox-compatible controller",
         "Elastic",
-        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)"
+        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port"
       ],
       "recall": [
         "rs-valid",
@@ -7307,12 +7321,12 @@ window.CURRICULUM = {
       ],
       "refs": [
         [
-          "Phoenix 6 CANrange API (26.x)",
-          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/core/CoreCANrange.html"
+          "REV 2m Distance Sensor documentation",
+          "https://docs.revrobotics.com/rev-crossover-products/sensors/2m-distance"
         ],
         [
-          "Phoenix 6 measurement health",
-          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/signals/MeasurementHealthValue.html"
+          "REV 2m sensor Java library (2026)",
+          "https://github.com/REVrobotics/2m-Distance-Sensor/blob/v2026.0.0/Source/src/main/java/com/revrobotics/Rev2mDistanceSensor.java"
         ]
       ]
     },
@@ -7326,8 +7340,8 @@ window.CURRICULUM = {
           "WPILib 2026 NetworkTables (NT4) / TimedRobot",
           "Elastic (2026 WPILib tool)",
           "2026 Driver Station",
-          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
-          "Legacy roboRIO CAN bus"
+          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
+          "Legacy roboRIO I2C port"
         ],
         "reviewed": "2026-12-31",
         "status": "draft; bench-validation-pending"
@@ -7340,7 +7354,7 @@ window.CURRICULUM = {
         "2026 FRC Driver Station",
         "Xbox-compatible controller",
         "Elastic",
-        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)"
+        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port"
       ],
       "recall": [
         "rs-threshold",
@@ -7432,8 +7446,8 @@ window.CURRICULUM = {
           "WPILib 2026 NetworkTables (NT4) / TimedRobot",
           "Elastic (2026 WPILib tool)",
           "2026 Driver Station",
-          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
-          "Legacy roboRIO CAN bus"
+          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
+          "Legacy roboRIO I2C port"
         ],
         "reviewed": "2026-12-31",
         "status": "draft; bench-validation-pending"
@@ -7446,7 +7460,7 @@ window.CURRICULUM = {
         "2026 FRC Driver Station",
         "Xbox-compatible controller",
         "Elastic",
-        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)"
+        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port"
       ],
       "recall": [
         "rs-slow",
@@ -7569,8 +7583,8 @@ window.CURRICULUM = {
           "WPILib 2026 NetworkTables (NT4) / TimedRobot",
           "Elastic (2026 WPILib tool)",
           "2026 Driver Station",
-          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
-          "Legacy roboRIO CAN bus",
+          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
+          "Legacy roboRIO I2C port",
           "Phoenix 6 TalonFX"
         ],
         "reviewed": "2026-12-31",
@@ -7588,7 +7602,7 @@ window.CURRICULUM = {
         "2026 FRC Driver Station",
         "Xbox-compatible controller",
         "Elastic",
-        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)",
+        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port",
         "Mentor-approved unloaded Talon FX motor training rig"
       ],
       "recall": [
@@ -7609,7 +7623,7 @@ window.CURRICULUM = {
               "text": "Add the motor and controller imports, fields and constructor setup from MC (names motor and controller). Use the verified IDs and assigned USB slot."
             },
             {
-              "text": "Keep the CANrange fields and helpers; use only the mentor-approved output. The example 0.10 is not a safe default."
+              "text": "Keep the REV distance sensor fields, startup code and helpers; use only the mentor-approved output. The example 0.10 is not a safe default."
             }
           ]
         },
@@ -7724,8 +7738,8 @@ window.CURRICULUM = {
           "WPILib 2026 NetworkTables (NT4) / TimedRobot",
           "Elastic (2026 WPILib tool)",
           "2026 Driver Station",
-          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
-          "Legacy roboRIO CAN bus",
+          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
+          "Legacy roboRIO I2C port",
           "Phoenix 6 TalonFX"
         ],
         "reviewed": "2026-12-31",
@@ -7743,7 +7757,7 @@ window.CURRICULUM = {
         "2026 FRC Driver Station",
         "Xbox-compatible controller",
         "Elastic",
-        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)",
+        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port",
         "Mentor-approved tank chassis secured on rated supports, wheels clear of floor"
       ],
       "recall": [
@@ -7759,10 +7773,10 @@ window.CURRICULUM = {
               "text": "Create a new practice copy of the tested TankDrive project; do not change the competition program or the original practice project."
             },
             {
-              "text": "With the robot disabled, copy the sensor-specific imports, fields and updateDistance(), fresh(), updateBlocked() and forwardLimit() helpers from DistancePractice. Do not copy the single motor, controller, motorArmed or single-motor Teleop methods. Keep your existing drive() and centered() helpers and verified motor IDs."
+              "text": "With the robot disabled, add the approved REV 2m Distance Sensor SDK to the new project as in [Read a distance sensor](#rs-distance). Copy the sensor-specific imports, fields and `updateDistance()`, `updateBlocked()` and `forwardLimit()` helpers from DistancePractice. Do not copy the single motor, controller, motorArmed or single-motor Teleop methods. Keep your existing drive() and centered() helpers and verified motor IDs."
             },
             {
-              "text": "Copy the sensor telemetry publishers and robotPeriodic() calls from DistancePractice; do not create duplicate publishers or methods."
+              "text": "Copy the sensor startup statement `distanceSensor.setAutomaticMode(true);` into the existing `robotInit()` (create the method once if absent). Copy the sensor telemetry publishers and `robotPeriodic()` calls from DistancePractice; do not create duplicate publishers or methods. Verify the I2C port for the new rig."
             },
             {
               "text": "Ask your mentor to verify safe sensor mounting, front direction and field of view. The sensor must be on the stationary supported chassis. Confirm the sensor measurement and validity on Elastic before enabling any motor."
@@ -7869,8 +7883,8 @@ window.CURRICULUM = {
           "WPILib 2026 NetworkTables (NT4) / TimedRobot",
           "Elastic (2026 WPILib tool)",
           "2026 Driver Station",
-          "Phoenix 6 26.x CANrange / StatusSignal / MeasurementHealthValue",
-          "Legacy roboRIO CAN bus",
+          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
+          "Legacy roboRIO I2C port",
           "Phoenix 6 TalonFX"
         ],
         "reviewed": "2026-12-31",
@@ -7888,7 +7902,7 @@ window.CURRICULUM = {
         "2026 FRC Driver Station",
         "Xbox-compatible controller",
         "Elastic",
-        "Mentor-approved CTRE CANrange on the legacy roboRIO CAN bus (if available)",
+        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port",
         "Mentor-approved tank chassis secured on rated supports, wheels clear of floor"
       ],
       "recall": [
