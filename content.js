@@ -2320,7 +2320,25 @@ window.CURRICULUM = {
           "title": "Observe button and joystick inputs",
           "text": "Select the connected controller in that tab. Press A and B, then move the left stick up and down. Watch the corresponding button indicators and axis values. Record the USB slot, not the axis number, for the next lesson. If the controller is missing or has a different mapping, ask a mentor.",
           "image": "lessons/MC/MC-01-02.png",
-          "caption": "Example Xbox controller in slot 0, with axes and button indicators. Your slot and values may differ. Source: FIRST and WPILib contributors, CC BY 4.0."
+          "caption": "Example Xbox controller in slot 0. Your slot and values may differ. Source: FIRST and WPILib contributors, CC BY 4.0.",
+          "parts": [
+            [
+              "1 · USB Order",
+              "Lists connected controllers and their slots (0, 1, 2, etc.). This number is what our Java controller object will use."
+            ],
+            [
+              "2 · Rescan",
+              "Checks again for USB controllers. Use it if yours does not appear; keep the robot disabled."
+            ],
+            [
+              "3 · Device indicators",
+              "Axes show stick/trigger values, buttons light up when held, and POV shows the directional pad."
+            ],
+            [
+              "4 · Rumble",
+              "Tests the controller's vibration if supported. We will not use rumble in this lesson."
+            ]
+          ]
         }
       ],
       "errors": [
@@ -2481,9 +2499,9 @@ window.CURRICULUM = {
         "reviewed": "2026-12-31",
         "status": "documentation-checked; hardware-validation-pending"
       },
-      "title": "Read a button: true or false",
-      "learn": "Use a Boolean to represent whether a button is held.",
-      "why": "A human can tell when a gamepad button is pressed. We need to represent that information in our code.",
+      "title": "Understand Boolean values",
+      "learn": "Recognize true and false, read a button’s state, and combine Boolean expressions using NOT, AND and OR.",
+      "why": "A button is either held or released. Java uses Boolean answers to decide whether to run instructions, such as whether a motor should move.",
       "tools": [
         "WPILib VS Code",
         "Xbox-compatible USB controller",
@@ -2496,7 +2514,7 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Understand the two values",
-          "text": "A [[boolean]] is a type that can hold only true or false. A button that is held is true; a released button is false. Unlike the motor output, there are no values in between.",
+          "text": "A [[boolean]] is a type with only two possible values: true and false. A held button is true; a released button is false. Unlike motor output, there are no values in between.",
           "parts": [
             [
               "true",
@@ -2509,59 +2527,61 @@ window.CURRICULUM = {
           ]
         },
         {
-          "title": "Read the button",
-          "text": "Inside teleopPeriodic(), read the A button and store its value. Replace the contents of the existing teleopPeriodic() method, not the entire Robot.java file. Remove any old unconditional motor.set(...) line. Keep the existing teleopExit() neutral request. Here we explicitly leave the motor at zero; this is only a reading exercise. Build only, with the rig disabled and no robot connection needed. Do not deploy or enable this intermediate example.",
-          "code": {
-            "file": "Robot.java · teleopPeriodic()",
-            "copy": false,
-            "highlights": [
-              {
-                "from": 3,
-                "to": 3
-              }
+          "title": "Read a button directly",
+          "text": "The expression controller.getAButton() returns a Boolean: true when A is held, false when it is released. The returned value is the answer a method gives back to the code that called it. Each time we call the method, we read the current button state again. We do not need to store it in a separate variable to use it in an if statement.",
+          "parts": [
+            [
+              "controller",
+              "The object we initialized in MC-02."
             ],
-            "highlightLabel": "The new variable stores the result of the button-reading method.",
-            "text": "@Override\npublic void teleopPeriodic() {\n    boolean aPressed = controller.getAButton();\n    motor.set(0.0);\n}",
-            "parts": [
-              [
-                "boolean",
-                "The variable's type."
-              ],
-              [
-                "aPressed",
-                "The variable's name."
-              ],
-              [
-                "=",
-                "Stores the value on the right in the variable."
-              ],
-              [
-                "controller.getAButton()",
-                "Returns the current button state. Empty parentheses mean no arguments."
-              ]
+            [
+              "getAButton()",
+              "The method that checks A. Its empty parentheses mean it needs no arguments."
             ]
-          }
-        },
-        {
-          "title": "Think about the return value",
-          "text": "Each time teleopPeriodic() runs, the program reads the button again and assigns the current result to aPressed. The returned value is information that a method gives back to the caller. We haven't told the motor what to do with that information yet. Build to check the syntax; no live test is needed.",
+          ],
           "hints": [
             {
               "title": "Held versus just pressed",
-              "text": "getAButton() reports whether A is currently held. getAButtonPressed() is an event-style check for a new press since the last check. We need the first one for hold-to-run control."
+              "text": "getAButton() tells us whether A is currently held. getAButtonPressed() detects a new press since the last check. Use getAButton() for hold-to-run control."
+            }
+          ]
+        },
+        {
+          "title": "Combine Boolean answers",
+          "text": "Suppose A is held (true) and B is released (false). Java has three common logical operators that let us combine or reverse these answers.",
+          "parts": [
+            [
+              "! (NOT)",
+              "Reverses the answer. !true is false; !false is true. Example: !controller.getAButton() is false."
+            ],
+            [
+              "&& (AND)",
+              "True only when both answers are true. true && false is false. Example: controller.getAButton() && controller.getBButton() is false."
+            ],
+            [
+              "|| (OR)",
+              "True when at least one answer is true. true || false is true. Example: controller.getAButton() || controller.getBButton() is true."
+            ]
+          ]
+        },
+        {
+          "title": "Predict a few results",
+          "text": "Try the same examples with both buttons held, then with neither held. What changes? Observe A and B in Driver Station with the robot disabled if helpful. There is no program change or deployment in this lesson.",
+          "hints": [
+            {
+              "title": "Both held",
+              "text": "NOT A is false; A AND B is true; A OR B is true."
+            },
+            {
+              "title": "Neither held",
+              "text": "NOT A is true; A AND B is false; A OR B is false."
             }
           ]
         }
       ],
-      "errors": [
-        [
-          "Cannot find symbol: controller",
-          "Check the controller field and initialization from the previous lesson."
-        ]
-      ],
       "completion": [
         "I can explain true and false and the value returned by getAButton().",
-        "I added a Boolean variable and built successfully."
+        "I can predict what NOT, AND and OR do when the button states change."
       ],
       "refs": [
         [
@@ -2618,15 +2638,15 @@ window.CURRICULUM = {
               }
             ],
             "highlightLabel": "When the condition is true, Java runs the block.",
-            "text": "if (aPressed) {\n    motor.set(0.10);\n}",
+            "text": "if (controller.getAButton()) {\n    motor.set(0.10);\n}",
             "parts": [
               [
                 "if",
                 "Makes a decision."
               ],
               [
-                "(aPressed)",
-                "The Boolean expression Java checks."
+                "controller.getAButton()",
+                "Returns the current true/false button state. The outer parentheses contain the condition Java checks; no separate Boolean variable is needed."
               ],
               [
                 "{ ... }",
@@ -2637,7 +2657,7 @@ window.CURRICULUM = {
         },
         {
           "title": "What is missing?",
-          "text": "Imagine A is held on one pass through teleopPeriodic(): the motor receives the nonzero request. When A is released on the next pass, the if block is skipped. Skipping the request is not the same as requesting zero; a motor controller may retain the previous request. This is an intentionally incomplete example. Do not put it on a robot."
+          "text": "Each pass through teleopPeriodic() checks the current button state again. Imagine A is held on one pass: the motor receives the nonzero request. When A is released on the next pass, the if block is skipped. Skipping the request is not the same as requesting zero; a motor controller may retain the previous request. This is an intentionally incomplete example. Do not put it on a robot."
         },
         {
           "title": "Predict the next step",
@@ -2700,6 +2720,7 @@ window.CURRICULUM = {
       ],
       "recall": [
         "mc-if",
+        "mc-boolean",
         "mc-controller",
         "mm-test",
         "mm-deploy"
@@ -2707,7 +2728,7 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Give Java a second instruction",
-          "text": "An else block runs when the if condition is false. We can also check that the controller is connected. The two ampersands (&&) mean AND: both Boolean conditions must be true."
+          "text": "An else block runs when the if condition is false. We can also check that the controller is connected. Remember Boolean AND (&&): both the connection check and button check must be true."
         },
         {
           "title": "Replace the motor control code",
@@ -2809,12 +2830,13 @@ window.CURRICULUM = {
       ],
       "recall": [
         "mc-else",
+        "mc-boolean",
         "mm-experiment"
       ],
       "sections": [
         {
           "title": "Give each button an action",
-          "text": "An else if is evaluated only if previous conditions were false. This example checks the connection, then A, then B, then the default case. The exclamation mark (!) means NOT: !controller.isConnected() is true when the controller is not connected."
+          "text": "An else if is evaluated only if previous conditions were false. This example checks the connection, then A, then B, then the default case. Remember Boolean NOT (!): !controller.isConnected() is true when the controller is not connected."
         },
         {
           "title": "Choose a direction",
@@ -2883,7 +2905,7 @@ window.CURRICULUM = {
         "status": "documentation-checked; hardware-validation-pending"
       },
       "title": "Read a joystick axis",
-      "learn": "Read a controller's numeric input using a double.",
+      "learn": "Read a controller’s numeric input and understand why we may store it in a double.",
       "why": "A button has only two states. A joystick can tell us how far it has moved, which lets us control the motor more precisely.",
       "tools": [
         "WPILib VS Code",
@@ -2900,15 +2922,31 @@ window.CURRICULUM = {
           "text": "With the robot disabled, return to USB Order and move the left stick. A controller [[axis]] generally reports values between -1.0 and +1.0. Centered is near zero; forward on the left Y axis is typically negative. Verify the actual mapping."
         },
         {
+          "title": "Remove the old button-control code",
+          "text": "With the robot disabled, find the existing teleopPeriodic() method. Remove the previous if / else if / else button-control logic inside that method, including its old motor.set(...) instructions. Leave the method declaration, imports, object fields, initialization and teleopExit() neutral request intact. For now, leave a zero-output request inside teleopPeriodic().",
+          "code": {
+            "file": "Robot.java · teleopPeriodic() — build only",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 3,
+                "to": 3
+              }
+            ],
+            "highlightLabel": "This replaces the old button-control logic with a temporary zero-output request.",
+            "text": "@Override\npublic void teleopPeriodic() {\n    motor.set(0.0);\n}"
+          }
+        },
+        {
           "title": "Read that number in Java",
-          "text": "The type double stores numbers with decimals, not just true or false. getLeftY() returns the left stick's up/down value. The minus sign reverses that value so pushing forward is positive in our example. Replace the contents of the existing teleopPeriodic() method, not the entire Robot.java file. Remove any old unconditional motor.set(...) line. Keep the existing teleopExit() neutral request. Build only, with the rig disabled and no robot connection needed. Do not deploy or enable this intermediate example.",
+          "text": "The method controller.getLeftY() returns a number of type double. We could pass that number straight into a method that expects a double, for example motor.set(controller.getLeftY()). But that would request unscaled output without a deadband or connection guard, so do NOT add or deploy that line. Instead, read the value once and store it as forward; the next lesson compares that same value with two thresholds. The minus sign makes forward stick movement positive. Add the highlighted reading code before the existing zero request. Build only; do not deploy or enable.",
           "code": {
             "file": "Robot.java · teleopPeriodic() — reading only",
             "copy": false,
             "highlights": [
               {
-                "from": 4,
-                "to": 4
+                "from": 3,
+                "to": 5
               }
             ],
             "highlightLabel": "A numeric variable stores the signed joystick value.",
@@ -2916,11 +2954,11 @@ window.CURRICULUM = {
             "parts": [
               [
                 "double",
-                "A numeric type that can hold decimal values."
+                "A numeric type that can hold decimal values. The value returned by getLeftY() is already a double."
               ],
               [
                 "forward",
-                "Our chosen name for the input."
+                "Our name for the current reading. It can be read once and reused for comparisons and calculations during this pass."
               ],
               [
                 "-",
@@ -2988,30 +3026,63 @@ window.CURRICULUM = {
       ],
       "recall": [
         "mc-axis",
+        "mc-boolean",
         "mc-else-if"
       ],
       "sections": [
         {
-          "title": "Compare a number with a threshold",
-          "text": "A relational operator compares two values and returns a Boolean. For example, forward > 0.5 asks whether the current input is greater than 0.5.",
+          "title": "Review how comparisons become Booleans",
+          "text": "A relational operator compares two numbers and produces the same true or false values we learned about in MC-03. Imagine two variables named a and b: a = 2, b = 1. Java evaluates the following expressions using those values.",
           "parts": [
             [
-              ">",
-              "Greater than. 0.7 > 0.5 is true."
+              "a > b",
+              "Greater than: 2 > 1 → true."
             ],
             [
-              "<",
-              "Less than. -0.7 < -0.5 is true."
+              "a < b",
+              "Less than: 2 < 1 → false."
             ],
             [
-              ">= and <=",
-              "Greater/less than or equal to."
+              "a >= b",
+              "Greater than or equal to: 2 >= 1 → true. 2 >= 2 is also true."
             ],
             [
-              "==",
-              "Checks equality; unlike =, which assigns a value."
+              "a <= b",
+              "Less than or equal to: 2 <= 1 → false. 1 <= 1 is true."
+            ],
+            [
+              "a == b",
+              "Equal to: 2 == 1 → false. 2 == 2 is true."
+            ],
+            [
+              "a != b",
+              "Not equal to: 2 != 1 → true."
+            ],
+            [
+              "=",
+              "Assignment, not a comparison. a = 2 stores the number 2; a == 2 asks whether a equals 2."
             ]
           ]
+        },
+        {
+          "title": "See what Java evaluates",
+          "text": "If a is 2 and b is 1, the condition a > b becomes true, so Java runs the block. This is an illustration, not code to add to Robot.java.",
+          "code": {
+            "file": "Illustration only — do not add to Robot.java",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 3,
+                "to": 3
+              }
+            ],
+            "highlightLabel": "a > b evaluates to true with these values.",
+            "text": "double a = 2;\ndouble b = 1;\nif (a > b) {\n    // This block runs.\n}"
+          }
+        },
+        {
+          "title": "Compare a joystick value",
+          "text": "Now imagine a joystick value of 0.7. Does forward > 0.5 evaluate to true? What about a value of exactly 0.5?"
         },
         {
           "title": "Use the comparison in an if",
@@ -3192,13 +3263,14 @@ window.CURRICULUM = {
       "recall": [
         "mc-proportional",
         "mc-relational",
+        "mc-boolean",
         "mm-test",
         "mm-deploy"
       ],
       "sections": [
         {
           "title": "Define the centered region",
-          "text": "A [[deadband]] is a small region around zero that we treat as zero. Here we choose the example range -0.10 to +0.10, inclusive. The two vertical bars (||) mean OR: either comparison may be true."
+          "text": "A [[deadband]] is a small region around zero that we treat as zero. Here we choose the example range -0.10 to +0.10, inclusive. Remember Boolean OR (||): at least one comparison must be true."
         },
         {
           "title": "Combine deadband and proportional control",
@@ -3237,12 +3309,34 @@ window.CURRICULUM = {
             {
               "title": "Hint: two numbers, two jobs",
               "text": "Change both comparison thresholds together to change the size of the deadband. Do not increase the multiplication factor beyond the approved output limit."
-            },
-            {
-              "title": "A library can do this for us",
-              "text": "Later we can import edu.wpi.first.math.MathUtil and use MathUtil.applyDeadband(forward, 0.10). It treats the center as zero and rescales the remaining range smoothly. The simple version above has a small jump at the edge; the library version removes that jump."
             }
           ]
+        },
+        {
+          "title": "WPILib has a deadband helper",
+          "text": "We wrote our own logic to understand how a deadband works. WPILib already provides MathUtil.applyDeadband(value, deadband). This is a math helper, not a setting on the XboxController object. It returns zero inside the deadband and smoothly rescales the rest of the input range. Our hand-written version instead jumps slightly at the threshold.\n\nTo use the helper later, import edu.wpi.first.math.MathUtil with the other imports. Inside the connected-controller branch, the following two lines could replace the entire contents of the connected-controller branch, including the existing forward declaration and inner comparison chain (keep the outer connection check, its zero-output else and teleopExit()). This is an optional illustration; do not deploy an unverified change. Keep the separate mentor-approved output scale.",
+          "code": {
+            "file": "Robot.java · inside the connected-controller branch (illustration)",
+            "copy": false,
+            "highlights": [
+              {
+                "from": 2,
+                "to": 2
+              }
+            ],
+            "highlightLabel": "Apply the library deadband before multiplying by the output limit.",
+            "text": "double forward = -controller.getLeftY();\nmotor.set(MathUtil.applyDeadband(forward, 0.10) * 0.10);",
+            "parts": [
+              [
+                "MathUtil.applyDeadband(forward, 0.10)",
+                "Returns a corrected input value. If forward is 0.05, the result is 0.0. At full stick (1.0), the result is 1.0."
+              ],
+              [
+                "Output scale (0.10)",
+                "The separate output limit; the deadband does not limit how much power the motor receives."
+              ]
+            ]
+          }
         },
         {
           "title": "Save the working result",

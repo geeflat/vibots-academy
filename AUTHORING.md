@@ -60,7 +60,7 @@ For an image illustrating a numbered action, indent its image line by three spac
 <!-- annotations: [{"x": 10, "y": 20, "w": 30, "h": 15, "label": "Select this", "text": "Explanation"}] -->
 ```
 
-Coordinates are percentages of the screenshot dimensions. Do not invent captures. If a screenshot is still pending, add its canonical path to image-inventory.json with `pending: true`; when supplied, put it at that path and set pending to false. Mentors may drop new original captures in assets/ and push them with their original filenames. During lesson development, identify the capture, move it to the appropriate objective folder, update its Markdown reference and image-inventory.json, then rebuild. Unassigned or alternate original captures stay in assets/ until needed.
+Coordinates are percentages of the screenshot dimensions. Every number or letter already visible as a callout on an externally sourced screenshot must have a matching explanation in the lesson (use Elements explained below the image). Do not invent captures. If a screenshot is still pending, add its canonical path to image-inventory.json with `pending: true`; when supplied, put it at that path and set pending to false. Mentors may drop new original captures in assets/ and push them with their original filenames. During lesson development, identify the capture, move it to the appropriate objective folder, update its Markdown reference and image-inventory.json, then rebuild. Unassigned or alternate original captures stay in assets/ until needed.
 
 ### Code
 
