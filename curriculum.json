@@ -146,19 +146,32 @@
         "td-scale",
         "td-methods"
       ],
-      "recommendedNext": "ei"
+      "recommendedNext": "tp"
+    },
+    {
+      "id": "tp",
+      "requires": [
+        "td"
+      ],
+      "recommendedNext": "ei",
+      "title": "Open your training program",
+      "goal": "Create your own copy of the team training project and understand how to work with it.",
+      "lessons": [
+        "tp-copy"
+      ]
     },
     {
       "id": "ei",
       "requires": [
-        "mm"
+        "tp"
       ],
       "recommendedNext": "bd",
       "title": "Electrical integration",
-      "goal": "Recognize wiring, connect approved hardware safely and identify/configure a device.",
+      "goal": "Trace power and data, identify devices in Phoenix Tuner X, and match them to the training code.",
       "lessons": [
         "ei-hardware",
         "ei-power",
+        "ei-data",
         "ei-can",
         "ei-device",
         "ei-verify"
@@ -167,10 +180,10 @@
     {
       "id": "bd",
       "requires": [
-        "mc"
+        "ei"
       ],
       "title": "See what your robot is doing",
-      "goal": "Read and interpret live robot feedback in Elastic.",
+      "goal": "Use your personal training project to read and interpret live robot feedback in Elastic.",
       "lessons": [
         "bd-open",
         "bd-boolean",
@@ -567,5 +580,120 @@
     "rs-motor",
     "rd-reverse",
     "rd-limit"
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "title": "Section 1 — Programming fundamentals",
+      "subjects": [
+        "gs",
+        "bg",
+        "dbg",
+        "mm",
+        "mc",
+        "oc",
+        "td"
+      ],
+      "nodes": {
+        "gs": [
+          58,
+          70,
+          "Get started"
+        ],
+        "bg": [
+          197,
+          12,
+          "Basic Git"
+        ],
+        "dbg": [
+          197,
+          116,
+          "Debugging"
+        ],
+        "mm": [
+          197,
+          65,
+          "Move a motor"
+        ],
+        "mc": [
+          336,
+          65,
+          "Controller"
+        ],
+        "oc": [
+          475,
+          65,
+          "Organize code"
+        ],
+        "td": [
+          614,
+          65,
+          "Tank drive"
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "title": "Section 2 — Practical robot programming",
+      "subjects": [
+        "tp",
+        "ei",
+        "bd",
+        "rs",
+        "ef"
+      ],
+      "nodes": {
+        "tp": [
+          75,
+          70,
+          "Training project"
+        ],
+        "ei": [
+          220,
+          70,
+          "Electrical"
+        ],
+        "bd": [
+          365,
+          70,
+          "Elastic"
+        ],
+        "rs": [
+          520,
+          25,
+          "Sensors"
+        ],
+        "ef": [
+          520,
+          111,
+          "Encoders"
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "title": "Section 3 — Competition robot programming",
+      "subjects": [],
+      "planned": [
+        "Command-based programming",
+        "Position and velocity control / PID",
+        "Swerve setup",
+        "Odometry and PathPlanner"
+      ]
+    },
+    {
+      "id": "optional",
+      "title": "Optional deeper practice",
+      "subjects": [
+        "am"
+      ],
+      "nodes": {
+        "am": [
+          75,
+          70,
+          "Automation"
+        ]
+      }
+    }
   ]
 }

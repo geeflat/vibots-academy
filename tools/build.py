@@ -254,6 +254,15 @@ def compile_curriculum():
         lessons[lesson['id']]=lesson
     objectives={o['id']:o for o in data['objectives']}
     if len(objectives)!=len(data['objectives']): raise ValueError('Duplicate objective ID')
+    sections=data.get('sections',[])
+    members=[id for section in sections for id in section['subjects']]
+    if len(members)!=len(set(members)) or set(members)!=set(objectives):
+        raise ValueError('Section membership must include each active subject exactly once')
+    if len({section['id'] for section in sections})!=len(sections):
+        raise ValueError('Duplicate section ID')
+    for section in sections:
+        if set(section.get('nodes',{}))!=set(section['subjects']):
+            raise ValueError('Section map nodes must match subject membership: '+section['id'])
     order=[id for o in data['objectives'] for id in o['lessons']]
     if len(order)!=len(set(order)) or set(order)!=set(lessons):
         raise ValueError('curriculum.json lesson ordering does not match lesson IDs: '+str(set(order)^set(lessons)))

@@ -107,3 +107,11 @@ Use two complementary lesson patterns:
 ### First-year core and archived subjects
 
 Curriculum > subjects > lessons. First-year subjects emphasize reading, adapting and safely testing templates. Preserve detailed or deferred lessons in archive/<subject>/XX-<original-filename>.md, retaining the source ID, front matter and original text, with the archived curriculum metadata for restoration. Archives are not included in the lesson compiler or student navigation. Retain original assets and record original paths; do not link archived IDs as prerequisites of active lessons. Use the same ID when restoring an archived lesson to the appropriate active subject if feasible. Archived progress IDs are retained in browser storage but excluded from active progress.
+
+## First-year section organization and shared training project
+
+Curriculum > year > section > subject (the existing objective ID in the runtime schema) > lesson. The sections array in curriculum.json assigns each active subject to its section and declares manually placed nodes for the local progression map. Links between nodes use direct prerequisite IDs within that section; cross-section prerequisites still govern eligibility but are not drawn across the collapsed section boxes. Planned Section 3 labels are informational, not active lessons. Optional AM is outside the first-year completion total. Keep stable lesson IDs if moving lessons or renumbering filenames; archive superseded source with XX- filenames.
+
+Section 1 is student-built TimedRobot motor/controller/tank work. Section 2 starts with a personal copy of a separate mentor-maintained GitHub template, then electrical integration, read-only Elastic, distance and encoder feedback. The student's remote must belong to their own approved account. No merges to the master are required. Section 3 transitions to command-based work. Do not teach students to construct the dashboard in the first-year core.
+
+The consolidated examples/training/Robot.java and README are draft source and telemetry contract, not a released Gradle project. Validate on the real legacy roboRIO boards first. Do not replace existing approved examples or training/competition repositories with an unverified draft. Retain the original detailed lessons and read-only fallback examples.

@@ -128,3 +128,24 @@ OC review: explicit scope/placement illustrations, a runtime field-vs-local trac
 Practical learning pattern: TD-02, AM-07 and RS-03 now follow Observe → Deconstruct → Experiment using complete working examples, functional explanations and approved adjustment exercises. Foundational concepts still use Build → Explain → Experiment. No prerequisite or lesson-ID changes; original motor and sensor guard logic retained.
 
 First-year Stage 2 follows TD → EI → BD → RS → EF as a recommendation, not a universal gate. EI, BD and EF may be taken independently as prerequisites allow. Templates in examples/stage2/ are Robot.java sources for newly created projects, not complete Gradle projects.
+
+## First-year training program revision
+
+The current plan supersedes the earlier Stage 2 recommendation above:
+
+- Section 1 — Programming fundamentals: Getting Started, Basic Git, Basic Debugging, Make a Motor Move, Controller Motor Control, Organize Your Code, Drive a Tank Robot.
+- Section 2 — Practical robot programming: personal copy of the mentor training project (TP), Electrical Integration (EI, six lessons), Basic Dashboard, Respond to Sensors, Encoder Feedback.
+- Section 3 — Competition robot programming (planned): command-based programming, position and velocity/PID, swerve configuration, odometry and PathPlanner.
+- Optional deeper practice: AM remains accessible, but outside the first-year published-lesson completion total. Advanced archived lessons remain available for later development.
+
+The recommended transition is TD → TP → EI → BD → RS / EF. Students create and clone their own GitHub template copy, edit their own remote, and commit/push/pull without merging into the team master. Read-only fallback sources remain in examples/stage2. The unified draft source and telemetry contract are in examples/training; the eventual full mentor-approved project and Elastic layout will be published separately. No invented template URL or dashboard export is used.
+
+### Physical trainer and mentor preparation checklist
+
+- Inventory spare legacy roboRIOs, radios, power distribution, batteries, breakers, Talon FX-equipped motors, suitable wiring and sensor hardware; discuss the plan with the coach before purchasing. Use two supported bench boards rather than three; allocate one controller per active board if available, or a mentor-managed shared configuration otherwise.
+- Board A: secured motor-movement rig with visible electrical components and accessible, labeled connections. Doubles as the electrical integration board. Include appropriate guarding, protection, insulation and disconnect access. Photograph the board and create an accurate simplified diagram showing the real power and data paths, connectors and CAN termination.
+- Board B: guarded angular pointer/position rig, with visible reference marks and appropriate mechanical limits. Coordinate CAD/build on the shaft interface, bolt/washer load, retention and clearance; verify the assembly with mentor before operation. Use integrated Talon FX rotor feedback where fitted. Do not assume the installed feedback is absolute mechanism position.
+- Use the existing tank and swerve chassis for drivetrain training; no need to build additional mobile robots. Inspect actual hardware and confirm motor count, controller IDs, inversion and feedback ratios.
+- Prepare the full WPILib 2026 TimedRobot training template, approved vendor libraries and separate hardware profiles for the boards and tank. Build and bench-test before release. Mentor supplies the approved code and configuration, not a student guessing wiring or IDs.
+- Build and export one read-only Elastic layout for the Training topics documented in examples/training/README.md; collect actual screenshots. Update EI-01-01 with board photo, EI-05-01 with Tuner X identification and add the real board diagram once built. No third dedicated electrical trainer required.
+- Test each exercise on the legacy hardware and retain the existing 2027 compatibility review requirement. No physical hardware testing or Elastic layout validation has been performed for this revision.

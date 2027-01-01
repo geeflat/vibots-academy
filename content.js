@@ -147,19 +147,32 @@ window.CURRICULUM = {
         "td-scale",
         "td-methods"
       ],
-      "recommendedNext": "ei"
+      "recommendedNext": "tp"
+    },
+    {
+      "id": "tp",
+      "requires": [
+        "td"
+      ],
+      "recommendedNext": "ei",
+      "title": "Open your training program",
+      "goal": "Create your own copy of the team training project and understand how to work with it.",
+      "lessons": [
+        "tp-copy"
+      ]
     },
     {
       "id": "ei",
       "requires": [
-        "mm"
+        "tp"
       ],
       "recommendedNext": "bd",
       "title": "Electrical integration",
-      "goal": "Recognize wiring, connect approved hardware safely and identify/configure a device.",
+      "goal": "Trace power and data, identify devices in Phoenix Tuner X, and match them to the training code.",
       "lessons": [
         "ei-hardware",
         "ei-power",
+        "ei-data",
         "ei-can",
         "ei-device",
         "ei-verify"
@@ -168,10 +181,10 @@ window.CURRICULUM = {
     {
       "id": "bd",
       "requires": [
-        "mc"
+        "ei"
       ],
       "title": "See what your robot is doing",
-      "goal": "Read and interpret live robot feedback in Elastic.",
+      "goal": "Use your personal training project to read and interpret live robot feedback in Elastic.",
       "lessons": [
         "bd-open",
         "bd-boolean",
@@ -568,6 +581,121 @@ window.CURRICULUM = {
     "rs-motor",
     "rd-reverse",
     "rd-limit"
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "title": "Section 1 — Programming fundamentals",
+      "subjects": [
+        "gs",
+        "bg",
+        "dbg",
+        "mm",
+        "mc",
+        "oc",
+        "td"
+      ],
+      "nodes": {
+        "gs": [
+          58,
+          70,
+          "Get started"
+        ],
+        "bg": [
+          197,
+          12,
+          "Basic Git"
+        ],
+        "dbg": [
+          197,
+          116,
+          "Debugging"
+        ],
+        "mm": [
+          197,
+          65,
+          "Move a motor"
+        ],
+        "mc": [
+          336,
+          65,
+          "Controller"
+        ],
+        "oc": [
+          475,
+          65,
+          "Organize code"
+        ],
+        "td": [
+          614,
+          65,
+          "Tank drive"
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "title": "Section 2 — Practical robot programming",
+      "subjects": [
+        "tp",
+        "ei",
+        "bd",
+        "rs",
+        "ef"
+      ],
+      "nodes": {
+        "tp": [
+          75,
+          70,
+          "Training project"
+        ],
+        "ei": [
+          220,
+          70,
+          "Electrical"
+        ],
+        "bd": [
+          365,
+          70,
+          "Elastic"
+        ],
+        "rs": [
+          520,
+          25,
+          "Sensors"
+        ],
+        "ef": [
+          520,
+          111,
+          "Encoders"
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "title": "Section 3 — Competition robot programming",
+      "subjects": [],
+      "planned": [
+        "Command-based programming",
+        "Position and velocity control / PID",
+        "Swerve setup",
+        "Odometry and PathPlanner"
+      ]
+    },
+    {
+      "id": "optional",
+      "title": "Optional deeper practice",
+      "subjects": [
+        "am"
+      ],
+      "nodes": {
+        "am": [
+          75,
+          70,
+          "Automation"
+        ]
+      }
+    }
   ],
   "lessons": [
     {
@@ -5555,6 +5683,100 @@ window.CURRICULUM = {
       ]
     },
     {
+      "id": "tp-copy",
+      "label": "TP-01",
+      "objective": "tp",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "GitHub templates",
+          "VS Code Git integration",
+          "WPILib 2026"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; mentor training repository and screenshots pending"
+      },
+      "title": "Make your own copy of the training program",
+      "learn": "Create, clone, edit and save a personal copy of the team's sample robot project.",
+      "why": "You built a simple tank drive. On the competition team, you will often start with someone else's working code. This project gives you a safe place to practice changing that code without changing the team's original repository.",
+      "tools": [
+        "GitHub account with approved access",
+        "WPILib VS Code",
+        "Mentor-provided training repository"
+      ],
+      "recall": [
+        "gs-github",
+        "gs-open-project",
+        "td-methods"
+      ],
+      "sections": [
+        {
+          "title": "Create your personal repository",
+          "steps": [
+            {
+              "text": "Open the team training template link provided by your mentor. The dedicated template is still being prepared; until it is released, review the workflow with an approved practice repository."
+            },
+            {
+              "text": "Choose Use this template, then Create a new repository. Choose your own account as the owner and use the mentor-approved visibility and name."
+            },
+            {
+              "text": "Verify the new repository belongs to your own account, not the team master. This is your copy; you can make your own commits without merging anything into the original."
+            }
+          ]
+        },
+        {
+          "title": "Clone and open your copy",
+          "steps": [
+            {
+              "text": "Copy the URL of your personal repository, not the master template."
+            },
+            {
+              "text": "In VS Code, open the command palette and select Git: Clone. Choose an empty practice folder."
+            },
+            {
+              "text": "Open the cloned project. Build the mentor-approved project before changing it. Do not deploy an unverified project."
+            },
+            {
+              "text": "Find Robot.java, its motor declarations, initialization, periodic methods and existing helpers. It uses TimedRobot, like your previous program."
+            }
+          ]
+        },
+        {
+          "title": "Practice saving a modification",
+          "text": "Pulling from your personal repository retrieves your own pushed work; it does not automatically import changes to the team template.",
+          "steps": [
+            {
+              "text": "Add a short comment to your own copy of the code explaining what a familiar method does."
+            },
+            {
+              "text": "Save the file, inspect the change in Source Control, and commit it with a clear message."
+            },
+            {
+              "text": "Push the commit to your own repository and confirm it appears on GitHub."
+            },
+            {
+              "text": "When returning on another computer, clone your own repository if needed. Pull updates before editing an existing local copy. Ask a mentor if Git reports a conflict."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I know which repository and remote belong to me.",
+        "I can clone, commit, push and pull my own code, or have reviewed the workflow with a mentor while the dedicated template is pending.",
+        "I can identify familiar sections in the sample TimedRobot program."
+      ],
+      "refs": [
+        [
+          "Creating a repository from a template",
+          "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template"
+        ],
+        [
+          "VS Code source control",
+          "https://code.visualstudio.com/docs/sourcecontrol/overview"
+        ]
+      ]
+    },
+    {
       "id": "ei-hardware",
       "label": "EI-01",
       "objective": "ei",
@@ -5580,30 +5802,39 @@ window.CURRICULUM = {
       ],
       "sections": [
         {
-          "title": "Trace power and communication",
-          "text": "On the disconnected practice board, use the team wiring diagram to identify each component.\n\n- Battery and main breaker: supply and disconnect robot power.\n- Power distribution board: distributes protected branch power.\n- roboRIO: runs robot code and communicates with devices.\n- Radio: communicates with Driver Station over the approved network.\n- Motor controller: receives a request and drives a motor.\n- Sensors: supply measurements to the controller or roboRIO.\n\nA power connection supplies electrical energy. CAN, I2C, Ethernet and other signal connections carry information. Some devices require both.",
+          "title": "Find the components",
+          "text": "Use the actual motor training board and the mentor's simplified diagram. The board is also our electrical training rig.",
           "image": "lessons/EI/EI-01-01.png",
-          "caption": "Actual de-energized training board showing the battery connection, breaker, power distribution, robot controller, motor controller and communication wiring."
-        },
-        {
-          "title": "Identify the path for one motor",
-          "text": "Do not disconnect or attach wiring on a powered robot. Driver Station Disable is not electrical isolation.",
+          "caption": "Actual de-energized motor training board with the main components labeled.",
           "steps": [
             {
-              "text": "With the battery physically disconnected and the mentor confirming the board is de-energized, point to the motor controller and its power branch."
+              "text": "Battery and main breaker: supply and disconnect robot power."
             },
             {
-              "text": "Follow its communication connection on the diagram."
+              "text": "Power distribution panel or hub: distributes power to the devices."
             },
             {
-              "text": "Identify the hardware model so you can select the right library and device identifier."
+              "text": "Radio: connects the robot to the Driver Station network."
+            },
+            {
+              "text": "roboRIO: runs robot code."
+            },
+            {
+              "text": "Motor controller and motor: the controller manages power to the motor; they may be integrated into one housing, such as a Talon FX-equipped motor."
+            },
+            {
+              "text": "Sensor: measures something and sends a reading."
             }
           ]
+        },
+        {
+          "title": "Match the board to the drawing",
+          "text": "Point out each component on the drawing, then on the board. You do not need to touch or disconnect wires. The mentor will confirm which equipment is actually installed."
         }
       ],
       "completion": [
         "I can identify the main electrical components.",
-        "I can distinguish a power connection from a communication connection."
+        "I can match the components to the simplified team wiring diagram."
       ],
       "refs": [
         [
@@ -5629,7 +5860,7 @@ window.CURRICULUM = {
         "reviewed": "2026-12-31",
         "status": "draft; actual toolchain/bench validation pending"
       },
-      "title": "Inspect and connect an approved power branch",
+      "title": "Trace power connections",
       "learn": "Recognize polarity, protection, correct terminals, secure wiring and safe inspection.",
       "why": "A correctly programmed device will not work if it is wired incorrectly.",
       "tools": [
@@ -5642,39 +5873,38 @@ window.CURRICULUM = {
       ],
       "sections": [
         {
-          "title": "Inspect the practice branch",
-          "text": "The mentor chooses a device and supplies the approved wiring diagram, suitable wire, connector and branch protection for that device and the applicable rules. Do not choose wire gauge or breaker size by guessing.",
+          "title": "Trace where power comes from",
+          "text": "The battery supplies electrical energy. Follow the positive path through the main breaker and the power distribution panel or hub. The negative connection returns to the battery through the power distribution system.",
           "steps": [
             {
-              "text": "Turn the main breaker off, disconnect the battery and ask the mentor to verify the board is de-energized before touching wiring."
+              "text": "Ask the mentor to disconnect the battery and confirm the board is de-energized before inspecting connections. Driver Station Disable is not electrical isolation."
             },
             {
-              "text": "Identify the positive and negative terminals by their markings and the approved diagram, not color alone."
+              "text": "Trace the positive and negative paths on the simplified diagram. Red usually indicates positive and black negative; confirm terminal labels and the approved diagram, not color alone."
             },
             {
-              "text": "Identify the correct protected power-distribution branch and device power terminals."
+              "text": "Follow the protected power branch to the roboRIO, radio and motor controller, one at a time. Some sensors receive power through their connection to another device rather than directly from distribution."
             }
           ]
         },
         {
-          "title": "Make a supervised connection",
-          "text": "No live wiring or testing with exposed conductors. If any component, cable or connector is damaged, stop and ask the mentor.",
+          "title": "Check a device's power connections",
           "steps": [
             {
-              "text": "With the board de-energized, practice preparing and terminating the supplied wire using the mentor-approved connector and tool. Have the mentor demonstrate and inspect the connection before you repeat it."
+              "text": "Choose one device. Find the corresponding power connection and branch protection in the diagram."
             },
             {
-              "text": "Check conductor security, insulation, polarity, strain relief and clearance from moving parts and sharp edges."
+              "text": "Point out the polarity and connector on the real board."
             },
             {
-              "text": "Ask a second person or mentor to check the complete branch against the official diagram. Do not energize the board until the mentor approves it."
+              "text": "If the mentor assigns a practice wiring task, use only the specified wire, protection, connector and tools with the battery disconnected. Have a mentor inspect polarity, insulation, conductor security and strain relief before energizing. Never work on live wiring."
             }
           ]
         }
       ],
       "completion": [
         "I can identify polarity and the protected branch on the diagram.",
-        "I completed or observed a de-energized practice connection with mentor inspection."
+        "I can trace the power path to each main device and explain why it needs power."
       ],
       "refs": [
         [
@@ -5684,8 +5914,64 @@ window.CURRICULUM = {
       ]
     },
     {
-      "id": "ei-can",
+      "id": "ei-data",
       "label": "EI-03",
+      "objective": "ei",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "Legacy roboRIO electrical hardware"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; actual board validation pending"
+      },
+      "title": "Trace data connections",
+      "learn": "Recognize how robot devices exchange information and distinguish data from power.",
+      "why": "A powered motor controller will not know what to do unless it receives a request from the robot program.",
+      "tools": [
+        "De-energized motor training board",
+        "Mentor-provided simplified wiring diagram"
+      ],
+      "recall": [
+        "ei-power"
+      ],
+      "sections": [
+        {
+          "title": "Follow information instead of power",
+          "steps": [
+            {
+              "text": "On the diagram, follow the network connection between the radio and roboRIO. Ethernet carries network data."
+            },
+            {
+              "text": "Follow the communication path from the roboRIO to the motor controller. CAN uses two signal wires; we will look at that separately next."
+            },
+            {
+              "text": "Find the sensor connection. Sensors can use different interfaces, such as digital input, PWM, analog or I2C. Some connectors carry both power and signals."
+            },
+            {
+              "text": "Identify the actual ports and wire labels on the practice board with the mentor. A matching connector shape or wire count does not guarantee compatibility."
+            }
+          ]
+        },
+        {
+          "title": "Compare the two paths",
+          "text": "Pick a motor controller and trace its power path, then its data path. Power makes the electronics work; data tells them what to do and carries feedback. Do not disconnect or attach wiring on energized equipment."
+        }
+      ],
+      "completion": [
+        "I can trace a power path and a separate data path to a motor controller.",
+        "I can identify the Ethernet, CAN and sensor connections on the diagram."
+      ],
+      "refs": [
+        [
+          "WPILib control system hardware",
+          "https://docs.wpilib.org/en/2026/docs/controls-overviews/control-system-hardware.html"
+        ]
+      ]
+    },
+    {
+      "id": "ei-can",
+      "label": "EI-04",
       "objective": "ei",
       "maintenance": {
         "profile": "roborio-2026",
@@ -5704,13 +5990,13 @@ window.CURRICULUM = {
         "Mentor supervision"
       ],
       "recall": [
-        "ei-power",
+        "ei-data",
         "mm-init"
       ],
       "sections": [
         {
           "title": "Find the CAN bus",
-          "text": "CAN carries messages between connected devices. On the legacy training board, follow the two-wire chain using the official wiring diagram. CAN High and CAN Low must match device labels; yellow and green are common colors. A conventional FRC CAN bus has termination at both ends. Verify the actual termination on the drawing with the mentor."
+          "text": "CAN carries messages between connected devices. On the legacy training board, follow the two-wire chain using the official wiring diagram. CAN High and CAN Low must match device labels; yellow and green are common colors. The bus is a chain, not a closed electrical loop. A conventional FRC CAN bus has termination at both ends. Verify the actual termination on the drawing with the mentor."
         },
         {
           "title": "Practice an approved connection",
@@ -5748,7 +6034,7 @@ window.CURRICULUM = {
     },
     {
       "id": "ei-device",
-      "label": "EI-04",
+      "label": "EI-05",
       "objective": "ei",
       "maintenance": {
         "profile": "roborio-2026",
@@ -5778,7 +6064,7 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Find a device",
-          "image": "lessons/EI/EI-04-01.png",
+          "image": "lessons/EI/EI-05-01.png",
           "caption": "Phoenix Tuner X device list on the approved 2026 training rig.",
           "steps": [
             {
@@ -5831,7 +6117,7 @@ window.CURRICULUM = {
     },
     {
       "id": "ei-verify",
-      "label": "EI-05",
+      "label": "EI-06",
       "objective": "ei",
       "maintenance": {
         "profile": "roborio-2026",
@@ -5861,13 +6147,14 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Compare hardware and code",
-          "text": "Open the known working motor practice project. Locate the TalonFX initialization statement and its configured CAN ID. Compare it with the mentor's device map. If the robot has multiple CAN buses, use the mentor-approved bus selection and the correct library configuration; do not assume a default bus works everywhere."
+          "text": "Open your personal copy of the team TimedRobot training project. If the full repository is not ready, inspect the shared draft Robot.java source with the mentor instead. Locate the TalonFX declaration, initialization, ID constant and the method that requests motor output. Match each object name and CAN ID to the physical device and Tuner X device map. If the robot has multiple CAN buses, use the mentor-approved bus selection and the correct library configuration; do not assume a default bus works everywhere."
         },
         {
           "title": "Verify without unnecessary motion",
+          "text": "Complete the following powered verification only with the mentor-approved complete project and secured rig. If the project is still a draft, stop at the hardware-to-code comparison.",
           "steps": [
             {
-              "text": "Confirm that the project uses the approved 2026 WPILib and Phoenix 6 versions."
+              "text": "Confirm that the project uses the approved 2026 WPILib and Phoenix 6 versions. If only the draft source is available, review the mapping without deploying."
             },
             {
               "text": "Ask your mentor to inspect the wiring, CAN identity and program before deployment. Keep Driver Station Disabled."
@@ -5936,7 +6223,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Prepare the dashboard example",
-          "text": "Use a mentor-prepared DashboardPractice project, or create a separate Java Timed Robot project using WPILib 2026. The supplied [DashboardPractice Robot.java](https://github.com/geeflat/vibots-academy/blob/main/examples/stage2/DashboardPractice/Robot.java) is a complete read-only example for the new project's standard frc.robot package. Copy the supplied file's contents into the new practice project's `src/main/java/frc/robot/Robot.java`; do not replace competition code. Verify the controller USB slot as in MC-01. The example has no motor-output commands.",
+          "text": "Open your personal training project from TP-01. The mentor-approved configuration includes the controller and read-only telemetry. The [draft shared starter source](https://github.com/geeflat/vibots-academy/blob/main/examples/training/Robot.java) is available for review; it is not a complete project and must not be deployed before mentor validation. If the full project is not ready, the mentor can use the existing DashboardPractice fallback.",
           "image": "lessons/BD/BD-01-01.png",
           "caption": "Team training network: connected Elastic settings and connection status.",
           "steps": [
@@ -5956,7 +6243,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Open the training layout",
-          "text": "Open the mentor's read-only layout, or use Add Widget to browse the Training group. Add ControllerConnected, AHeld and RequestedOutput if the widgets are not already present. Do not add inputs or change a robot setting. Save the layout if desired."
+          "text": "Open the mentor-provided Elastic training layout. Find ControllerConnected, AHeld and RequestedOutput in the Training group. The mentor will prepare the layout before training; if it is unavailable, ask the mentor to set up the read-only widgets. No dashboard publishing or layout construction is required of the student."
         }
       ],
       "completion": [
@@ -5969,8 +6256,8 @@ window.CURRICULUM = {
           "https://frc-elastic.gitbook.io/docs/getting-started/connecting-to-your-robot"
         ],
         [
-          "DashboardPractice example",
-          "https://github.com/geeflat/vibots-academy/blob/main/examples/stage2/DashboardPractice/Robot.java"
+          "Shared training starter (draft source)",
+          "https://github.com/geeflat/vibots-academy/blob/main/examples/training/Robot.java"
         ]
       ]
     },
@@ -6020,9 +6307,9 @@ window.CURRICULUM = {
         },
         {
           "title": "Where the value comes from",
-          "text": "[[networktables]] is how the robot and dashboard share named data. A [[topic]] has a name and a type; a [[publisher]] sends the value, and a [[subscriber]] receives it. The robot publishes AHeld; Elastic displays it. The widget does not control the robot.\n\nThe displayed value is the result of the Boolean expression. You do not need to create the publisher yourself to read its output.\n\nFind this existing line inside the supplied DashboardPractice program. **Illustration only — do not add the following code to your project.**",
+          "text": "[[networktables]] is how the robot and dashboard share named data. A [[topic]] has a name and a type; a [[publisher]] sends the value, and a [[subscriber]] receives it. The robot publishes AHeld; Elastic displays it. The widget does not control the robot.\n\nThe displayed value is the result of the Boolean expression. You do not need to create the publisher yourself to read its output.\n\nFind this existing line inside the supplied training program program. **Illustration only — do not add the following code to your project.**",
           "code": {
-            "file": "DashboardPractice · existing robotPeriodic() excerpt",
+            "file": "training program · existing robotPeriodic() excerpt",
             "copy": false,
             "text": "aHeld.set(connected && controller.getAButton());"
           }
@@ -6087,7 +6374,7 @@ window.CURRICULUM = {
         },
         {
           "title": "Identify what the number means",
-          "text": "RequestedOutput is a normalized joystick request in DashboardPractice, not actual motor output and not measured speed. There are no motor commands in that project.\n\nA measured velocity might be in rotations per second or RPM; a position might be in rotations or degrees. Check the topic's label, source and units before using a value. A value frozen on screen may be stale or disconnected."
+          "text": "RequestedOutput is a normalized joystick request in training program, not actual motor output and not measured speed. Keep Driver Station Disabled; the dashboard request is not a command to move.\n\nA measured velocity might be in rotations per second or RPM; a position might be in rotations or degrees. Check the topic's label, source and units before using a value. A value frozen on screen may be stale or disconnected."
         },
         {
           "title": "Explore the existing dashboard",
@@ -7412,10 +7699,10 @@ window.CURRICULUM = {
               "text": "Ask your mentor to verify the stationary sensor and I2C port with power disconnected before wiring. Keep Driver Station Disabled throughout the exercise."
             },
             {
-              "text": "Use a mentor-prepared DistancePractice project or create a separate Java Timed Robot project. Select the installed REV 2m Distance Sensor SDK 2026.0.0 in Manage Vendor Libraries (offline); ask a mentor if it is missing. This is not the standard REVLib motor library."
+              "text": "Open your personal training project. The mentor verifies the REV 2m Distance Sensor SDK 2026.0.0 and the I2C port. This is not the standard REVLib motor library."
             },
             {
-              "text": "Use the [DistancePractice Robot.java](https://github.com/geeflat/vibots-academy/blob/main/examples/stage2/DistancePractice/Robot.java) by replacing only the new practice project's `src/main/java/frc/robot/Robot.java`. Never replace competition code. It includes read-only telemetry and the complete validity guard. Verify the selected I2C port. No motor-output calls are included."
+              "text": "Locate the existing distance sensor declaration and updateDistance() helper. Keep Driver Station Disabled. If the shared starter is not ready, the mentor may use the existing DistancePractice fallback."
             }
           ]
         },
@@ -7423,7 +7710,7 @@ window.CURRICULUM = {
           "title": "Recognize the reading",
           "text": "Locate the existing line in updateDistance(). **Illustration only — do not add the following code to your project.**",
           "code": {
-            "file": "DistancePractice · existing updateDistance() excerpt",
+            "file": "Training program · existing updateDistance() excerpt",
             "copy": false,
             "text": "distanceM = distanceSensor.getRange(Unit.kMillimeters) / 1000.0;",
             "parts": [
@@ -7457,8 +7744,8 @@ window.CURRICULUM = {
           "https://github.com/REVrobotics/2m-Distance-Sensor/tree/v2026.0.0"
         ],
         [
-          "DistancePractice example",
-          "https://github.com/geeflat/vibots-academy/blob/main/examples/stage2/DistancePractice/Robot.java"
+          "Shared training starter (draft source)",
+          "https://github.com/geeflat/vibots-academy/blob/main/examples/training/Robot.java"
         ]
       ]
     },
@@ -7497,7 +7784,7 @@ window.CURRICULUM = {
           "caption": "Actual stationary REV 2m Distance Sensor and flat test target positioned at a known distance.",
           "steps": [
             {
-              "text": "Build and deploy the complete DistancePractice example while Driver Station is Disabled (do not press Enable)."
+              "text": "Build and deploy the complete training program example while Driver Station is Disabled (do not press Enable)."
             },
             {
               "text": "Open the read-only Training widgets Distance_m, DistanceValid and ObjectNear."
@@ -7559,9 +7846,9 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Read the decision",
-          "text": "A [[threshold]] is a value at which behavior changes. A false ObjectNear does not prove there is clear space. If the sensor reading is invalid, the condition is also false. Do not connect this diagnostic flag directly to motor movement.\n\nLook at the existing ObjectNear decision inside robotPeriodic() in DistancePractice. **Illustration only — do not add the following code to your project.**",
+          "text": "A [[threshold]] is a value at which behavior changes. A false ObjectNear does not prove there is clear space. If the sensor reading is invalid, the condition is also false. Do not connect this diagnostic flag directly to motor movement.\n\nLook at the existing ObjectNear decision inside robotPeriodic() in training program. **Illustration only — do not add the following code to your project.**",
           "code": {
-            "file": "DistancePractice · existing robotPeriodic() excerpt",
+            "file": "training program · existing robotPeriodic() excerpt",
             "copy": false,
             "text": "boolean objectNear = distanceValid && distanceM <= NEAR_DISTANCE_M;\nnearPub.set(objectNear);",
             "parts": [
@@ -7604,8 +7891,8 @@ window.CURRICULUM = {
       ],
       "refs": [
         [
-          "DistancePractice example",
-          "https://github.com/geeflat/vibots-academy/blob/main/examples/stage2/DistancePractice/Robot.java"
+          "training program example",
+          "https://github.com/geeflat/vibots-academy/blob/main/examples/training/Robot.java"
         ]
       ]
     },
@@ -7641,13 +7928,13 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Open a feedback example",
-          "text": "Use a mentor-prepared EncoderPractice project, or create a separate Java Timed Robot project and select the approved Phoenix 6 26.x vendor library. The [EncoderPractice Robot.java](https://github.com/geeflat/vibots-academy/blob/main/examples/stage2/EncoderPractice/Robot.java) is the complete read-only example. Replace only the new practice project's `src/main/java/frc/robot/Robot.java` with the supplied file's contents. Use the verified motor ID, CAN bus and feedback source/ratios. Do not overwrite competition code. Keep Driver Station Disabled."
+          "text": "Open your personal training program using the mentor-approved pointer board configuration. The Talon FX-equipped motors on our training rigs use integrated rotor position sensors; there is no separate encoder cable for this feedback. Other hardware may use external sensors. The mentor verifies the selected CAN ID, bus, feedback source and ratio. Keep Driver Station Disabled. If the shared project is not ready, the mentor may use the existing EncoderPractice fallback."
         },
         {
           "title": "Identify the position reading",
           "text": "Find these existing lines in robotPeriodic(). **Illustration only — do not add the following code to your project.**",
           "code": {
-            "file": "EncoderPractice · existing robotPeriodic() excerpt",
+            "file": "Training program · existing robotPeriodic() excerpt",
             "copy": false,
             "text": "StatusSignal<Angle> positionSignal = motor.getPosition();\ndouble positionRot = positionSignal.getValueAsDouble();",
             "parts": [
@@ -7694,8 +7981,8 @@ window.CURRICULUM = {
           "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/core/CoreTalonFX.html"
         ],
         [
-          "EncoderPractice example",
-          "https://github.com/geeflat/vibots-academy/blob/main/examples/stage2/EncoderPractice/Robot.java"
+          "Shared training starter (draft source)",
+          "https://github.com/geeflat/vibots-academy/blob/main/examples/training/Robot.java"
         ]
       ]
     },
@@ -7729,9 +8016,9 @@ window.CURRICULUM = {
       "sections": [
         {
           "title": "Locate the velocity reading",
-          "text": "In EncoderPractice, find this existing code. **Illustration only — do not add the following code to your project.**",
+          "text": "In training program, find this existing code. **Illustration only — do not add the following code to your project.**",
           "code": {
-            "file": "EncoderPractice · existing robotPeriodic() excerpt",
+            "file": "training program · existing robotPeriodic() excerpt",
             "copy": false,
             "text": "StatusSignal<AngularVelocity> velocitySignal = motor.getVelocity();\ndouble velocityRps = velocitySignal.getValueAsDouble();",
             "parts": [
