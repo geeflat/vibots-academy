@@ -1,5 +1,7 @@
 # Shared TimedRobot training project — draft source, not a released template
 
+**Standalone candidate:** [project/](project/) contains the complete 2026 GradleRIO project scaffold, student-facing Robot.java, mentor helpers, vendor dependencies, simulation practice, and a validation checklist. It replaces this older draft only after successful mentor testing; existing Academy excerpts still refer to the original source below.
+
 This source consolidates the three earlier read-only examples (retained in examples/stage2). Students first build their own tank program, then use a personal repository created from the mentor's dedicated training template. Do not give students write access to the master or require merges back into it.
 
 ## Mentor release checklist
