@@ -258,5 +258,19 @@
     "pending": true,
     "profile": "roborio-2026",
     "note": "Elastic showing the measured distance and validity indicator from the approved distance sensor. Mentor photo/screenshot required."
+  },
+  {
+    "path": "lessons/EI/EI-01-01.png",
+    "original": null,
+    "pending": true,
+    "profile": "roborio-2026",
+    "note": "Actual de-energized training board with main components identified."
+  },
+  {
+    "path": "lessons/EI/EI-04-01.png",
+    "original": null,
+    "pending": true,
+    "profile": "roborio-2026",
+    "note": "Actual Phoenix Tuner X device list for the approved 2026 rig."
   }
 ]

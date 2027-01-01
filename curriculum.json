@@ -145,6 +145,23 @@
         "td-normalize",
         "td-scale",
         "td-methods"
+      ],
+      "recommendedNext": "ei"
+    },
+    {
+      "id": "ei",
+      "requires": [
+        "mm"
+      ],
+      "recommendedNext": "bd",
+      "title": "Electrical integration",
+      "goal": "Recognize wiring, connect approved hardware safely and identify/configure a device.",
+      "lessons": [
+        "ei-hardware",
+        "ei-power",
+        "ei-can",
+        "ei-device",
+        "ei-verify"
       ]
     },
     {
@@ -153,14 +170,11 @@
         "mc"
       ],
       "title": "See what your robot is doing",
-      "goal": "Send live feedback to a dashboard.",
+      "goal": "Read and interpret live robot feedback in Elastic.",
       "lessons": [
         "bd-open",
         "bd-boolean",
-        "bd-number",
-        "bd-labels",
-        "bd-update",
-        "bd-topics"
+        "bd-number"
       ],
       "recommendedNext": "rs"
     },
@@ -170,7 +184,7 @@
         "oc"
       ],
       "title": "Automate motor movement",
-      "goal": "Use timing and code to create repeatable movement.",
+      "goal": "Optional deeper practice: use timers, loops and persistent state to automate movement without command-based helpers.",
       "lessons": [
         "am-sequence",
         "am-for",
@@ -189,32 +203,31 @@
       "id": "rs",
       "requires": [
         "bd",
-        "oc"
+        "oc",
+        "ei"
       ],
       "title": "Respond to sensors",
-      "goal": "Read a distance sensor, display feedback, and safely limit a motor request.",
+      "goal": "Read sensor values, recognize invalid readings and make a simple diagnostic decision.",
       "lessons": [
         "rs-distance",
         "rs-display",
-        "rs-valid",
-        "rs-threshold",
-        "rs-slow",
-        "rs-hysteresis",
-        "rs-motor"
+        "rs-valid"
       ],
-      "recommendedNext": "rd"
+      "recommendedNext": "ef"
     },
     {
-      "id": "rd",
+      "id": "ef",
       "requires": [
-        "rs",
-        "td"
+        "bd",
+        "oc",
+        "ei"
       ],
-      "title": "Use distance feedback while driving",
-      "goal": "Apply the distance-based forward limit to the tank drive while preserving a deliberate reverse escape.",
+      "title": "Encoder feedback",
+      "goal": "Read position and velocity and understand configured units before closed-loop control.",
       "lessons": [
-        "rd-limit",
-        "rd-reverse"
+        "ef-position",
+        "ef-velocity",
+        "ef-gearing"
       ]
     }
   ],
@@ -481,25 +494,25 @@
       "name": "Topic",
       "definition": "A named NetworkTables data channel with an associated data type.",
       "lesson": "bd-boolean",
-      "section": "Create a place for the value"
+      "section": "Where the value comes from"
     },
     "publisher": {
       "name": "Publisher",
       "definition": "Code that sends values to a NetworkTables topic.",
       "lesson": "bd-boolean",
-      "section": "Create a place for the value"
+      "section": "Where the value comes from"
     },
     "networktables": {
       "name": "NetworkTables",
       "definition": "A network protocol and library for sharing named typed data between robot software and other devices.",
-      "lesson": "bd-topics",
-      "section": "Understand how the values travel"
+      "lesson": "bd-boolean",
+      "section": "Where the value comes from"
     },
     "subscriber": {
       "name": "Subscriber",
       "definition": "A program or object receiving values published to a NetworkTables topic.",
-      "lesson": "bd-topics",
-      "section": "Understand how the values travel"
+      "lesson": "bd-boolean",
+      "section": "Where the value comes from"
     },
     "measurement": {
       "name": "Measurement",
@@ -510,20 +523,14 @@
     "stale": {
       "name": "Stale reading",
       "definition": "An old measurement that may no longer represent the current situation.",
-      "lesson": "rs-valid",
-      "section": "Distinguish three checks"
+      "lesson": "rs-display",
+      "section": "Decide whether the reading is usable"
     },
     "threshold": {
       "name": "Threshold",
       "definition": "A value used to decide when behavior should change.",
-      "lesson": "rs-threshold",
-      "section": "Decide what is allowed"
-    },
-    "hysteresis": {
-      "name": "Hysteresis",
-      "definition": "Using distinct transition thresholds so small fluctuations do not repeatedly switch state.",
-      "lesson": "rs-hysteresis",
-      "section": "Choose two thresholds"
+      "lesson": "rs-valid",
+      "section": "Read the decision"
     },
     "field": {
       "name": "Field",
@@ -549,5 +556,16 @@
       "lesson": "oc-return",
       "section": "Verify the refactoring"
     }
-  }
+  },
+  "archivedLessonIds": [
+    "bd-labels",
+    "bd-update",
+    "bd-topics",
+    "rs-threshold",
+    "rs-slow",
+    "rs-hysteresis",
+    "rs-motor",
+    "rd-reverse",
+    "rd-limit"
+  ]
 }

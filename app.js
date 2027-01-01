@@ -3,9 +3,9 @@ const {team,objectives,lessons,terms,gitReminders}=window.CURRICULUM;
 const lookup=Object.fromEntries(lessons.map(l=>[l.id,l]));
 const all=objectives.flatMap(o=>o.lessons);
 const main=document.getElementById('main'),side=document.getElementById('sidebar'),context=document.getElementById('context');
-const key='vibots-academy-progress-v0.1';let completed=new Set(),storageOK=true;
-try{const old=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(old))completed=new Set(old.filter(id=>lookup[id]));}catch{storageOK=false;}
-function save(){try{localStorage.setItem(key,JSON.stringify([...completed]));}catch{storageOK=false;}}
+const key='vibots-academy-progress-v0.1';let completed=new Set(),archivedCompleted=new Set(),storageOK=true;
+try{const old=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(old)){completed=new Set(old.filter(id=>lookup[id]));archivedCompleted=new Set(old.filter(id=>!lookup[id]&&(window.CURRICULUM.archivedLessonIds||[]).includes(id)));}}catch{storageOK=false;}
+function save(){try{localStorage.setItem(key,JSON.stringify([...completed,...archivedCompleted]));}catch{storageOK=false;}}
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function rich(x){
   const source=String(x??''), token=/\[\[(\w+)\]\]|\x60([^\x60\n]+)\x60|\*\*([^*\n]+)\*\*|\[([^\]\n]+)\]\((https?:\/\/[^)\s]+|#[\w-]+)\)/g;
@@ -167,7 +167,7 @@ const logo=new Image();logo.onload=()=>{logo.alt='Vi-Bots Team 5167 logo';const 
 const resetButton=document.getElementById('mentor-reset');
 if(resetButton)resetButton.onclick=()=>{
   if(!window.confirm('Reset all Academy lesson progress saved in this browser? This cannot be undone. Your robot code and Git repositories will not be changed.'))return;
-  completed.clear();lastLesson=null;
+  completed.clear();archivedCompleted.clear();lastLesson=null;
   try{localStorage.removeItem(key);localStorage.removeItem(resumeKey);storageOK=true;}
   catch{storageOK=false;window.alert('Progress was reset for this session, but browser storage could not be cleared. It may reappear on reload.');}
   returnTo=null;

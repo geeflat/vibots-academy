@@ -103,3 +103,7 @@ Use two complementary lesson patterns:
 
 - **Build → Explain → Experiment:** introduce a small new concept by adding it to familiar working code.
 - **Observe → Deconstruct → Experiment:** for a more complex combination of familiar concepts or vendor/API boilerplate, provide the complete working example with precise placement and required safety checks, observe the approved behavior, explain the functional sections, then offer goal-oriented changes. Intermediate or illustrative examples must not be deployed. Do not expect students to independently reinvent library configuration or established robot code. Give students agency to modify behavior with meaningful, mentor-approved experiments; preserve all safety and validity guards.
+
+### First-year core and archived subjects
+
+Curriculum > subjects > lessons. First-year subjects emphasize reading, adapting and safely testing templates. Preserve detailed or deferred lessons in archive/<subject>/XX-<original-filename>.md, retaining the source ID, front matter and original text, with the archived curriculum metadata for restoration. Archives are not included in the lesson compiler or student navigation. Retain original assets and record original paths; do not link archived IDs as prerequisites of active lessons. Use the same ID when restoring an archived lesson to the appropriate active subject if feasible. Archived progress IDs are retained in browser storage but excluded from active progress.

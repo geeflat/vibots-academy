@@ -146,6 +146,23 @@ window.CURRICULUM = {
         "td-normalize",
         "td-scale",
         "td-methods"
+      ],
+      "recommendedNext": "ei"
+    },
+    {
+      "id": "ei",
+      "requires": [
+        "mm"
+      ],
+      "recommendedNext": "bd",
+      "title": "Electrical integration",
+      "goal": "Recognize wiring, connect approved hardware safely and identify/configure a device.",
+      "lessons": [
+        "ei-hardware",
+        "ei-power",
+        "ei-can",
+        "ei-device",
+        "ei-verify"
       ]
     },
     {
@@ -154,14 +171,11 @@ window.CURRICULUM = {
         "mc"
       ],
       "title": "See what your robot is doing",
-      "goal": "Send live feedback to a dashboard.",
+      "goal": "Read and interpret live robot feedback in Elastic.",
       "lessons": [
         "bd-open",
         "bd-boolean",
-        "bd-number",
-        "bd-labels",
-        "bd-update",
-        "bd-topics"
+        "bd-number"
       ],
       "recommendedNext": "rs"
     },
@@ -171,7 +185,7 @@ window.CURRICULUM = {
         "oc"
       ],
       "title": "Automate motor movement",
-      "goal": "Use timing and code to create repeatable movement.",
+      "goal": "Optional deeper practice: use timers, loops and persistent state to automate movement without command-based helpers.",
       "lessons": [
         "am-sequence",
         "am-for",
@@ -190,32 +204,31 @@ window.CURRICULUM = {
       "id": "rs",
       "requires": [
         "bd",
-        "oc"
+        "oc",
+        "ei"
       ],
       "title": "Respond to sensors",
-      "goal": "Read a distance sensor, display feedback, and safely limit a motor request.",
+      "goal": "Read sensor values, recognize invalid readings and make a simple diagnostic decision.",
       "lessons": [
         "rs-distance",
         "rs-display",
-        "rs-valid",
-        "rs-threshold",
-        "rs-slow",
-        "rs-hysteresis",
-        "rs-motor"
+        "rs-valid"
       ],
-      "recommendedNext": "rd"
+      "recommendedNext": "ef"
     },
     {
-      "id": "rd",
+      "id": "ef",
       "requires": [
-        "rs",
-        "td"
+        "bd",
+        "oc",
+        "ei"
       ],
-      "title": "Use distance feedback while driving",
-      "goal": "Apply the distance-based forward limit to the tank drive while preserving a deliberate reverse escape.",
+      "title": "Encoder feedback",
+      "goal": "Read position and velocity and understand configured units before closed-loop control.",
       "lessons": [
-        "rd-limit",
-        "rd-reverse"
+        "ef-position",
+        "ef-velocity",
+        "ef-gearing"
       ]
     }
   ],
@@ -482,25 +495,25 @@ window.CURRICULUM = {
       "name": "Topic",
       "definition": "A named NetworkTables data channel with an associated data type.",
       "lesson": "bd-boolean",
-      "section": "Create a place for the value"
+      "section": "Where the value comes from"
     },
     "publisher": {
       "name": "Publisher",
       "definition": "Code that sends values to a NetworkTables topic.",
       "lesson": "bd-boolean",
-      "section": "Create a place for the value"
+      "section": "Where the value comes from"
     },
     "networktables": {
       "name": "NetworkTables",
       "definition": "A network protocol and library for sharing named typed data between robot software and other devices.",
-      "lesson": "bd-topics",
-      "section": "Understand how the values travel"
+      "lesson": "bd-boolean",
+      "section": "Where the value comes from"
     },
     "subscriber": {
       "name": "Subscriber",
       "definition": "A program or object receiving values published to a NetworkTables topic.",
-      "lesson": "bd-topics",
-      "section": "Understand how the values travel"
+      "lesson": "bd-boolean",
+      "section": "Where the value comes from"
     },
     "measurement": {
       "name": "Measurement",
@@ -511,20 +524,14 @@ window.CURRICULUM = {
     "stale": {
       "name": "Stale reading",
       "definition": "An old measurement that may no longer represent the current situation.",
-      "lesson": "rs-valid",
-      "section": "Distinguish three checks"
+      "lesson": "rs-display",
+      "section": "Decide whether the reading is usable"
     },
     "threshold": {
       "name": "Threshold",
       "definition": "A value used to decide when behavior should change.",
-      "lesson": "rs-threshold",
-      "section": "Decide what is allowed"
-    },
-    "hysteresis": {
-      "name": "Hysteresis",
-      "definition": "Using distinct transition thresholds so small fluctuations do not repeatedly switch state.",
-      "lesson": "rs-hysteresis",
-      "section": "Choose two thresholds"
+      "lesson": "rs-valid",
+      "section": "Read the decision"
     },
     "field": {
       "name": "Field",
@@ -551,6 +558,17 @@ window.CURRICULUM = {
       "section": "Verify the refactoring"
     }
   },
+  "archivedLessonIds": [
+    "bd-labels",
+    "bd-update",
+    "bd-topics",
+    "rs-threshold",
+    "rs-slow",
+    "rs-hysteresis",
+    "rs-motor",
+    "rd-reverse",
+    "rd-limit"
+  ],
   "lessons": [
     {
       "id": "gs-tools",
@@ -5537,102 +5555,422 @@ window.CURRICULUM = {
       ]
     },
     {
+      "id": "ei-hardware",
+      "label": "EI-01",
+      "objective": "ei",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "Legacy roboRIO electrical hardware"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; actual toolchain/bench validation pending"
+      },
+      "title": "Identify the robot electrical system",
+      "learn": "Recognize the hardware that supplies power and moves information.",
+      "why": "Before connecting a new motor or sensor, we need to know which device it connects to.",
+      "tools": [
+        "Mentor-approved de-energized electrical practice board",
+        "Team wiring diagram and assigned tools",
+        "Mentor supervision"
+      ],
+      "recall": [
+        "mm-hardware",
+        "mm-init"
+      ],
+      "sections": [
+        {
+          "title": "Trace power and communication",
+          "text": "On the disconnected practice board, use the team wiring diagram to identify each component.\n\n- Battery and main breaker: supply and disconnect robot power.\n- Power distribution board: distributes protected branch power.\n- roboRIO: runs robot code and communicates with devices.\n- Radio: communicates with Driver Station over the approved network.\n- Motor controller: receives a request and drives a motor.\n- Sensors: supply measurements to the controller or roboRIO.\n\nA power connection supplies electrical energy. CAN, I2C, Ethernet and other signal connections carry information. Some devices require both.",
+          "image": "lessons/EI/EI-01-01.png",
+          "caption": "Actual de-energized training board showing the battery connection, breaker, power distribution, robot controller, motor controller and communication wiring."
+        },
+        {
+          "title": "Identify the path for one motor",
+          "text": "Do not disconnect or attach wiring on a powered robot. Driver Station Disable is not electrical isolation.",
+          "steps": [
+            {
+              "text": "With the battery physically disconnected and the mentor confirming the board is de-energized, point to the motor controller and its power branch."
+            },
+            {
+              "text": "Follow its communication connection on the diagram."
+            },
+            {
+              "text": "Identify the hardware model so you can select the right library and device identifier."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can identify the main electrical components.",
+        "I can distinguish a power connection from a communication connection."
+      ],
+      "refs": [
+        [
+          "2026 control system hardware",
+          "https://docs.wpilib.org/en/2026/docs/controls-overviews/control-system-hardware.html"
+        ],
+        [
+          "2026 wiring guide",
+          "https://docs.wpilib.org/en/2026/docs/zero-to-robot/step-1/intro-to-frc-robot-wiring.html"
+        ]
+      ]
+    },
+    {
+      "id": "ei-power",
+      "label": "EI-02",
+      "objective": "ei",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "Legacy roboRIO electrical hardware",
+          "Applicable FRC rules and team wiring standards"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; actual toolchain/bench validation pending"
+      },
+      "title": "Inspect and connect an approved power branch",
+      "learn": "Recognize polarity, protection, correct terminals, secure wiring and safe inspection.",
+      "why": "A correctly programmed device will not work if it is wired incorrectly.",
+      "tools": [
+        "Mentor-approved de-energized electrical practice board",
+        "Team wiring diagram and assigned tools",
+        "Mentor supervision"
+      ],
+      "recall": [
+        "ei-hardware"
+      ],
+      "sections": [
+        {
+          "title": "Inspect the practice branch",
+          "text": "The mentor chooses a device and supplies the approved wiring diagram, suitable wire, connector and branch protection for that device and the applicable rules. Do not choose wire gauge or breaker size by guessing.",
+          "steps": [
+            {
+              "text": "Turn the main breaker off, disconnect the battery and ask the mentor to verify the board is de-energized before touching wiring."
+            },
+            {
+              "text": "Identify the positive and negative terminals by their markings and the approved diagram, not color alone."
+            },
+            {
+              "text": "Identify the correct protected power-distribution branch and device power terminals."
+            }
+          ]
+        },
+        {
+          "title": "Make a supervised connection",
+          "text": "No live wiring or testing with exposed conductors. If any component, cable or connector is damaged, stop and ask the mentor.",
+          "steps": [
+            {
+              "text": "With the board de-energized, practice preparing and terminating the supplied wire using the mentor-approved connector and tool. Have the mentor demonstrate and inspect the connection before you repeat it."
+            },
+            {
+              "text": "Check conductor security, insulation, polarity, strain relief and clearance from moving parts and sharp edges."
+            },
+            {
+              "text": "Ask a second person or mentor to check the complete branch against the official diagram. Do not energize the board until the mentor approves it."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can identify polarity and the protected branch on the diagram.",
+        "I completed or observed a de-energized practice connection with mentor inspection."
+      ],
+      "refs": [
+        [
+          "WPILib 2026 robot wiring",
+          "https://docs.wpilib.org/en/2026/docs/zero-to-robot/step-1/intro-to-frc-robot-wiring.html"
+        ]
+      ]
+    },
+    {
+      "id": "ei-can",
+      "label": "EI-03",
+      "objective": "ei",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "Legacy roboRIO CAN and I2C"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; actual toolchain/bench validation pending"
+      },
+      "title": "Recognize CAN wiring and sensor ports",
+      "learn": "Identify CAN bus topology, termination and non-CAN sensor connections.",
+      "why": "The program must communicate with the intended device, not merely power it.",
+      "tools": [
+        "Mentor-approved de-energized electrical practice board",
+        "Team wiring diagram and assigned tools",
+        "Mentor supervision"
+      ],
+      "recall": [
+        "ei-power",
+        "mm-init"
+      ],
+      "sections": [
+        {
+          "title": "Find the CAN bus",
+          "text": "CAN carries messages between connected devices. On the legacy training board, follow the two-wire chain using the official wiring diagram. CAN High and CAN Low must match device labels; yellow and green are common colors. A conventional FRC CAN bus has termination at both ends. Verify the actual termination on the drawing with the mentor."
+        },
+        {
+          "title": "Practice an approved connection",
+          "steps": [
+            {
+              "text": "With the battery disconnected and board verified de-energized, identify the mentor-designated CAN connectors and wire pair."
+            },
+            {
+              "text": "Connect or inspect the supplied practice CAN link according to the assigned wiring diagram. Preserve the existing topology and termination; do not rearrange the live competition robot."
+            },
+            {
+              "text": "Have the mentor inspect the link before any power is connected."
+            }
+          ]
+        },
+        {
+          "title": "Recognize a different sensor connection",
+          "text": "The REV 2m sensor uses an I2C port on the legacy roboRIO, not a motor-style CAN ID. Digital inputs and analog inputs are other kinds of connections. Match the device documentation and approved port; never assume similar-looking plugs are compatible."
+        }
+      ],
+      "completion": [
+        "I can identify CAN High/Low and the ends of the assigned bus.",
+        "I can explain why I2C sensors do not use motor-controller CAN IDs."
+      ],
+      "refs": [
+        [
+          "WPILib 2026 CAN wiring basics",
+          "https://docs.wpilib.org/en/2026/docs/hardware/hardware-basics/can-wiring-basics.html"
+        ],
+        [
+          "WPILib 2026 control system hardware",
+          "https://docs.wpilib.org/en/2026/docs/controls-overviews/control-system-hardware.html"
+        ]
+      ]
+    },
+    {
+      "id": "ei-device",
+      "label": "EI-04",
+      "objective": "ei",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "Phoenix 6 26.x",
+          "Phoenix Tuner X",
+          "Legacy roboRIO 2026"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; actual toolchain/bench validation pending"
+      },
+      "title": "Identify and manage devices in Phoenix Tuner X",
+      "learn": "Find a device, match its physical identity, and verify its assigned ID, bus and firmware.",
+      "why": "A correctly wired CAN device still needs the correct identifier and compatible software.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 Driver Station",
+        "Elastic",
+        "Mentor-approved training equipment",
+        "Phoenix Tuner X",
+        "Mentor-approved CAN device map"
+      ],
+      "recall": [
+        "ei-can",
+        "mm-init"
+      ],
+      "sections": [
+        {
+          "title": "Find a device",
+          "image": "lessons/EI/EI-04-01.png",
+          "caption": "Phoenix Tuner X device list on the approved 2026 training rig.",
+          "steps": [
+            {
+              "text": "After mentor inspection and approval, the mentor powers the secured practice board. Keep Driver Station Disabled; no motor outputs."
+            },
+            {
+              "text": "Open Phoenix Tuner X and connect to the approved training robot using the mentor's project/connection settings."
+            },
+            {
+              "text": "In the device list, locate the controller. Open device details and match the model, assigned CAN ID, bus, name and firmware version in the team device map."
+            },
+            {
+              "text": "Use the Identify/Blink feature if approved to match the on-screen device with the physical hardware. Observe from a safe distance."
+            }
+          ]
+        },
+        {
+          "title": "Record and configure only the assigned device",
+          "text": "Use Tuner for identification and configuration, not motor actuation in this lesson. Motor current limits and inversion must match the team-approved configuration.\n\nThe CAN ID and bus in Java must identify the physical device. The name in Tuner helps humans recognize it; the Java variable name is separate.",
+          "steps": [
+            {
+              "text": "Ask the mentor to provide an unused ID and confirm the bus, device model and verified firmware/library combination."
+            },
+            {
+              "text": "On the dedicated practice device only, with mentor approval and Driver Station Disabled, use the device's ID setting to assign the agreed ID. If configuration is already correct, record it instead. Never assign random IDs."
+            },
+            {
+              "text": "Check the device list again. If Tuner reports duplicate IDs, unexpected firmware or faults, stop and ask your mentor. Firmware updates and factory resets require mentor authorization; do not install a different season's firmware."
+            },
+            {
+              "text": "Record the approved ID, bus, firmware and device name in the project notes."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can match one physical CAN device to Tuner X.",
+        "I recorded the verified ID, bus and firmware and understand which value belongs in Java."
+      ],
+      "refs": [
+        [
+          "Phoenix Tuner X device list",
+          "https://v6.docs.ctr-electronics.com/en/stable/docs/tuner/device-list.html"
+        ],
+        [
+          "Device details and identification",
+          "https://v6.docs.ctr-electronics.com/en/stable/docs/tuner/device-details-page.html"
+        ]
+      ]
+    },
+    {
+      "id": "ei-verify",
+      "label": "EI-05",
+      "objective": "ei",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "Phoenix 6 26.x",
+          "WPILib 2026",
+          "Phoenix Tuner X"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; actual toolchain/bench validation pending"
+      },
+      "title": "Verify a wired device in robot code",
+      "learn": "Connect the verified hardware identity to the correct library and existing program.",
+      "why": "A device appearing in Tuner does not yet prove that our program can communicate with it.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 Driver Station",
+        "Elastic",
+        "Mentor-approved training equipment",
+        "Phoenix Tuner X"
+      ],
+      "recall": [
+        "ei-device",
+        "mm-init",
+        "mm-deploy"
+      ],
+      "sections": [
+        {
+          "title": "Compare hardware and code",
+          "text": "Open the known working motor practice project. Locate the TalonFX initialization statement and its configured CAN ID. Compare it with the mentor's device map. If the robot has multiple CAN buses, use the mentor-approved bus selection and the correct library configuration; do not assume a default bus works everywhere."
+        },
+        {
+          "title": "Verify without unnecessary motion",
+          "steps": [
+            {
+              "text": "Confirm that the project uses the approved 2026 WPILib and Phoenix 6 versions."
+            },
+            {
+              "text": "Ask your mentor to inspect the wiring, CAN identity and program before deployment. Keep Driver Station Disabled."
+            },
+            {
+              "text": "Build and deploy the verified project while Disabled. Check robot code status and the console for communication errors."
+            },
+            {
+              "text": "Check the device in Tuner X. If a motion test is needed, use the already approved MM/MC procedure on the secured unloaded rig with mentor supervision. Do not enable simply to fix a communication fault."
+            },
+            {
+              "text": "If a device is missing, check the recorded ID, bus, firmware and power status with your mentor. Disable and disconnect power before inspecting physical wiring."
+            },
+            {
+              "text": "Leave the robot Disabled. Commit the working device map and project changes if applicable."
+            }
+          ]
+        }
+      ],
+      "completion": [
+        "I can match the verified hardware to its Java initialization.",
+        "I can distinguish a communication/configuration problem from an ordinary code build error."
+      ],
+      "refs": [
+        [
+          "Phoenix Tuner X device list",
+          "https://v6.docs.ctr-electronics.com/en/stable/docs/tuner/device-list.html"
+        ],
+        [
+          "WPILib 2026 wiring guide",
+          "https://docs.wpilib.org/en/2026/docs/zero-to-robot/step-1/intro-to-frc-robot-wiring.html"
+        ]
+      ]
+    },
+    {
       "id": "bd-open",
       "label": "BD-01",
       "objective": "bd",
       "maintenance": {
         "profile": "roborio-2026",
         "dependencies": [
-          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
-          "Elastic (2026 WPILib tool)",
-          "2026 Driver Station"
+          "WPILib 2026",
+          "Elastic",
+          "NT4"
         ],
         "reviewed": "2026-12-31",
-        "status": "draft; bench-validation-pending"
+        "status": "draft; actual toolchain/bench validation pending"
       },
-      "gitReminder": [
-        "before",
-        "after"
-      ],
       "title": "Open Elastic and connect to the robot",
-      "learn": "Distinguish the dashboard, Driver Station and console.",
-      "why": "The robot can tell us what it thinks is happening. Instead of guessing whether a button or sensor works, we can display that information live.",
+      "learn": "Recognize Driver Station, console and dashboard; open a read-only training display.",
+      "why": "We need to see what the robot is doing before adjusting code or tuning a mechanism.",
       "tools": [
         "WPILib VS Code (2026)",
-        "2026 FRC Driver Station",
-        "Xbox-compatible controller",
-        "Elastic"
+        "2026 Driver Station",
+        "Elastic",
+        "Mentor-approved training equipment"
       ],
       "recall": [
-        "gs-tools",
         "mm-connect",
         "mm-deploy"
       ],
       "sections": [
         {
-          "title": "Recognize the three different displays",
-          "text": "- Driver Station: connects to the robot, selects modes and enables/disables it.\n- Console/log: messages and errors over time.\n- Elastic: customizable display of values sent by the robot.\n\nElastic is for observing data and setup in these lessons, not a replacement for Driver Station or a competition control board."
+          "title": "Recognize the three displays",
+          "text": "- Driver Station connects, selects modes and enables or disables the robot.\n- The robot console shows messages and errors.\n- Elastic shows named values that the robot sends: switches, sensor readings, positions and other information."
         },
         {
-          "title": "Open the dashboard",
-          "text": "The [official connection guide](https://frc-elastic.gitbook.io/docs/getting-started/connecting-to-your-robot) shows the settings for this version. An empty display is normal until we publish our own data.",
+          "title": "Prepare the dashboard example",
+          "text": "Use a mentor-prepared DashboardPractice project, or create a separate Java Timed Robot project using WPILib 2026. The supplied [DashboardPractice Robot.java](https://github.com/geeflat/vibots-academy/blob/main/examples/stage2/DashboardPractice/Robot.java) is a complete read-only example for the new project's standard frc.robot package. Copy the supplied file's contents into the new practice project's `src/main/java/frc/robot/Robot.java`; do not replace competition code. Verify the controller USB slot as in MC-01. The example has no motor-output commands.",
           "image": "lessons/BD/BD-01-01.png",
           "caption": "Team training network: connected Elastic settings and connection status.",
           "steps": [
             {
-              "text": "Keep the training robot Disabled in Driver Station (do not press Enable). Connect as in [Connect to the training robot](#mm-connect)."
+              "text": "Keep Driver Station Disabled (do not press Enable)."
             },
             {
-              "text": "In VS Code, open the WPILib command palette using the logo at the top right (or Ctrl+Shift+P and search WPILib)."
+              "text": "Save, build and deploy only the approved practice project, while Disabled."
             },
             {
-              "text": "Choose Start Tool, then Elastic."
+              "text": "In VS Code, use the WPILib command palette (WPILib logo or Ctrl+Shift+P) and choose Start Tool, then Elastic."
             },
             {
-              "text": "Open Elastic settings and choose the approved robot connection option for team 5167. Ask a mentor if the training network uses a different address."
-            },
-            {
-              "text": "Confirm Elastic reports a connection and Driver Station still shows Disabled."
+              "text": "Use the mentor-approved team 5167 robot connection settings. Confirm Elastic is connected and Driver Station remains Disabled."
             }
           ]
         },
         {
-          "title": "Create a separate dashboard practice project",
-          "steps": [
-            {
-              "text": "Create a Java Timed Robot project named DashboardPractice using the assigned legacy WPILib version."
-            },
-            {
-              "text": "Set up a local Git repository for DashboardPractice using [Initialize Git](#gs-git-init). Make an [initial commit](#gs-first-commit). This keeps your dashboard practice separate from your motor project."
-            },
-            {
-              "text": "Reuse the controller import, declaration and initialization from [Create a controller object](#mc-controller) in DashboardPractice."
-            },
-            {
-              "text": "Do not add motor calls to this project; this branch will first display values with the robot disabled."
-            }
-          ]
+          "title": "Open the training layout",
+          "text": "Open the mentor's read-only layout, or use Add Widget to browse the Training group. Add ControllerConnected, AHeld and RequestedOutput if the widgets are not already present. Do not add inputs or change a robot setting. Save the layout if desired."
         }
       ],
-      "errors": [
-        [
-          "Elastic is disconnected",
-          "Check the approved network and connection settings. The dashboard must connect to the actual robot NetworkTables server. Do not enable just to make widgets appear."
-        ]
-      ],
       "completion": [
-        "I can distinguish the dashboard from Driver Station.",
-        "I opened Elastic and verified its connection to the training robot.",
-        "I created DashboardPractice with its own Git repository and controller setup."
+        "I can identify the dashboard versus Driver Station and console.",
+        "I connected Elastic to the approved robot and found the Training group."
       ],
       "refs": [
         [
-          "WPILib 2026: Elastic",
-          "https://docs.wpilib.org/en/2026/docs/software/dashboards/elastic.html"
-        ],
-        [
           "Elastic connection guide",
           "https://frc-elastic.gitbook.io/docs/getting-started/connecting-to-your-robot"
+        ],
+        [
+          "DashboardPractice example",
+          "https://github.com/geeflat/vibots-academy/blob/main/examples/stage2/DashboardPractice/Robot.java"
         ]
       ]
     },
@@ -5643,149 +5981,65 @@ window.CURRICULUM = {
       "maintenance": {
         "profile": "roborio-2026",
         "dependencies": [
-          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
-          "Elastic (2026 WPILib tool)",
-          "2026 Driver Station"
+          "WPILib 2026",
+          "Elastic",
+          "NT4"
         ],
         "reviewed": "2026-12-31",
-        "status": "draft; bench-validation-pending"
+        "status": "draft; actual toolchain/bench validation pending"
       },
-      "title": "Display whether a button is held",
-      "learn": "Publish a Boolean value and add a read-only widget.",
-      "why": "We already know how to use a button in our code. Now we can see the value the code is reading, even when the robot is disabled.",
+      "title": "Read a Boolean value in Elastic",
+      "learn": "Find a Boolean value and understand that the robot publishes it.",
+      "why": "We can verify a button or sensor without guessing whether the robot sees it.",
       "tools": [
         "WPILib VS Code (2026)",
-        "2026 FRC Driver Station",
-        "Xbox-compatible controller",
-        "Elastic"
+        "2026 Driver Station",
+        "Elastic",
+        "Mentor-approved training equipment"
       ],
       "recall": [
         "bd-open",
-        "mc-boolean",
-        "mc-controller",
-        "mm-declare",
-        "mm-output"
+        "mc-boolean"
       ],
       "sections": [
         {
-          "title": "Import the dashboard classes",
-          "text": "We will use NetworkTables rather than a season-specific dashboard API. Put these imports with the others.",
-          "code": {
-            "file": "Robot.java · imports",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 2
-              }
-            ],
-            "text": "import edu.wpi.first.networktables.NetworkTableInstance;\nimport edu.wpi.first.networktables.BooleanPublisher;"
-          }
-        },
-        {
-          "title": "Create a place for the value",
-          "text": "A [[topic]] is a named piece of data. A [[publisher]] sends values to it. Put this field in class Robot, outside the methods; it stays alive while the program runs. The topic path will be /Training/AHeld.",
-          "code": {
-            "file": "Robot.java · fields",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 5
-              }
-            ],
-            "text": "private BooleanPublisher aHeld =\n    NetworkTableInstance.getDefault()\n        .getTable(\"Training\")\n        .getBooleanTopic(\"AHeld\")\n        .publish();",
-            "parts": [
-              [
-                "BooleanPublisher",
-                "The class (object type) for a publisher that sends only Boolean values."
-              ],
-              [
-                "NetworkTableInstance.getDefault()",
-                "Selects the robot program’s usual NetworkTables connection."
-              ],
-              [
-                "getTable(\"Training\")",
-                "Groups our training values under one name."
-              ],
-              [
-                "getBooleanTopic(\"AHeld\")",
-                "Names this particular Boolean value."
-              ],
-              [
-                "publish()",
-                "Creates the publisher object."
-              ]
-            ]
-          }
-        },
-        {
-          "title": "Send the current button value",
-          "text": "The previous code chooses the NetworkTables instance, table and Boolean topic, then creates a publisher. Now we send the button state through that publisher to Elastic.\n\nAdd this to the existing empty `robotPeriodic()` method (create it once if absent). Unlike teleopPeriodic(), it runs while disabled too. This project has no motor calls.",
-          "code": {
-            "file": "Robot.java · inside robotPeriodic()",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 2
-              }
-            ],
-            "text": "aHeld.set(controller.isConnected()\n    && controller.getAButton());",
-            "parts": [
-              [
-                "aHeld.set(...)",
-                "Sends the latest Boolean result to the topic."
-              ],
-              [
-                "&&",
-                "The reading is false if the controller is disconnected."
-              ]
-            ]
-          }
-        },
-        {
-          "title": "Add the widget",
-          "text": "Use the [Elastic widget guide](https://frc-elastic.gitbook.io/docs/customizing-your-dashboard/adding-and-customizing-widgets) if you need help finding the widget.",
+          "title": "Observe a button",
           "image": "lessons/BD/BD-02-01.png",
-          "caption": "Read-only AHeld Boolean widget in Elastic on the mentor-approved training robot.",
+          "caption": "Read-only AHeld Boolean widget on the mentor-approved training robot.",
           "steps": [
             {
-              "text": "Keep the robot Disabled in Driver Station (do not press Enable). Build and deploy."
+              "text": "With Driver Station Disabled, watch ControllerConnected and AHeld in the read-only Training layout."
             },
             {
-              "text": "In Elastic choose Add Widget."
+              "text": "Press and release A on the connected controller. Observe AHeld change between true and false."
             },
             {
-              "text": "Expand Training or search for AHeld. Drag the Boolean display to the dashboard."
-            },
-            {
-              "text": "Press and release A. Watch the read-only indicator change."
-            },
-            {
-              "text": "Verify no motors move. Save your dashboard layout if desired."
+              "text": "Ask your mentor what a false ControllerConnected value would indicate. A disconnected controller is not the same as a released button."
             }
           ]
+        },
+        {
+          "title": "Where the value comes from",
+          "text": "[[networktables]] is how the robot and dashboard share named data. A [[topic]] has a name and a type; a [[publisher]] sends the value, and a [[subscriber]] receives it. The robot publishes AHeld; Elastic displays it. The widget does not control the robot.\n\nThe displayed value is the result of the Boolean expression. You do not need to create the publisher yourself to read its output.\n\nFind this existing line inside the supplied DashboardPractice program. **Illustration only — do not add the following code to your project.**",
+          "code": {
+            "file": "DashboardPractice · existing robotPeriodic() excerpt",
+            "copy": false,
+            "text": "aHeld.set(connected && controller.getAButton());"
+          }
+        },
+        {
+          "title": "Find a different value",
+          "text": "Look at an existing robot dashboard with a mentor. Identify another Boolean value and ask which device or condition produces it. Do not enable or change the robot to make the indicator change."
         }
       ],
-      "errors": [
-        [
-          "AHeld does not appear",
-          "Check connection, build/deploy, capitalization, topic path and whether robotPeriodic() is running."
-        ]
-      ],
       "completion": [
-        "I can explain what a publisher does.",
-        "I can see a Boolean value change in Elastic while disabled."
+        "I can find and interpret a Boolean widget.",
+        "I can explain that code on the robot supplies the dashboard value."
       ],
       "refs": [
         [
-          "WPILib 2026: publishing and subscribing",
+          "WPILib 2026 NetworkTables",
           "https://docs.wpilib.org/en/2026/docs/software/networktables/publish-and-subscribe.html"
-        ],
-        [
-          "Elastic widget guide",
-          "https://frc-elastic.gitbook.io/docs/customizing-your-dashboard/adding-and-customizing-widgets"
         ]
       ]
     },
@@ -5796,369 +6050,58 @@ window.CURRICULUM = {
       "maintenance": {
         "profile": "roborio-2026",
         "dependencies": [
-          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
-          "Elastic (2026 WPILib tool)",
-          "2026 Driver Station"
+          "WPILib 2026",
+          "Elastic",
+          "NT4"
         ],
         "reviewed": "2026-12-31",
-        "status": "draft; bench-validation-pending"
+        "status": "draft; actual toolchain/bench validation pending"
       },
-      "title": "Display a numeric motor request",
-      "learn": "Publish a double and observe joystick changes.",
-      "why": "A Boolean tells us yes or no. A number can tell us how much power the driver is requesting, or how far away a target is.",
+      "title": "Read a numeric value in Elastic",
+      "learn": "Distinguish requested output, actual measurements and units.",
+      "why": "When tuning a motor, a request and the measured result are different things.",
       "tools": [
         "WPILib VS Code (2026)",
-        "2026 FRC Driver Station",
-        "Xbox-compatible controller",
-        "Elastic"
+        "2026 Driver Station",
+        "Elastic",
+        "Mentor-approved training equipment"
       ],
       "recall": [
         "bd-boolean",
-        "mc-proportional",
-        "mc-deadband"
+        "mc-proportional"
       ],
       "sections": [
         {
-          "title": "Import the numeric publisher",
-          "text": "Add one more import, leaving the existing NetworkTables imports in place.",
-          "code": {
-            "file": "Robot.java · imports",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 1
-              }
-            ],
-            "text": "import edu.wpi.first.networktables.DoublePublisher;"
-          }
-        },
-        {
-          "title": "Create a numeric topic",
-          "text": "Add this field alongside aHeld.",
-          "code": {
-            "file": "Robot.java · fields",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 5
-              }
-            ],
-            "text": "private DoublePublisher requestedOutput =\n    NetworkTableInstance.getDefault()\n        .getTable(\"Training\")\n        .getDoubleTopic(\"RequestedOutput\")\n        .publish();",
-            "parts": [
-              [
-                "DoublePublisher",
-                "The class (object type) for a publisher that sends double values."
-              ],
-              [
-                "RequestedOutput",
-                "A descriptive topic name. The value is a fraction, not a measured speed."
-              ]
-            ]
-          }
-        },
-        {
-          "title": "Calculate and publish the request",
-          "text": "Add these lines below the existing aHeld.set(...) call inside robotPeriodic(). No motor receives this value. The disabled-only exercise calculates the output we would ask for.",
-          "code": {
-            "file": "Robot.java · inside robotPeriodic()",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 9
-              }
-            ],
-            "text": "double request = 0.0;\nif (controller.isConnected()) {\n    request = -controller.getLeftY();\n    if (request >= -0.05 && request <= 0.05) {\n        request = 0.0;\n    }\n    request = request * 0.10;\n}\nrequestedOutput.set(request);",
-            "parts": [
-              [
-                "request",
-                "The name of a local variable that holds this call’s calculated output request."
-              ],
-              [
-                "-controller.getLeftY()",
-                "Makes forward stick movement positive, just as in our motor-control lesson."
-              ],
-              [
-                "requestedOutput.set(request)",
-                "Publishes the number after applying the deadband and scale."
-              ]
-            ]
-          }
-        },
-        {
-          "title": "Watch the number change",
+          "title": "Observe a changing number",
           "steps": [
             {
-              "text": "Keep the robot Disabled in Driver Station (do not press Enable). Build and deploy."
+              "text": "With Driver Station Disabled, find /Training/RequestedOutput in the read-only dashboard."
             },
             {
-              "text": "In Elastic add the RequestedOutput numeric display from Training."
+              "text": "Move the left stick forward, backward and to center. Observe the signed value (approximately -1 to +1)."
             },
             {
-              "text": "Move the left stick and release it; predict positive, negative and zero values."
-            },
-            {
-              "text": "Rename the widget Requested output (fraction). Check that it never represents actual measured speed."
+              "text": "Compare the number to the USB input in Driver Station. The example reverses the sign so forward is positive."
             }
           ]
+        },
+        {
+          "title": "Identify what the number means",
+          "text": "RequestedOutput is a normalized joystick request in DashboardPractice, not actual motor output and not measured speed. There are no motor commands in that project.\n\nA measured velocity might be in rotations per second or RPM; a position might be in rotations or degrees. Check the topic's label, source and units before using a value. A value frozen on screen may be stale or disconnected."
+        },
+        {
+          "title": "Explore the existing dashboard",
+          "text": "Find another numeric value in a mentor-provided layout. Ask what the robot is measuring, what unit the value uses, and whether it is requested or measured. If the source is uncertain, do not use it to authorize motion."
         }
       ],
       "completion": [
-        "I can publish a double.",
-        "I can change the joystick value and explain the number shown."
+        "I can find a numeric topic and explain its source and units.",
+        "I can distinguish a request from a measured response."
       ],
       "refs": [
         [
-          "WPILib 2026: NetworkTables",
-          "https://docs.wpilib.org/en/2026/docs/software/networktables/publish-and-subscribe.html"
-        ]
-      ]
-    },
-    {
-      "id": "bd-labels",
-      "label": "BD-04",
-      "objective": "bd",
-      "maintenance": {
-        "profile": "roborio-2026",
-        "dependencies": [
-          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
-          "Elastic (2026 WPILib tool)",
-          "2026 Driver Station"
-        ],
-        "reviewed": "2026-12-31",
-        "status": "draft; bench-validation-pending"
-      },
-      "title": "Make dashboard values understandable",
-      "learn": "Label units and display useful text status.",
-      "why": "When somebody else looks at a dashboard, they should know what the number means without reading the robot code.",
-      "tools": [
-        "WPILib VS Code (2026)",
-        "2026 FRC Driver Station",
-        "Xbox-compatible controller",
-        "Elastic"
-      ],
-      "recall": [
-        "bd-number"
-      ],
-      "sections": [
-        {
-          "title": "Add a text publisher",
-          "text": "Add the import beside BooleanPublisher and DoublePublisher.",
-          "code": {
-            "file": "Robot.java · imports",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 1
-              }
-            ],
-            "text": "import edu.wpi.first.networktables.StringPublisher;"
-          }
-        },
-        {
-          "title": "Declare the status topic",
-          "text": "Place this field with the other two publishers.",
-          "code": {
-            "file": "Robot.java · fields",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 5
-              }
-            ],
-            "text": "private StringPublisher controllerStatus =\n    NetworkTableInstance.getDefault()\n        .getTable(\"Training\")\n        .getStringTopic(\"ControllerStatus\")\n        .publish();",
-            "parts": [
-              [
-                "StringPublisher",
-                "The class (object type) for a publisher that sends text rather than a number or Boolean."
-              ]
-            ]
-          }
-        },
-        {
-          "title": "Publish a readable status",
-          "text": "Add this to robotPeriodic() after the previous telemetry.",
-          "code": {
-            "file": "Robot.java · inside robotPeriodic()",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 5
-              }
-            ],
-            "text": "if (controller.isConnected()) {\n    controllerStatus.set(\"Connected\");\n} else {\n    controllerStatus.set(\"Disconnected\");\n}"
-          }
-        },
-        {
-          "title": "Organize a small display",
-          "steps": [
-            {
-              "text": "Keep the robot Disabled in Driver Station (do not press Enable). Build and deploy."
-            },
-            {
-              "text": "Add the ControllerStatus text display in Elastic."
-            },
-            {
-              "text": "Give each widget a descriptive label. Distinguish requested output (fraction), angle (degrees), and distance (meters) when using those measurements in later lessons."
-            },
-            {
-              "text": "With outputs disabled, disconnect and reconnect the USB gamepad at the laptop and observe the controller status. Do not disconnect robot electrical wiring while powered."
-            }
-          ]
-        }
-      ],
-      "completion": [
-        "I can tell a number, Boolean and text display apart.",
-        "I labeled the values so another student can understand them."
-      ]
-    },
-    {
-      "id": "bd-update",
-      "label": "BD-05",
-      "objective": "bd",
-      "maintenance": {
-        "profile": "roborio-2026",
-        "dependencies": [
-          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
-          "Elastic (2026 WPILib tool)",
-          "2026 Driver Station"
-        ],
-        "reviewed": "2026-12-31",
-        "status": "draft; bench-validation-pending"
-      },
-      "title": "Keep dashboard data up to date",
-      "learn": "Publish changing values from periodic methods, not just initialization.",
-      "why": "A dashboard is only helpful if the reading represents something recent. A value that looked correct once can become misleading.",
-      "tools": [
-        "WPILib VS Code (2026)",
-        "2026 FRC Driver Station",
-        "Xbox-compatible controller",
-        "Elastic"
-      ],
-      "recall": [
-        "bd-labels",
-        "mm-output"
-      ],
-      "sections": [
-        {
-          "title": "Compare initialization and periodic use",
-          "text": "We created the publishers once as class fields. We update their values inside `robotPeriodic()`, which runs repeatedly (normally around every 20 ms in our TimedRobot setup), including when Disabled.\n\n- Field initialization: create the object once.\n- Periodic code: read the latest input and send a new value.\n- Dashboard: displays data it receives; its refresh rate can differ from the robot cycle."
-        },
-        {
-          "title": "Check a changing value",
-          "text": "A frozen or disconnected display is not evidence that the robot stopped. Driver Station Disable and the physical cutoff remain our safety controls.",
-          "steps": [
-            {
-              "text": "With the robot disabled, move the gamepad and watch AHeld and RequestedOutput."
-            },
-            {
-              "text": "Release all controls and verify the current values return to zero or false."
-            },
-            {
-              "text": "Disconnect the controller from the laptop while disabled; confirm status reports disconnected."
-            },
-            {
-              "text": "Reconnect and test again."
-            }
-          ]
-        },
-        {
-          "title": "Avoid a common error",
-          "text": "If we put `requestedOutput.set(request)` only in initialization, the displayed number would be a snapshot from startup. Keep the calculation and publication together in periodic code. Avoid making a publisher again on each call."
-        }
-      ],
-      "completion": [
-        "I can explain why the publishers are fields and their set calls are periodic.",
-        "I observed changing readings and a disconnect status."
-      ]
-    },
-    {
-      "id": "bd-topics",
-      "label": "BD-06",
-      "objective": "bd",
-      "maintenance": {
-        "profile": "roborio-2026",
-        "dependencies": [
-          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
-          "Elastic (2026 WPILib tool)",
-          "2026 Driver Station"
-        ],
-        "reviewed": "2026-12-31",
-        "status": "draft; bench-validation-pending"
-      },
-      "gitReminder": [
-        "before",
-        "after"
-      ],
-      "title": "Find a value in NetworkTables",
-      "learn": "Recognize the topic hierarchy and the difference between publishing and subscribing.",
-      "why": "NetworkTables connects robot code, dashboards and devices. When we add a sensor or a Limelight later, knowing where its values live will help us find them.",
-      "tools": [
-        "WPILib VS Code (2026)",
-        "2026 FRC Driver Station",
-        "Xbox-compatible controller",
-        "Elastic"
-      ],
-      "recall": [
-        "bd-update"
-      ],
-      "sections": [
-        {
-          "title": "Understand how the values travel",
-          "text": "[[networktables]] is a way for programs on connected devices to exchange named values. Our robot publishes a value; Elastic is a [[subscriber]] that receives it. A topic can have multiple subscribers. In this lesson, the dashboard is read-only."
-        },
-        {
-          "title": "Browse the actual names",
-          "steps": [
-            {
-              "text": "Connect Elastic to your disabled training robot."
-            },
-            {
-              "text": "Open Add Widget and expand the Training group."
-            },
-            {
-              "text": "Identify /Training/AHeld, /Training/RequestedOutput and /Training/ControllerStatus."
-            },
-            {
-              "text": "Check the types and compare the names to your Java field setup."
-            },
-            {
-              "text": "If other device topics are present, browse them without editing or publishing values. Ask a mentor or check the device documentation to identify the publisher and units."
-            }
-          ]
-        },
-        {
-          "title": "Add another value",
-          "text": "Try publishing a useful new read-only Boolean, number or text value and giving it a descriptive topic name. Keep motor outputs disabled. Use the same declaration and periodic set pattern that you have already learned.",
-          "hints": [
-            {
-              "title": "Try this hint",
-              "text": "Use the right publisher type for the value. Choose a new name under Training instead of changing the data type of an existing topic."
-            }
-          ]
-        },
-        {
-          "title": "Save your feedback tools",
-          "text": "Save the layout and commit the project. Later lessons reuse this exact approach for distance data. Interactive dashboards that send settings back to the robot are a separate objective; do not use editable widgets as competition controls."
-        }
-      ],
-      "completion": [
-        "I can find a topic and explain its data type and publisher.",
-        "I have a working read-only dashboard with live values and a saved project."
-      ],
-      "refs": [
-        [
-          "WPILib 2026 NetworkTables",
-          "https://docs.wpilib.org/en/2026/docs/software/networktables/publish-and-subscribe.html"
-        ],
-        [
-          "Elastic widgets",
-          "https://frc-elastic.gitbook.io/docs/customizing-your-dashboard/adding-and-customizing-widgets"
+          "Elastic documentation",
+          "https://frc-elastic.gitbook.io/docs/"
         ]
       ]
     },
@@ -7435,196 +7378,87 @@ window.CURRICULUM = {
       "maintenance": {
         "profile": "roborio-2026",
         "dependencies": [
-          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
-          "Elastic (2026 WPILib tool)",
-          "2026 Driver Station",
-          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
-          "Legacy roboRIO I2C port"
+          "REV 2m SDK 2026.0.0",
+          "Legacy roboRIO I2C",
+          "WPILib 2026"
         ],
         "reviewed": "2026-12-31",
-        "status": "draft; bench-validation-pending"
+        "status": "draft; actual toolchain/bench validation pending"
       },
-      "gitReminder": [
-        "before",
-        "after"
-      ],
       "title": "Read a distance sensor",
-      "learn": "Identify the physical sensor, initialize its software object and read a distance in meters.",
-      "why": "A robot cannot react to an obstacle until it knows something about the world outside its motors.",
+      "learn": "Identify the actual sensor, its library and the code that reads the distance.",
+      "why": "A sensor tells the robot something it cannot infer from a motor request.",
       "tools": [
         "WPILib VS Code (2026)",
-        "2026 FRC Driver Station",
-        "Xbox-compatible controller",
+        "2026 Driver Station",
         "Elastic",
-        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port"
+        "Mentor-approved training equipment",
+        "REV 2m Distance Sensor (REV-31-1505), mentor-verified I2C connection"
       ],
       "recall": [
-        "bd-topics",
-        "mm-hardware",
+        "ei-can",
+        "bd-number",
         "mm-init"
       ],
       "sections": [
         {
-          "title": "Identify the actual sensor",
-          "text": "Our training sensor is the REV 2m Distance Sensor (REV-31-1505), the same model our 2024 robot used to detect a Note. It measures how long reflected light takes to return. This is called time of flight.\n\nThis sensor uses I2C, a communication connection different from CAN. Identify the roboRIO I2C port with your mentor. There is no motor-style CAN ID to enter."
+          "title": "Identify the sensor",
+          "text": "Our training sensor is the REV 2m Distance Sensor, the model used by the team for earlier game-piece detection. It measures distance using reflected light. The legacy device uses I2C, not a motor-style CAN ID."
         },
         {
-          "title": "Prepare the sensor-only project",
+          "title": "Open the working example",
           "steps": [
             {
-              "text": "Create a Java Timed Robot project named DistancePractice and initialize Git using WPILib 2026."
+              "text": "Ask your mentor to verify the stationary sensor and I2C port with power disconnected before wiring. Keep Driver Station Disabled throughout the exercise."
             },
             {
-              "text": "Ask the mentor to verify the stationary sensor, I2C port, electrical connections and sensor mounting with power disconnected when wiring."
+              "text": "Use a mentor-prepared DistancePractice project or create a separate Java Timed Robot project. Select the installed REV 2m Distance Sensor SDK 2026.0.0 in Manage Vendor Libraries (offline); ask a mentor if it is missing. This is not the standard REVLib motor library."
             },
             {
-              "text": "Position a flat test object in its field of view. Keep motor outputs disabled. No motor calls are used in this lesson."
+              "text": "Use the [DistancePractice Robot.java](https://github.com/geeflat/vibots-academy/blob/main/examples/stage2/DistancePractice/Robot.java) by replacing only the new practice project's `src/main/java/frc/robot/Robot.java`. Never replace competition code. It includes read-only telemetry and the complete validity guard. Verify the selected I2C port. No motor-output calls are included."
             }
           ]
         },
         {
-          "title": "Add the vendor library",
-          "text": "Our approved training profile uses REV's 2026.0.0 distance sensor SDK, not the standard REVLib motor-controller dependency. School IT or a mentor should install the SDK's vendordeps and Maven files on the laptop in advance using the [REV 2026 installation instructions](https://github.com/REVrobotics/2m-Distance-Sensor/tree/v2026.0.0) and [release ZIP](https://github.com/REVrobotics/2m-Distance-Sensor/releases/tag/v2026.0.0).",
-          "steps": [
-            {
-              "text": "In VS Code, open the WPILib command palette and choose Manage Vendor Libraries."
-            },
-            {
-              "text": "Choose Install new libraries (offline)."
-            },
-            {
-              "text": "Select REV2mDistanceSensor and confirm. If the library is missing, ask a mentor to verify installation rather than trying a different season's SDK."
-            },
-            {
-              "text": "Build the project to verify the dependency."
-            }
-          ]
-        },
-        {
-          "title": "Import the sensor class",
-          "text": "Add these imports alongside the existing ones.",
+          "title": "Recognize the reading",
+          "text": "Locate the existing line in updateDistance(). **Illustration only — do not add the following code to your project.**",
           "code": {
-            "file": "Robot.java · imports",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 3
-              }
-            ],
-            "text": "import com.revrobotics.Rev2mDistanceSensor;\nimport com.revrobotics.Rev2mDistanceSensor.Port;\nimport com.revrobotics.Rev2mDistanceSensor.Unit;"
-          }
-        },
-        {
-          "title": "Create the sensor object",
-          "text": "Add this field inside the Robot class, outside all methods. Our example uses the onboard I2C port, as in the 2024 robot. Use the mentor-verified port on the actual rig.",
-          "code": {
-            "file": "Robot.java · fields",
+            "file": "DistancePractice · existing updateDistance() excerpt",
             "copy": false,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 1
-              }
-            ],
-            "text": "private Rev2mDistanceSensor distanceSensor = new Rev2mDistanceSensor(Port.kOnboard);",
+            "text": "distanceM = distanceSensor.getRange(Unit.kMillimeters) / 1000.0;",
             "parts": [
               [
-                "Rev2mDistanceSensor",
-                "Class for this particular physical device."
+                "distanceM",
+                "The name of the field holding the most recent numeric reading."
               ],
               [
-                "distanceSensor",
-                "The name of the variable referring to our distance sensor object."
-              ],
-              [
-                "Port.kOnboard",
-                "Selects the onboard I2C port. If the approved setup uses the MXP I2C connection, use `Port.kMXP` instead."
-              ]
-            ]
-          }
-        },
-        {
-          "title": "Start automatic measurements",
-          "text": "Inside the existing `robotInit()` method, add the following statement (create the method once if it is absent). We only start measurements once; the library updates the reading in the background.",
-          "code": {
-            "file": "Robot.java · inside robotInit()",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 1
-              }
-            ],
-            "text": "distanceSensor.setAutomaticMode(true);",
-            "parts": [
-              [
-                "setAutomaticMode(true)",
-                "Tells the SDK to collect new measurements continuously. It is not a motor enable command."
-              ]
-            ]
-          }
-        },
-        {
-          "title": "Read the value",
-          "text": "Inside the empty `robotPeriodic()` method, add this line. We explicitly ask for millimeters because the default `getRange()` unit is inches. Divide by 1000 to convert to meters for the rest of our sensor lessons.",
-          "code": {
-            "file": "Robot.java · inside robotPeriodic()",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 1
-              }
-            ],
-            "text": "double distanceM = distanceSensor.getRange(Unit.kMillimeters) / 1000.0;",
-            "parts": [
-              [
-                "getRange(Unit.kMillimeters)",
-                "Reads the latest cached distance as a number, in millimeters."
+                "getRange(...)",
+                "The name of the library method that reads the cached distance."
               ],
               [
                 "/ 1000.0",
-                "Converts the value into meters."
-              ],
-              [
-                "distanceM",
-                "The name of the variable holding our distance reading in meters. It may be invalid; the next lessons show how to recognize that."
+                "Converts millimeters to meters."
               ]
             ]
           }
         },
         {
           "title": "Recognize the unit",
-          "text": "A [[measurement]] combines a number and unit. One meter equals 100 centimeters or 1000 millimeters. A sensor pointed at a target 40 centimeters away should report approximately 0.40 m under suitable conditions. Range, material, alignment and sensor health affect readings. We will look at the actual value next."
+          "text": "A [[measurement]] combines a number and unit. A stationary object 40 cm away should report approximately 0.40 m in suitable conditions. Range, material, mounting and sensor health affect the result. The next lesson checks the actual reading."
         }
       ],
-      "errors": [
-        [
-          "Rev2mDistanceSensor is not recognized",
-          "Ask your mentor to verify that the REV distance sensor SDK 2026.0.0 was installed and selected offline, and check the imports. The sensor-specific native library is for the legacy roboRIO; validate readings on that hardware, not desktop simulation."
-        ]
-      ],
       "completion": [
-        "I identified the sensor, its library and verified I2C port.",
-        "My project builds and I can identify the distance reading and unit."
+        "I can identify the sensor, library and verified port.",
+        "I can find the distance-reading statement and explain its unit."
       ],
       "refs": [
         [
-          "REV 2m Distance Sensor documentation",
-          "https://docs.revrobotics.com/rev-crossover-products/sensors/2m-distance"
-        ],
-        [
-          "REV 2m sensor Java library (2026)",
-          "https://github.com/REVrobotics/2m-Distance-Sensor/blob/v2026.0.0/Source/src/main/java/com/revrobotics/Rev2mDistanceSensor.java"
-        ],
-        [
-          "REV 2026 SDK installation",
+          "REV 2m sensor 2026 SDK",
           "https://github.com/REVrobotics/2m-Distance-Sensor/tree/v2026.0.0"
         ],
         [
-          "Our 2024 intake sensor example",
-          "https://github.com/5167ViBots/2024CompBot/blob/dev/src/main/java/frc/robot/subsystems/IntakeSubsystem.java#L25-L38"
+          "DistancePractice example",
+          "https://github.com/geeflat/vibots-academy/blob/main/examples/stage2/DistancePractice/Robot.java"
         ]
       ]
     },
@@ -7635,117 +7469,62 @@ window.CURRICULUM = {
       "maintenance": {
         "profile": "roborio-2026",
         "dependencies": [
-          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
-          "Elastic (2026 WPILib tool)",
-          "2026 Driver Station",
-          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
-          "Legacy roboRIO I2C port"
+          "REV 2m SDK 2026.0.0",
+          "Elastic",
+          "NT4"
         ],
         "reviewed": "2026-12-31",
-        "status": "draft; bench-validation-pending"
+        "status": "draft; actual toolchain/bench validation pending"
       },
       "title": "Watch the measured distance in Elastic",
-      "learn": "Publish raw sensor data as a numeric topic and test it with a ruler.",
-      "why": "Before asking the motor to respond, we need to see whether the sensor behaves the way we expect.",
+      "learn": "Observe changing distance values and distinguish a valid reading from bad data.",
+      "why": "A number on the dashboard does not automatically mean the sensor is working.",
       "tools": [
         "WPILib VS Code (2026)",
-        "2026 FRC Driver Station",
-        "Xbox-compatible controller",
+        "2026 Driver Station",
         "Elastic",
-        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port"
+        "Mentor-approved training equipment"
       ],
       "recall": [
         "rs-distance",
         "bd-number",
-        "bd-labels"
+        "bd-boolean"
       ],
       "sections": [
         {
-          "title": "Reuse the numeric publisher",
-          "text": "Add both imports if they are not already present.",
-          "code": {
-            "file": "Robot.java · imports",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 2
-              }
-            ],
-            "text": "import edu.wpi.first.networktables.NetworkTableInstance;\nimport edu.wpi.first.networktables.DoublePublisher;"
-          }
-        },
-        {
-          "title": "Name the distance topic",
-          "text": "Create the publisher as a field. Use the unit in the topic name to avoid confusion.",
-          "code": {
-            "file": "Robot.java · fields",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 5
-              }
-            ],
-            "text": "private DoublePublisher distancePub =\n    NetworkTableInstance.getDefault()\n        .getTable(\"Training\")\n        .getDoubleTopic(\"Distance_m\")\n        .publish();"
-          }
-        },
-        {
-          "title": "Publish the number",
-          "text": "Inside robotPeriodic(), after the existing sensor-reading line, add this one line. For now this is a raw diagnostic number, not permission to move.",
-          "code": {
-            "file": "Robot.java · inside robotPeriodic()",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 1
-              }
-            ],
-            "text": "distancePub.set(distanceM);"
-          }
-        },
-        {
-          "title": "Observe known distances",
+          "title": "Observe a known distance",
           "image": "lessons/RS/RS-02-01.png",
           "caption": "Actual stationary REV 2m Distance Sensor and flat test target positioned at a known distance.",
           "steps": [
             {
-              "text": "Build and deploy while disabled. Connect Elastic and add /Training/Distance_m as a read-only numeric widget."
+              "text": "Build and deploy the complete DistancePractice example while Driver Station is Disabled (do not press Enable)."
             },
             {
-              "text": "With the stationary disabled rig, position a flat non-human test object at two or three mentor-approved distances."
+              "text": "Open the read-only Training widgets Distance_m, DistanceValid and ObjectNear."
             },
             {
-              "text": "Compare the dashboard values to a ruler or tape measure. Move the object within the sensor’s tested field of view."
+              "text": "With the stationary sensor setup, use an approved flat non-human test target at known distances. Compare the Distance_m value to a ruler or tape measure."
             },
             {
-              "text": "Observe what happens when the target moves out of view; do not treat that reading as a safe clearance."
-            },
-            {
-              "text": "Record any differences in your notes. The next lesson checks whether a number is usable."
+              "text": "Move the target within the tested range and then outside the tested field of view. Watch DistanceValid."
             }
           ]
+        },
+        {
+          "title": "Decide whether the reading is usable",
+          "text": "A missing or [[stale]] reading can look plausible. The supplied helper checks sensor status, timing and accepted numeric range. DistanceValid tells us whether those diagnostic checks passed. It is not a safety-rated collision-prevention guarantee.\n\nIf DistanceValid is false, do not treat Distance_m as permission to move. Ask the mentor to check sensor health, port, units and configuration. No need to write the full validation logic today. Do not remove the guard.",
+          "image": "lessons/RS/RS-03-01.png",
+          "caption": "Elastic showing the measured distance and validity indicator from the approved distance sensor."
         }
       ],
-      "errors": [
-        [
-          "The display is negative or never changes",
-          "The library returns -1 for an invalid range (which becomes -0.001 m after conversion). Check the I2C port, connections, sensor setup, automatic mode and field of view with a mentor; keep outputs disabled."
-        ]
-      ],
       "completion": [
-        "I can see the distance change in meters.",
-        "I compared a reading to a known distance and understand a raw value may be unreliable."
+        "I can observe and interpret distance and validity together.",
+        "I compared a known distance or discussed expected readings with a mentor if hardware is unavailable."
       ],
       "refs": [
         [
-          "REV 2m Distance Sensor documentation",
+          "REV 2m sensor documentation",
           "https://docs.revrobotics.com/rev-crossover-products/sensors/2m-distance"
-        ],
-        [
-          "REV 2m sensor Java library (2026)",
-          "https://github.com/REVrobotics/2m-Distance-Sensor/blob/v2026.0.0/Source/src/main/java/com/revrobotics/Rev2mDistanceSensor.java"
         ]
       ]
     },
@@ -7756,1012 +7535,313 @@ window.CURRICULUM = {
       "maintenance": {
         "profile": "roborio-2026",
         "dependencies": [
-          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
-          "Elastic (2026 WPILib tool)",
-          "2026 Driver Station",
-          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
-          "Legacy roboRIO I2C port"
+          "REV 2m SDK 2026.0.0",
+          "WPILib 2026",
+          "Elastic"
         ],
         "reviewed": "2026-12-31",
-        "status": "draft; bench-validation-pending"
+        "status": "draft; actual toolchain/bench validation pending"
       },
-      "title": "Decide whether a reading can be trusted",
-      "learn": "Use the sensor validity flag, measured distance and timestamp to recognize invalid or stale data.",
-      "why": "A sensor returning a number does not mean the measurement is safe to use. Missing, stale or poor-quality distance must not authorize forward motion.",
+      "title": "Use distance to make a simple decision",
+      "learn": "Interpret a Boolean condition based on a valid distance and a threshold.",
+      "why": "Sensors can tell robot code when something is present. We can use that result in a future command or mechanism.",
       "tools": [
         "WPILib VS Code (2026)",
-        "2026 FRC Driver Station",
-        "Xbox-compatible controller",
+        "2026 Driver Station",
         "Elastic",
-        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port"
+        "Mentor-approved training equipment"
       ],
       "recall": [
         "rs-display",
-        "mc-boolean",
         "mc-relational",
-        "oc-scope",
-        "oc-constants",
-        "oc-method"
+        "oc-constants"
       ],
       "sections": [
         {
-          "title": "Add a working validity display",
-          "text": "We want Elastic to show a distance and a yes/no indicator telling us whether the reading passes all our checks. We will assemble the complete sensor-checking example, observe the indicator, then look at why it changes.\n\nKeep Driver Station Disabled (do not press Enable) throughout this lesson. This project has no motor-output calls. Do not use the distance or validity value to control a motor yet."
-        },
-        {
-          "title": "Import the helper types",
-          "text": "Add these beside the existing imports. `Timer.getFPGATimestamp()` tells us the roboRIO's current time in seconds. The REV SDK uses the same clock to timestamp its measurements.",
+          "title": "Read the decision",
+          "text": "A [[threshold]] is a value at which behavior changes. A false ObjectNear does not prove there is clear space. If the sensor reading is invalid, the condition is also false. Do not connect this diagnostic flag directly to motor movement.\n\nLook at the existing ObjectNear decision inside robotPeriodic() in DistancePractice. **Illustration only — do not add the following code to your project.**",
           "code": {
-            "file": "Robot.java · imports",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 2
-              }
-            ],
-            "text": "import edu.wpi.first.wpilibj.Timer;\nimport edu.wpi.first.networktables.BooleanPublisher;"
-          }
-        },
-        {
-          "title": "Remember the latest reading and validity",
-          "text": "Add these fields in Robot, outside all methods. The sample age limit and measurement range are illustrative; a mentor must validate them against the actual sensor and rig before using them for movement. The minimum of 0.05 m reflects the REV specification's 5 cm minimum; readings outside the mentor-tested range must not permit movement.",
-          "code": {
-            "file": "Robot.java · fields",
+            "file": "DistancePractice · existing robotPeriodic() excerpt",
             "copy": false,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 10
-              }
-            ],
-            "text": "private double distanceM = 0.0;\nprivate boolean distanceValid = false;\nprivate static final double MAX_AGE_S = 0.15;\nprivate static final double MIN_RANGE_M = 0.05;\nprivate static final double MAX_RANGE_M = 1.0;\nprivate BooleanPublisher validPub =\n    NetworkTableInstance.getDefault()\n        .getTable(\"Training\")\n        .getBooleanTopic(\"DistanceValid\")\n        .publish();",
+            "text": "boolean objectNear = distanceValid && distanceM <= NEAR_DISTANCE_M;\nnearPub.set(objectNear);",
             "parts": [
               [
-                "distanceM",
-                "The name of the field holding the latest reading in meters."
+                "objectNear",
+                "The name of the local Boolean variable holding our result."
               ],
               [
-                "distanceValid",
-                "The name of a Boolean field that tells us whether we may use the reading."
+                "distanceValid && distanceM <= NEAR_DISTANCE_M",
+                "Both conditions must be true: the reading passed the checks and it is within the chosen threshold."
               ],
               [
-                "MAX_AGE_S",
-                "The name of a constant holding the maximum allowed measurement age in seconds."
+                "nearPub.set(objectNear)",
+                "Sends the calculated Boolean to the read-only dashboard."
               ]
             ]
           }
         },
         {
-          "title": "Add the complete measurement helper",
-          "text": "Add the complete helper inside the Robot class, outside any other method. Keep every comparison in the Boolean expression; we will examine the checks individually after observing the dashboard. This is a conservative diagnostic guard, not a guarantee of synchronized or safety-rated measurements.",
-          "code": {
-            "file": "Robot.java · new updateDistance() method",
-            "copy": false,
-            "highlights": [
-              {
-                "from": 2,
-                "to": 4
-              },
-              {
-                "from": 6,
-                "to": 13
-              }
-            ],
-            "text": "private void updateDistance() {\n    double measuredAt = distanceSensor.getTimestamp();\n    distanceM = distanceSensor.getRange(Unit.kMillimeters) / 1000.0;\n    double age = Timer.getFPGATimestamp() - measuredAt;\n\n    distanceValid = distanceSensor.isEnabled()\n        && distanceSensor.isRangeValid()\n        && measuredAt >= 0.0\n        && measuredAt == distanceSensor.getTimestamp()\n        && age >= 0.0 && age <= MAX_AGE_S\n        && Double.isFinite(distanceM)\n        && distanceM >= MIN_RANGE_M\n        && distanceM <= MAX_RANGE_M;\n}"
-          }
-        },
-        {
-          "title": "Publish both values",
-          "text": "Replace the earlier contents of robotPeriodic() with these lines. This uses the class fields now rather than a new local distanceM.",
-          "code": {
-            "file": "Robot.java · inside robotPeriodic()",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 3
-              }
-            ],
-            "text": "updateDistance();\ndistancePub.set(distanceM);\nvalidPub.set(distanceValid);"
-          }
-        },
-        {
-          "title": "Observe the working validity display",
-          "text": "This is a conservative teaching guard, not a safety-rated sensor or guarantee of synchronized samples.",
-          "image": "lessons/RS/RS-03-01.png",
-          "caption": "Elastic showing the measured distance and validity indicator from the approved distance sensor.",
+          "title": "Try a different threshold",
           "steps": [
             {
-              "text": "Build and deploy with Driver Station Disabled (do not press Enable). Add the DistanceValid Boolean display to Elastic beside the measured distance from RS-02."
+              "text": "With Driver Station Disabled, move an approved test object and observe the point at which ObjectNear changes. Keep DistanceValid visible."
             },
             {
-              "text": "With a suitable stationary target, confirm the Boolean becomes true only after new valid measurements arrive."
+              "text": "Try to make the indicator change at a different distance within the verified sensor range. With your mentor, change only the named NEAR_DISTANCE_M constant in the existing practice example."
             },
             {
-              "text": "Move the target out of the tested range or field of view and confirm the reading is not treated as valid."
+              "text": "Build and deploy while Disabled. Observe the result. Do not alter the full validity guard or attach motor requests."
             },
             {
-              "text": "With the mentor, test a sensor-communication loss using an approved test procedure or simulation. Never disconnect live I2C or power wiring. The REV native driver is roboRIO-specific; do not assume desktop simulation emulates this sensor."
-            },
-            {
-              "text": "Observe the validity flag on loss/recovery. If the status behavior is not reliable, stop here and ask your mentor before proceeding."
-            }
-          ]
-        },
-        {
-          "title": "Distinguish three checks",
-          "text": "Now examine the working `updateDistance()` helper. A number alone does not tell us whether the measurement is usable. The Boolean expression requires all three categories of checks to pass.",
-          "parts": [
-            [
-              "Sensor status",
-              "`distanceSensor.isEnabled()` and `distanceSensor.isRangeValid()` must both return true. The sensor's enabled state is independent of Driver Station Enable."
-            ],
-            [
-              "Sensible range",
-              "`Double.isFinite(distanceM)` rejects NaN and infinity. The following comparisons require the distance to be between the mentor-approved `MIN_RANGE_M` and `MAX_RANGE_M`, inclusive."
-            ],
-            [
-              "Recent reading",
-              "A [[stale]] reading can look perfectly sensible but no longer describe the current world. The timestamp and age comparisons require an actual, recent reading, and reject an update observed during the read sequence."
-            ]
-          ]
-        },
-        {
-          "title": "Follow the measurement age",
-          "text": "`measuredAt` is the name of a local variable holding the timestamp of the last successful measurement. The SDK returns a negative timestamp before the first reading.\n\nFor example, if the clock reads `12.20` seconds and the measurement happened at `12.10` seconds, the age is roughly `0.10` seconds. With the example maximum age of `0.15` seconds, that age passes the time-limit check. If the measurement occurred at `11.90`, the age would be roughly `0.30` seconds and the check would fail.\n\n- `measuredAt >= 0.0` requires an actual measurement timestamp.\n- `measuredAt == distanceSensor.getTimestamp()` rejects a timestamp update observed during the reads. Equality does not guarantee synchronized measurements.\n- `age >= 0.0 && age <= MAX_AGE_S` rejects negative or overly old ages."
-        },
-        {
-          "title": "Experiment with the range check",
-          "text": "The goal is to see how one condition affects the overall Boolean result. Keep the robot Disabled and the working example's full guard intact.",
-          "steps": [
-            {
-              "text": "Record the original mentor-approved range constants. With a stationary target at a valid distance, observe the distance and the validity indicator."
-            },
-            {
-              "text": "With mentor approval, temporarily narrow the accepted range using `MIN_RANGE_M` or `MAX_RANGE_M`. Do not widen the validated range, increase the age limit, or remove any checks."
-            },
-            {
-              "text": "Build and deploy while Disabled. Move the target within and outside the newly accepted interval and observe the indicator. A value can be valid according to the sensor yet rejected by our range condition."
-            },
-            {
-              "text": "Restore the original approved range, rebuild and deploy while Disabled; verify the complete validity guard again before continuing to motor-control lessons. Leave any actual sensor or communication validation pending if not tested."
-            }
-          ],
-          "hints": [
-            {
-              "title": "Why did DistanceValid turn false?",
-              "text": "Any false condition in an AND expression makes the result false. The distance can look reasonable while the sensor's status, timestamp or accepted-range check rejects it."
-            },
-            {
-              "title": "How do I investigate stale data?",
-              "text": "Trace the age examples above or use mentor-approved diagnostic simulation. Never bypass the timing guard or disconnect live wiring."
+              "text": "Restore or record the mentor-approved diagnostic threshold. Save your working version."
             }
           ]
         }
       ],
-      "errors": [
-        [
-          "Rev2mDistanceSensor or a method is missing",
-          "Verify the approved REV 2m Distance Sensor SDK version 2026.0.0 and imports with a mentor. Do not delete validity checks just to make the code build."
-        ],
-        [
-          "The valid flag stays false",
-          "Check automatic mode, sensor enabled/valid status, the target, units and timestamp age. The library may temporarily report invalid data between measurements. Do not increase the allowed age/range or bypass validity checks without mentor validation."
-        ]
-      ],
       "completion": [
-        "I can explain why a numeric value alone cannot permit motion.",
-        "The valid flag responds appropriately to good and invalid readings, or I identified a problem for my mentor before proceeding."
+        "I can explain why a valid reading and comparison can produce a Boolean decision.",
+        "I can change a display threshold and explain what it does, without treating it as a safety stop."
       ],
       "refs": [
         [
-          "REV 2m Distance Sensor documentation",
-          "https://docs.revrobotics.com/rev-crossover-products/sensors/2m-distance"
-        ],
-        [
-          "REV 2m sensor Java library (2026)",
-          "https://github.com/REVrobotics/2m-Distance-Sensor/blob/v2026.0.0/Source/src/main/java/com/revrobotics/Rev2mDistanceSensor.java"
+          "DistancePractice example",
+          "https://github.com/geeflat/vibots-academy/blob/main/examples/stage2/DistancePractice/Robot.java"
         ]
       ]
     },
     {
-      "id": "rs-threshold",
-      "label": "RS-04",
-      "objective": "rs",
+      "id": "ef-position",
+      "label": "EF-01",
+      "objective": "ef",
       "maintenance": {
         "profile": "roborio-2026",
         "dependencies": [
-          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
-          "Elastic (2026 WPILib tool)",
-          "2026 Driver Station",
-          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
-          "Legacy roboRIO I2C port"
+          "Phoenix 6 26.x",
+          "WPILib 2026",
+          "Elastic"
         ],
         "reviewed": "2026-12-31",
-        "status": "draft; bench-validation-pending"
+        "status": "draft; actual toolchain/bench validation pending"
       },
-      "title": "Stop a motor request at a distance threshold",
-      "learn": "Use a condition to permit or block positive output; test on a stationary rig first.",
-      "why": "We can use a measurement just like a joystick value in an if statement. This time we want the sensor to veto a driver’s request.",
+      "title": "Read an encoder position",
+      "learn": "Recognize the difference between a requested move and the measured position.",
+      "why": "Position feedback lets us tell where an arm, elevator or steering module is.",
       "tools": [
         "WPILib VS Code (2026)",
-        "2026 FRC Driver Station",
-        "Xbox-compatible controller",
+        "2026 Driver Station",
         "Elastic",
-        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port"
+        "Mentor-approved training equipment",
+        "Mentor-approved Talon FX and feedback rig"
       ],
       "recall": [
-        "rs-valid",
-        "mc-else",
-        "mc-relational",
-        "mm-test",
+        "ei-verify",
+        "bd-number",
         "oc-return"
       ],
       "sections": [
         {
-          "title": "Decide what is allowed",
-          "text": "A [[threshold]] is a value at which behavior changes. For this exercise, 0.30 m is illustrative, not a safe stopping distance. Choose a verified threshold within the tested range with your mentor."
+          "title": "Open a feedback example",
+          "text": "Use a mentor-prepared EncoderPractice project, or create a separate Java Timed Robot project and select the approved Phoenix 6 26.x vendor library. The [EncoderPractice Robot.java](https://github.com/geeflat/vibots-academy/blob/main/examples/stage2/EncoderPractice/Robot.java) is the complete read-only example. Replace only the new practice project's `src/main/java/frc/robot/Robot.java` with the supplied file's contents. Use the verified motor ID, CAN bus and feedback source/ratios. Do not overwrite competition code. Keep Driver Station Disabled."
         },
         {
-          "title": "Calculate permission without moving anything",
-          "text": "Add a helper as a separate method inside Robot. It returns a fraction from zero to one. Initially it is either zero or one.",
+          "title": "Identify the position reading",
+          "text": "Find these existing lines in robotPeriodic(). **Illustration only — do not add the following code to your project.**",
           "code": {
-            "file": "Robot.java · new forwardLimit() method",
+            "file": "EncoderPractice · existing robotPeriodic() excerpt",
             "copy": false,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 6
-              }
-            ],
-            "text": "private double forwardLimit() {\n    if (!distanceValid || distanceM <= 0.30) {\n        return 0.0;\n    }\n    return 1.0;\n}",
+            "text": "StatusSignal<Angle> positionSignal = motor.getPosition();\ndouble positionRot = positionSignal.getValueAsDouble();",
             "parts": [
               [
-                "!distanceValid",
-                "Invalid readings block forward requests."
+                "getPosition()",
+                "The Phoenix method that obtains a position status signal."
               ],
               [
-                "distanceM <= 0.30",
-                "At or inside the example stop threshold, allow no forward request."
+                "positionSignal",
+                "The name of the local variable holding the status signal, including status information."
               ],
               [
-                "return 1.0",
-                "At greater valid distances, permit the already approved output limit, not unrestricted power."
+                "positionRot",
+                "The name of the variable holding its numeric position in configured mechanism rotations."
               ]
             ]
           }
         },
         {
-          "title": "Show permission in Elastic",
-          "text": "Add a field like the previous numeric publisher, but use a new topic.",
-          "code": {
-            "file": "Robot.java · fields",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 5
-              }
-            ],
-            "text": "private DoublePublisher forwardLimitPub =\n    NetworkTableInstance.getDefault()\n        .getTable(\"Training\")\n        .getDoubleTopic(\"ForwardLimit_fraction\")\n        .publish();"
-          }
-        },
-        {
-          "title": "Display the calculation",
-          "text": "Append this line to the existing robotPeriodic(), after updating the sensor and publishing distance/validity.",
-          "code": {
-            "file": "Robot.java · inside robotPeriodic()",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 1
-              }
-            ],
-            "text": "forwardLimitPub.set(forwardLimit());"
-          }
-        },
-        {
-          "title": "Verify before enabling any output",
+          "title": "Observe the position",
           "steps": [
             {
-              "text": "With the robot disabled, deploy and add ForwardLimit_fraction to Elastic."
+              "text": "Build and deploy the read-only example while Disabled after mentor approval. In Elastic view Position_rot and EncoderValid."
             },
             {
-              "text": "Position the target at a known valid distance above the threshold, then within it."
+              "text": "Check the reported position and the verified feedback source with the mentor."
             },
             {
-              "text": "Predict and verify zero or one in each case. Verify invalid means zero."
+              "text": "To observe changing values, watch a mentor-operated, previously verified motor demonstration with this telemetry integrated, or compare mentor-provided recorded readings. Never manually turn or approach powered machinery to obtain a reading."
             },
             {
-              "text": "Ask your mentor to check the actual range, threshold and stop behavior. Do not attach these readings to motor motion until the validity exercise succeeds."
+              "text": "Ask why a position may not be zero at startup. Understand that position uses a reference; do not reset an installed mechanism's encoder casually."
             }
           ]
         }
       ],
       "completion": [
-        "I can explain how a condition turns distance into permission.",
-        "I verified that close or invalid readings give zero permission with no motor movement."
+        "I can locate the position-reading code and interpret rotations relative to the configured reference.",
+        "I can explain why invalid feedback must not be used to authorize motion."
       ],
       "refs": [
         [
-          "REV 2m Distance Sensor documentation",
-          "https://docs.revrobotics.com/rev-crossover-products/sensors/2m-distance"
+          "Phoenix 6 TalonFX status signals",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/core/CoreTalonFX.html"
         ],
         [
-          "REV 2m sensor Java library (2026)",
-          "https://github.com/REVrobotics/2m-Distance-Sensor/blob/v2026.0.0/Source/src/main/java/com/revrobotics/Rev2mDistanceSensor.java"
+          "EncoderPractice example",
+          "https://github.com/geeflat/vibots-academy/blob/main/examples/stage2/EncoderPractice/Robot.java"
         ]
       ]
     },
     {
-      "id": "rs-slow",
-      "label": "RS-05",
-      "objective": "rs",
+      "id": "ef-velocity",
+      "label": "EF-02",
+      "objective": "ef",
       "maintenance": {
         "profile": "roborio-2026",
         "dependencies": [
-          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
-          "Elastic (2026 WPILib tool)",
-          "2026 Driver Station",
-          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
-          "Legacy roboRIO I2C port"
+          "Phoenix 6 26.x",
+          "WPILib 2026",
+          "Elastic"
         ],
         "reviewed": "2026-12-31",
-        "status": "draft; bench-validation-pending"
+        "status": "draft; actual toolchain/bench validation pending"
       },
-      "title": "Reduce the request as the target gets closer",
-      "learn": "Use a proportion between a stop distance and a slow-down distance.",
-      "why": "Stopping suddenly at one distance is less useful than slowing the requested output as an obstacle approaches. We can calculate a number between zero and one.",
+      "title": "Read an encoder velocity",
+      "learn": "Interpret signed velocity in rotations per second and compare it to requested output.",
+      "why": "Closed-loop velocity control needs measured speed, not just a percentage output request.",
       "tools": [
         "WPILib VS Code (2026)",
-        "2026 FRC Driver Station",
-        "Xbox-compatible controller",
+        "2026 Driver Station",
         "Elastic",
-        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port"
+        "Mentor-approved training equipment"
       ],
       "recall": [
-        "rs-threshold",
-        "mc-proportional",
-        "mc-relational"
+        "ef-position",
+        "bd-number"
       ],
       "sections": [
         {
-          "title": "Map distance to an allowed fraction",
-          "text": "For illustration, the stop point is 0.30 m and the slow-down point is 0.70 m. Both need bench verification and do not represent a measured stopping distance. Compare these cases:",
+          "title": "Locate the velocity reading",
+          "text": "In EncoderPractice, find this existing code. **Illustration only — do not add the following code to your project.**",
+          "code": {
+            "file": "EncoderPractice · existing robotPeriodic() excerpt",
+            "copy": false,
+            "text": "StatusSignal<AngularVelocity> velocitySignal = motor.getVelocity();\ndouble velocityRps = velocitySignal.getValueAsDouble();",
+            "parts": [
+              [
+                "getVelocity()",
+                "The Phoenix method returning the velocity status signal."
+              ],
+              [
+                "velocityRps",
+                "The name of the variable holding configured mechanism rotations per second."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Compare requests and feedback",
+          "text": "With the read-only example deployed while Disabled, a stationary motor should report approximately zero velocity. EncoderValid must indicate that the signal status and numbers are usable for this diagnostic exercise.\n\nObserve a mentor-run approved secured motor demonstration with telemetry or examine recorded readings. A requested normalized output of 0.10 does not mean the motor is turning at 10 RPM or at an exact fraction of its maximum speed. Actual speed depends on load and electrical/mechanical conditions."
+        },
+        {
+          "title": "Recognize units",
+          "text": "If a measured value is 5 rotations per second, it is 5 × 60 = 300 rotations per minute (RPM). A negative velocity indicates the opposite direction under the configured sign convention. The next lesson relates motor and mechanism units."
+        }
+      ],
+      "completion": [
+        "I can identify measured velocity and its units.",
+        "I can distinguish a motor output request from measured velocity."
+      ],
+      "refs": [
+        [
+          "Phoenix 6 TalonFX status signals",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/core/CoreTalonFX.html"
+        ]
+      ]
+    },
+    {
+      "id": "ef-gearing",
+      "label": "EF-03",
+      "objective": "ef",
+      "maintenance": {
+        "profile": "roborio-2026",
+        "dependencies": [
+          "Phoenix 6 26.x",
+          "Mentor-verified mechanism geometry"
+        ],
+        "reviewed": "2026-12-31",
+        "status": "draft; actual toolchain/bench validation pending"
+      },
+      "title": "Connect encoder units to mechanism movement",
+      "learn": "Recognize gearing, position reference and unit conversion.",
+      "why": "When we request an angle or speed, we need to know whether the controller measures motor or mechanism motion.",
+      "tools": [
+        "WPILib VS Code (2026)",
+        "2026 Driver Station",
+        "Elastic",
+        "Mentor-approved training equipment",
+        "Mentor-approved mechanism drawing or gear ratio"
+      ],
+      "recall": [
+        "ef-velocity",
+        "ef-position",
+        "oc-constants"
+      ],
+      "sections": [
+        {
+          "title": "Understand the ratio",
+          "text": "Suppose the motor turns five revolutions for one revolution of a mechanism (5:1 reduction). If the reading is raw motor rotations, divide by 5 to obtain mechanism rotations. One mechanism rotation equals 360 degrees.",
           "parts": [
             [
-              "0.30 m or closer",
-              "0.0 — no forward request."
+              "5 motor rotations",
+              "One mechanism rotation in this example."
             ],
             [
-              "0.50 m",
-              "0.5 — half of the approved request."
+              "0.25 mechanism rotations",
+              "90 degrees."
             ],
             [
-              "0.70 m or farther (valid)",
-              "1.0 — full approved request."
-            ],
-            [
-              "Invalid",
-              "0.0 — no forward request."
+              "10 motor rotations per second",
+              "Two mechanism rotations per second, or 120 mechanism RPM."
             ]
           ]
         },
         {
-          "title": "Replace the helper",
-          "text": "Replace the complete forwardLimit() method. Within the transition region the calculation divides the distance above the stop point by the width of the region.",
-          "code": {
-            "file": "Robot.java · forwardLimit()",
-            "copy": false,
-            "highlights": [
-              {
-                "from": 6,
-                "to": 8
-              }
-            ],
-            "text": "private double forwardLimit() {\n    if (!distanceValid || distanceM <= 0.30) {\n        return 0.0;\n    } else if (distanceM >= 0.70) {\n        return 1.0;\n    } else {\n        return (distanceM - 0.30) / (0.70 - 0.30);\n    }\n}",
-            "parts": [
-              [
-                "distanceM - 0.30",
-                "Distance above the stop point."
-              ],
-              [
-                "0.70 - 0.30",
-                "Width of the slow-down region."
-              ],
-              [
-                "return",
-                "The resulting fraction limits a requested output, not actual speed."
-              ]
-            ]
-          }
+          "title": "Check what the device reports",
+          "text": "Phoenix feedback can be configured to report mechanism rotations and mechanism rotations per second using feedback ratios. Ask a mentor to identify the actual sensor source and configured ratio. If the controller already reports mechanism units, do not divide by the gear ratio again. An incorrect conversion or reference can produce unsafe setpoints."
         },
         {
-          "title": "Predict and observe",
+          "title": "Compare with a real mechanism",
+          "text": "The planned position-control subject will use these units to request movement within approved mechanical limits.",
           "steps": [
             {
-              "text": "Keep outputs disabled and build/deploy."
+              "text": "Identify the documented gear ratio and angle reference for the training mechanism with the mentor."
             },
             {
-              "text": "In Elastic compare distance, validity and the allowed fraction as you move the object."
+              "text": "Predict what encoder reading corresponds to a quarter turn using that configuration. Compare with an approved recorded reading or a mentor-supervised demonstration."
             },
             {
-              "text": "Try predicting the fraction for another known distance. Check the example math on paper."
-            },
-            {
-              "text": "With mentor approval, try changing the slow-down point, keeping it greater than the stop point and inside the validated range."
+              "text": "Record the measured unit, direction, reference and ratio. Do not change calibration or controller configuration for this exercise."
             }
           ]
         }
       ],
       "completion": [
-        "I can explain how the fraction is calculated.",
-        "I observed a gradual change in the allowed fraction and zero on invalid/close data."
-      ]
-    },
-    {
-      "id": "rs-hysteresis",
-      "label": "RS-06",
-      "objective": "rs",
-      "maintenance": {
-        "profile": "roborio-2026",
-        "dependencies": [
-          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
-          "Elastic (2026 WPILib tool)",
-          "2026 Driver Station",
-          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
-          "Legacy roboRIO I2C port"
-        ],
-        "reviewed": "2026-12-31",
-        "status": "draft; bench-validation-pending"
-      },
-      "title": "Keep a noisy reading from repeatedly restarting motion",
-      "learn": "Use a remembered blocked flag and separate stop and release thresholds.",
-      "why": "Real readings fluctuate. If the reading bounces above and below the stop point, an output could repeatedly start and stop. We can remember that the robot is blocked until clearance is larger.",
-      "tools": [
-        "WPILib VS Code (2026)",
-        "2026 FRC Driver Station",
-        "Xbox-compatible controller",
-        "Elastic",
-        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port"
+        "I can identify whether a position or velocity refers to motor or mechanism motion.",
+        "I can convert a simple rotation reading to degrees and rotations per second to RPM."
       ],
-      "recall": [
-        "rs-slow",
-        "rs-valid",
-        "mc-boolean",
-        "oc-scope",
-        "oc-method"
-      ],
-      "sections": [
-        {
-          "title": "Choose two thresholds",
-          "text": "[[hysteresis]] means using different thresholds depending on the current state. Our example blocks at 0.30 m and clears at 0.35 m. Within that gap, the previous state decides. These values are illustrative; the mentor must determine actual thresholds."
-        },
-        {
-          "title": "Remember the blocked state",
-          "text": "Add a Boolean field inside the Robot class. It starts blocked, so the first unknown reading cannot authorize movement.",
-          "code": {
-            "file": "Robot.java · fields",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 1
-              }
-            ],
-            "text": "private boolean blocked = true;"
-          }
-        },
-        {
-          "title": "Update the flag before calculating the limit",
-          "text": "Add this method outside other methods. It updates one decision each time the robot reads the sensor.",
-          "code": {
-            "file": "Robot.java · new updateBlocked() method",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 7
-              }
-            ],
-            "text": "private void updateBlocked() {\n    if (!distanceValid || distanceM <= 0.30) {\n        blocked = true;\n    } else if (distanceM >= 0.35) {\n        blocked = false;\n    }\n}",
-            "parts": [
-              [
-                "blocked = true",
-                "Bad data or a close obstacle blocks forward motion."
-              ],
-              [
-                "blocked = false",
-                "Only a valid reading above the release threshold clears the flag."
-              ],
-              [
-                "No final else",
-                "Between the two thresholds, retain the previous value."
-              ]
-            ]
-          }
-        },
-        {
-          "title": "Use the flag in the existing limit",
-          "text": "In forwardLimit(), replace the first if condition with the following while keeping the rest of the method unchanged.",
-          "code": {
-            "file": "Robot.java · first line of forwardLimit() body",
-            "copy": false,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 1
-              }
-            ],
-            "text": "if (blocked || !distanceValid || distanceM <= 0.30) {"
-          }
-        },
-        {
-          "title": "Call the new method in order",
-          "text": "Inside robotPeriodic(), add updateBlocked() immediately after updateDistance(), before publishing ForwardLimit_fraction.",
-          "code": {
-            "file": "Robot.java · inside robotPeriodic()",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 2,
-                "to": 2
-              }
-            ],
-            "text": "updateDistance();\nupdateBlocked();\ndistancePub.set(distanceM);\nvalidPub.set(distanceValid);\nforwardLimitPub.set(forwardLimit());"
-          }
-        },
-        {
-          "title": "Test the remembered state",
-          "text": "This is not a braking or collision-prevention guarantee.",
-          "steps": [
-            {
-              "text": "With outputs disabled, use a suitable test object and observe the dashboard."
-            },
-            {
-              "text": "Approach the stop threshold until the fraction is zero."
-            },
-            {
-              "text": "Move slightly back into the gap; predict whether the fraction remains zero."
-            },
-            {
-              "text": "Move above the release threshold. Record how the displayed fraction changes."
-            },
-            {
-              "text": "Retest invalid data. The blocked flag must remain conservative."
-            }
-          ]
-        }
-      ],
-      "completion": [
-        "I can explain why one threshold is not always enough.",
-        "I observed or traced the blocked state, including invalid data and the hysteresis gap."
-      ]
-    },
-    {
-      "id": "rs-motor",
-      "label": "RS-07",
-      "objective": "rs",
-      "maintenance": {
-        "profile": "roborio-2026",
-        "dependencies": [
-          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
-          "Elastic (2026 WPILib tool)",
-          "2026 Driver Station",
-          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
-          "Legacy roboRIO I2C port",
-          "Phoenix 6 TalonFX"
-        ],
-        "reviewed": "2026-12-31",
-        "status": "draft; bench-validation-pending"
-      },
-      "gitReminder": [
-        "before",
-        "after"
-      ],
-      "title": "Let the sensor limit a motor request",
-      "learn": "Combine the driver’s button request with the allowed fraction.",
-      "why": "We have developed the decision on a disabled rig first. Now we can apply it to an actual motor, with the operator still in control.",
-      "tools": [
-        "WPILib VS Code (2026)",
-        "2026 FRC Driver Station",
-        "Xbox-compatible controller",
-        "Elastic",
-        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port",
-        "Mentor-approved unloaded Talon FX motor training rig"
-      ],
-      "recall": [
-        "rs-hysteresis",
-        "rs-slow",
-        "mc-else",
-        "mm-init",
-        "mm-test"
-      ],
-      "sections": [
-        {
-          "title": "Prepare the motor and controller",
-          "steps": [
-            {
-              "text": "Keep the robot disabled. Ask a mentor to confirm the sensor guard tests passed, the actual stop/release/slow distances, and hardware approvals."
-            },
-            {
-              "text": "Add the motor and controller imports, fields and constructor setup from MC (names motor and controller). Use the verified IDs and assigned USB slot."
-            },
-            {
-              "text": "Keep the REV distance sensor fields, startup code and helpers; use only the mentor-approved output. The example 0.10 is not a safe default."
-            }
-          ]
-        },
-        {
-          "title": "Remember release-to-arm",
-          "text": "Add this field in Robot. A release after enable, disconnect or an invalid/blocked reading is required before the next motor action.",
-          "code": {
-            "file": "Robot.java · fields",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 1
-              }
-            ],
-            "text": "private boolean motorArmed = false;"
-          }
-        },
-        {
-          "title": "Reset on entry",
-          "text": "Add or replace teleopInit().",
-          "code": {
-            "file": "Robot.java · teleopInit()",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 6
-              }
-            ],
-            "text": "@Override\npublic void teleopInit() {\n    motorArmed = false;\n    blocked = true;\n    motor.stopMotor();\n}"
-          }
-        },
-        {
-          "title": "Clear output on exit",
-          "text": "Add or replace teleopExit().",
-          "code": {
-            "file": "Robot.java · teleopExit()",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 5
-              }
-            ],
-            "text": "@Override\npublic void teleopExit() {\n    motorArmed = false;\n    motor.stopMotor();\n}"
-          }
-        },
-        {
-          "title": "Combine request with permission",
-          "text": "Add or replace teleopPeriodic(). Update the sensor before making the motor decision; robotPeriodic() continues to update and show the diagnostic fields while disabled as before. Calling update again here is deliberate so the decision does not rely on the preceding dashboard cycle.",
-          "code": {
-            "file": "Robot.java · teleopPeriodic()",
-            "copy": false,
-            "highlights": [
-              {
-                "from": 6,
-                "to": 15
-              }
-            ],
-            "text": "@Override\npublic void teleopPeriodic() {\n    updateDistance();\n    updateBlocked();\n    double limit = forwardLimit();\n\n    if (!controller.isConnected() || limit <= 0.0) {\n        motorArmed = false;\n        motor.stopMotor();\n    } else if (!controller.getAButton()) {\n        motorArmed = true;\n        motor.stopMotor();\n    } else if (motorArmed) {\n        motor.set(0.10 * limit);\n    } else {\n        motor.stopMotor();\n    }\n}",
-            "parts": [
-              [
-                "0.10 * limit",
-                "The approved maximum multiplied by the distance-based fraction."
-              ],
-              [
-                "motorArmed",
-                "The name of a Boolean flag requiring an observed release while movement is permitted. After an obstacle clears, holding A alone cannot restart the motor."
-              ],
-              [
-                "stopMotor()",
-                "Requests neutral in every other case."
-              ]
-            ]
-          }
-        },
-        {
-          "title": "Test safely on the stationary rig",
-          "text": "Motor motion is optional until all hardware checks pass. Only use a mentor-approved securely mounted unloaded motor, clear area, verified measured limits and accessible cutoff. Keep hands, clothing and loose objects clear. Do not stand in the sensor’s path as the test obstacle.\n\nIf no suitable sensor is available, build and discuss the behavior with the mentor using the disabled dashboard tests; mark actual hardware validation pending.",
-          "steps": [
-            {
-              "text": "Keep disabled while building and deploying; have a mentor inspect the code and verify the validated distances and output/current limits."
-            },
-            {
-              "text": "With the flat test target at a known valid distance and A released, enable Teleop briefly under supervision."
-            },
-            {
-              "text": "Hold A while the mentor positions the target using a safe setup away from moving parts. Observe slower requests and neutral at the threshold."
-            },
-            {
-              "text": "Confirm releasing A stops requests. Confirm after a blocked reading, clearing the target while A remains held does not restart the motor. Release A before starting again."
-            },
-            {
-              "text": "Disable immediately on unexpected behavior and at the end. Do not approach until motion stops and the rig is safe."
-            }
-          ]
-        }
-      ],
-      "completion": [
-        "I can explain requested output versus allowed output.",
-        "I can demonstrate the stopped/slowed request behavior on an approved rig or explain it with the disabled dashboard, with hardware testing still pending if unavailable."
-      ]
-    },
-    {
-      "id": "rd-limit",
-      "label": "RD-01",
-      "objective": "rd",
-      "maintenance": {
-        "profile": "roborio-2026",
-        "dependencies": [
-          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
-          "Elastic (2026 WPILib tool)",
-          "2026 Driver Station",
-          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
-          "Legacy roboRIO I2C port",
-          "Phoenix 6 TalonFX"
-        ],
-        "reviewed": "2026-12-31",
-        "status": "draft; bench-validation-pending"
-      },
-      "gitReminder": [
-        "before",
-        "after"
-      ],
-      "title": "Use distance feedback in a tank-drive project",
-      "learn": "Reuse the sensor reader and conditionally limit forward and turn requests.",
-      "why": "The stationary motor project already calculates permission. Now we can add that same logic to a drivetrain without rewriting the drive calculations.",
-      "tools": [
-        "WPILib VS Code (2026)",
-        "2026 FRC Driver Station",
-        "Xbox-compatible controller",
-        "Elastic",
-        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port",
-        "Mentor-approved tank chassis secured on rated supports, wheels clear of floor"
-      ],
-      "recall": [
-        "rs-motor",
-        "td-methods",
-        "td-inversion"
-      ],
-      "sections": [
-        {
-          "title": "Combine the two working examples",
-          "steps": [
-            {
-              "text": "Create a new practice copy of the tested TankDrive project; do not change the competition program or the original practice project."
-            },
-            {
-              "text": "With the robot disabled, add the approved REV 2m Distance Sensor SDK to the new project as in [Read a distance sensor](#rs-distance). Copy the sensor-specific imports, fields and `updateDistance()`, `updateBlocked()` and `forwardLimit()` helpers from DistancePractice. Do not copy the single motor, controller, motorArmed or single-motor Teleop methods. Keep your existing drive() and centered() helpers and verified motor IDs."
-            },
-            {
-              "text": "Copy the sensor startup statement `distanceSensor.setAutomaticMode(true);` into the existing `robotInit()` (create the method once if absent). Copy the sensor telemetry publishers and `robotPeriodic()` calls from DistancePractice; do not create duplicate publishers or methods. Verify the I2C port for the new rig."
-            },
-            {
-              "text": "Ask your mentor to verify safe sensor mounting, front direction and field of view. The sensor must be on the stationary supported chassis. Confirm the sensor measurement and validity on Elastic before enabling any motor."
-            }
-          ]
-        },
-        {
-          "title": "Start with forward-only assistance",
-          "text": "For this first demonstration, permit straight movement only. Do not turn or reverse yet. Use the existing centered() helper and drive() helper. The direction of the reverse escape comes next."
-        },
-        {
-          "title": "Require centered controls after mode entry",
-          "text": "Add a new field next to other fields.",
-          "code": {
-            "file": "Robot.java · fields",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 1
-              }
-            ],
-            "text": "private boolean driveArmed = false;"
-          }
-        },
-        {
-          "title": "Reset the permission on Teleop entry",
-          "text": "Add or replace teleopInit(). Keep the existing teleopExit() neutral requests for both motors; also set driveArmed = false there.",
-          "code": {
-            "file": "Robot.java · teleopInit()",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 7
-              }
-            ],
-            "text": "@Override\npublic void teleopInit() {\n    driveArmed = false;\n    blocked = true;\n    leftMotor.stopMotor();\n    rightMotor.stopMotor();\n}"
-          }
-        },
-        {
-          "title": "Limit forward before driving",
-          "text": "Replace teleopPeriodic(), leaving the existing drive() calculation and limits unchanged. Use the updated sensor values before deciding.",
-          "code": {
-            "file": "Robot.java · teleopPeriodic()",
-            "copy": false,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 22
-              }
-            ],
-            "text": "@Override\npublic void teleopPeriodic() {\n    updateDistance();\n    updateBlocked();\n    double limit = forwardLimit();\n\n    if (!controller.isConnected() || limit <= 0.0) {\n        driveArmed = false;\n        drive(0.0, 0.0);\n    } else {\n        double forward = centered(-controller.getLeftY());\n        double turn = centered(controller.getLeftX());\n        if (forward == 0.0 && turn == 0.0) {\n            driveArmed = true;\n        }\n        if (driveArmed) {\n            drive(Math.max(0.0, forward) * limit, 0.0);\n        } else {\n            drive(0.0, 0.0);\n        }\n    }\n}",
-            "parts": [
-              [
-                "Math.max(0.0, forward)",
-                "For now ignores negative values. Positive is robot-forward after verified motor inversion."
-              ],
-              [
-                "limit",
-                "The name of the local variable holding the fraction that scales down forward intent. The existing drive helper also shapes it and applies the motor-output ceiling."
-              ],
-              [
-                "drive(..., 0.0)",
-                "Requests no turn; avoids driving one wheel forward while the obstacle blocks motion."
-              ]
-            ]
-          }
-        },
-        {
-          "title": "Test on supports only",
-          "text": "Keep the chassis secured on suitable rated supports with all wheels clear of the floor. Use a flat test target, never a person. Confirm the validated distance limits, hardware cutoff, current and output limits, wheel direction and clear test area with a mentor. Do not test this lesson on the floor.",
-          "steps": [
-            {
-              "text": "Build and deploy while disabled."
-            },
-            {
-              "text": "Confirm the dashboard shows valid measurements and the correct forward-limit response."
-            },
-            {
-              "text": "With sticks centered, enable briefly under mentor supervision. Try a forward request at valid distance, then while the mentor safely positions the target in the slow/stop regions."
-            },
-            {
-              "text": "Confirm both sides request zero at close or invalid reading, and clearing the target while the stick is held does not restart movement."
-            },
-            {
-              "text": "Disable and save your progress."
-            }
-          ]
-        }
-      ],
-      "completion": [
-        "I integrated the sensor functions without replacing the existing drive math.",
-        "I verified or explained straight-forward requests and stop behavior on the supported chassis."
-      ]
-    },
-    {
-      "id": "rd-reverse",
-      "label": "RD-02",
-      "objective": "rd",
-      "maintenance": {
-        "profile": "roborio-2026",
-        "dependencies": [
-          "WPILib 2026 NetworkTables (NT4) / TimedRobot",
-          "Elastic (2026 WPILib tool)",
-          "2026 Driver Station",
-          "REV 2m Distance Sensor SDK 2026.0.0 / Rev2mDistanceSensor",
-          "Legacy roboRIO I2C port",
-          "Phoenix 6 TalonFX"
-        ],
-        "reviewed": "2026-12-31",
-        "status": "draft; bench-validation-pending"
-      },
-      "gitReminder": [
-        "before",
-        "after"
-      ],
-      "title": "Allow a deliberate reverse escape",
-      "learn": "Preserve a limited reverse request when valid front data shows an obstacle; recognize direction and turn limitations.",
-      "why": "A robot that stops when it approaches an obstacle should be able to back away deliberately. A front-facing sensor cannot guarantee the path behind or to the side is clear.",
-      "tools": [
-        "WPILib VS Code (2026)",
-        "2026 FRC Driver Station",
-        "Xbox-compatible controller",
-        "Elastic",
-        "REV 2m Distance Sensor (REV-31-1505) on mentor-verified roboRIO I2C port",
-        "Mentor-approved tank chassis secured on rated supports, wheels clear of floor"
-      ],
-      "recall": [
-        "rd-limit",
-        "td-arcade",
-        "rs-hysteresis"
-      ],
-      "sections": [
-        {
-          "title": "Choose the priorities",
-          "text": "- Disconnected controller or invalid front data: no movement; center controls after recovery.\n- Valid front data and close obstacle: no forward movement or turning, allow an approved slow reverse only after a deliberate centered-stick rearm.\n- Valid reading outside the close region: scale positive forward movement. Suppress turning anywhere inside the slow-down region so a turn cannot defeat the forward limit.\n- Reverse is limited, but a front sensor cannot check the rear. Driver and mentor must verify clearance.\n\nAfter this training example, more advanced systems will handle geometry, side coverage, acceleration and different mechanisms. This is assistance, not guaranteed collision prevention."
-        },
-        {
-          "title": "Remember forward permission separately",
-          "text": "Add a field. This lets us require a centered driver request before restarting forward after a stop, while still allowing a deliberate reverse escape. In teleopInit() and teleopExit(), set forwardArmed = false next to driveArmed = false.",
-          "code": {
-            "file": "Robot.java · fields",
-            "copy": true,
-            "highlights": [
-              {
-                "from": 1,
-                "to": 1
-              }
-            ],
-            "text": "private boolean forwardArmed = false;"
-          }
-        },
-        {
-          "title": "Choose a request based on direction",
-          "text": "Replace teleopPeriodic() with this version. The reverse cap 0.25 is a fraction of the existing approved drive request; it is illustrative, not a safe default.",
-          "code": {
-            "file": "Robot.java · teleopPeriodic()",
-            "copy": false,
-            "highlights": [
-              {
-                "from": 23,
-                "to": 31
-              }
-            ],
-            "text": "@Override\npublic void teleopPeriodic() {\n    updateDistance();\n    updateBlocked();\n    double limit = forwardLimit();\n\n    if (!controller.isConnected() || !distanceValid) {\n        driveArmed = false;\n        forwardArmed = false;\n        drive(0.0, 0.0);\n        return;\n    }\n\n    double forward = centered(-controller.getLeftY());\n    double turn = centered(controller.getLeftX());\n    if (forward == 0.0 && turn == 0.0) {\n        driveArmed = true;\n        forwardArmed = limit > 0.0;\n    }\n    if (limit <= 0.0) {\n        forwardArmed = false;\n        if (forward > 0.0 || turn != 0.0) {\n            driveArmed = false;\n        }\n    }\n\n    if (!driveArmed) {\n        drive(0.0, 0.0);\n    } else if (forward < 0.0) {\n        drive(Math.max(-0.25, forward), 0.0);\n    } else if (forwardArmed && limit > 0.0) {\n        if (limit < 1.0) {\n            turn = 0.0;\n        }\n        drive(forward * limit, turn);\n    } else {\n        drive(0.0, 0.0);\n    }\n}",
-            "parts": [
-              [
-                "return;",
-                "Ends this call early after neutral output when controller or sensor data is invalid."
-              ],
-              [
-                "Math.max(-0.25, forward)",
-                "Choose the less-negative request; limits reverse intent rather than allowing the full range."
-              ],
-              [
-                "if (limit < 1.0)",
-                "Suppress turning when the available forward fraction is below one."
-              ],
-              [
-                "forwardArmed",
-                "The name of a Boolean flag requiring a centered input while forward is permitted before restarting after a full stop. A blocked forward or turn request also clears driveArmed; center before trying reverse."
-              ]
-            ]
-          }
-        },
-        {
-          "title": "Predict then test on supports",
-          "text": "Keep the supported-chassis checks from RD-01. Use a non-human test object and no floor travel in this lesson.\n\nA real floor demonstration is optional and requires a separate mentor-approved procedure, clearance and physical stop capability. No student or bystander is a test target.",
-          "steps": [
-            {
-              "text": "Build and deploy disabled with mentor approval. Verify range, stop/release distances, output limits and rear/side clearance assumptions."
-            },
-            {
-              "text": "With centered controls, enable briefly. Confirm forward is reduced/stopped with the near target and turning is suppressed."
-            },
-            {
-              "text": "Center controls and gently request reverse. Check both sides move in reverse, not turn. Center again."
-            },
-            {
-              "text": "Clear the target. Verify a held forward stick cannot restart forward after the stop until centered."
-            },
-            {
-              "text": "Confirm invalid sensor data or controller disconnect results in neutral, using an approved non-live-wiring test or simulation."
-            },
-            {
-              "text": "Disable and commit the version."
-            }
-          ]
-        },
-        {
-          "title": "Where this takes us",
-          "text": "You have combined a physical sensor, live telemetry, Boolean conditions and drivetrain control. The same pattern is useful for mechanisms: read a sensor, decide which movements are allowed, and apply the decision to a driver or automatic request."
-        }
-      ],
-      "completion": [
-        "I can explain why forward and reverse are handled differently.",
-        "I demonstrated or traced all close/clear/invalid cases and saved the assisted-drive project."
+      "refs": [
+        [
+          "Phoenix 6 TalonFX feedback signals",
+          "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/core/CoreTalonFX.html"
+        ]
       ]
     }
   ]

@@ -1,0 +1,553 @@
+{
+  "team": {
+    "name": "Vi-Bots",
+    "number": "5167",
+    "logo": "assets/logo.svg"
+  },
+  "gitReminders": {
+    "before": {
+      "title": "Before you change code",
+      "items": [
+        "Open the correct project and branch. Check Source Control for unsaved changes.",
+        "If this repository is connected to GitHub, pull the latest changes (get new commits from GitHub) before you begin. If you have uncommitted changes or Git reports a conflict, ask your mentor before pulling or discarding anything."
+      ],
+      "links": [
+        "gs-git-init",
+        "gs-github"
+      ]
+    },
+    "after": {
+      "title": "Stopping for today?",
+      "items": [
+        "Save your files. Build or test your code when appropriate, then commit a meaningful checkpoint with a short message.",
+        "If your project has an approved GitHub repository, push your commits (send your local commits to GitHub) so the online copy is up to date. If the project is local-only, a local commit is enough."
+      ],
+      "links": [
+        "gs-first-commit",
+        "gs-github"
+      ]
+    }
+  },
+  "objectives": [
+    {
+      "id": "gs",
+      "requires": [],
+      "recommendedNext": "mm",
+      "title": "Getting started",
+      "goal": "Open the tools, create your first project, and save a working version of your code.",
+      "lessons": [
+        "gs-tools",
+        "gs-open-editor",
+        "gs-project",
+        "gs-open-project",
+        "gs-git-init",
+        "gs-first-commit",
+        "gs-github"
+      ]
+    },
+    {
+      "id": "mm",
+      "requires": [
+        "gs"
+      ],
+      "recommendedNext": "mc",
+      "title": "Make a motor move",
+      "goal": "Write and deploy Java code that moves a real motor, then experiment with its output.",
+      "lessons": [
+        "mm-anatomy",
+        "mm-hardware",
+        "mm-import",
+        "mm-declare",
+        "mm-init",
+        "mm-output",
+        "mm-connect",
+        "mm-deploy",
+        "mm-test",
+        "mm-experiment"
+      ]
+    },
+    {
+      "id": "bg",
+      "requires": [
+        "gs"
+      ],
+      "recommendedNext": "mm",
+      "title": "Basic Git",
+      "goal": "Save, share and recover your practice code using Git.",
+      "lessons": [
+        "bg-diff",
+        "bg-sync",
+        "bg-history"
+      ]
+    },
+    {
+      "id": "dbg",
+      "requires": [
+        "gs"
+      ],
+      "recommendedNext": "mm",
+      "title": "Basic Debugging",
+      "goal": "Find and fix common beginner programming mistakes.",
+      "lessons": [
+        "dbg-read",
+        "dbg-syntax",
+        "dbg-scope"
+      ]
+    },
+    {
+      "id": "mc",
+      "requires": [
+        "mm"
+      ],
+      "recommendedNext": "oc",
+      "title": "Control a motor with a controller",
+      "goal": "Use buttons and joystick inputs to control a motor.",
+      "lessons": [
+        "mc-usb",
+        "mc-controller",
+        "mc-boolean",
+        "mc-if",
+        "mc-else",
+        "mc-else-if",
+        "mc-axis",
+        "mc-relational",
+        "mc-proportional",
+        "mc-deadband"
+      ]
+    },
+    {
+      "id": "oc",
+      "requires": [
+        "mc"
+      ],
+      "recommendedNext": "td",
+      "title": "Organize your code",
+      "goal": "Make your working motor program easier to read and change without changing how it behaves.",
+      "lessons": [
+        "oc-scope",
+        "oc-constants",
+        "oc-method",
+        "oc-return"
+      ]
+    },
+    {
+      "id": "td",
+      "requires": [
+        "oc"
+      ],
+      "title": "Drive a tank robot",
+      "goal": "Combine two motors into a controllable drivetrain.",
+      "lessons": [
+        "td-two-motors",
+        "td-inversion",
+        "td-tank",
+        "td-arcade",
+        "td-normalize",
+        "td-scale",
+        "td-methods"
+      ]
+    },
+    {
+      "id": "bd",
+      "requires": [
+        "mc"
+      ],
+      "title": "See what your robot is doing",
+      "goal": "Send live feedback to a dashboard.",
+      "lessons": [
+        "bd-open",
+        "bd-boolean",
+        "bd-number",
+        "bd-labels",
+        "bd-update",
+        "bd-topics"
+      ],
+      "recommendedNext": "rs"
+    },
+    {
+      "id": "am",
+      "requires": [
+        "oc"
+      ],
+      "title": "Automate motor movement",
+      "goal": "Use timing and code to create repeatable movement.",
+      "lessons": [
+        "am-sequence",
+        "am-for",
+        "am-while",
+        "am-periodic",
+        "am-state",
+        "am-timer",
+        "am-pulse",
+        "am-trigger",
+        "am-phases",
+        "am-repeat",
+        "am-helper"
+      ]
+    },
+    {
+      "id": "rs",
+      "requires": [
+        "bd",
+        "oc"
+      ],
+      "title": "Respond to sensors",
+      "goal": "Read a distance sensor, display feedback, and safely limit a motor request.",
+      "lessons": [
+        "rs-distance",
+        "rs-display",
+        "rs-valid",
+        "rs-threshold",
+        "rs-slow",
+        "rs-hysteresis",
+        "rs-motor"
+      ],
+      "recommendedNext": "rd"
+    },
+    {
+      "id": "rd",
+      "requires": [
+        "rs",
+        "td"
+      ],
+      "title": "Use distance feedback while driving",
+      "goal": "Apply the distance-based forward limit to the tank drive while preserving a deliberate reverse escape.",
+      "lessons": [
+        "rd-limit",
+        "rd-reverse"
+      ]
+    }
+  ],
+  "terms": {
+    "editor": {
+      "name": "Code editor",
+      "definition": "An application where you write, read and change source code.",
+      "lesson": "gs-tools"
+    },
+    "project": {
+      "name": "Project",
+      "definition": "A folder of related files that together make up your robot program.",
+      "lesson": "gs-project",
+      "section": "Choose the starter project"
+    },
+    "wpilib": {
+      "name": "WPILib",
+      "definition": "A collection of tools and code libraries designed for programming FIRST Robotics Competition robots.",
+      "lesson": "gs-tools",
+      "section": "Identify the programming tools"
+    },
+    "build": {
+      "name": "Build",
+      "definition": "Turn source code into a form the computer can run and check for errors that prevent it from building.",
+      "lesson": "gs-open-project",
+      "section": "Build the starter program"
+    },
+    "git": {
+      "name": "Git",
+      "definition": "A version control tool that records changes, lets you recover earlier versions, and helps multiple people work on and combine changes to the same project.",
+      "lesson": "gs-git-init",
+      "section": "Initialize the repository"
+    },
+    "repo": {
+      "name": "Repository",
+      "definition": "A project folder whose file history is managed by Git.",
+      "lesson": "gs-git-init"
+    },
+    "commit": {
+      "name": "Commit",
+      "definition": "A saved snapshot of selected changes in Git, with a short description of what changed.",
+      "lesson": "gs-first-commit"
+    },
+    "github": {
+      "name": "GitHub",
+      "definition": "An online service that hosts Git repositories so team members can share code, work from different computers, and review proposed changes. It is separate from Git itself.",
+      "lesson": "gs-github",
+      "section": "Understand how the team shares code"
+    },
+    "class": {
+      "name": "Class",
+      "definition": "A description of a kind of object, containing code and data that belong together.",
+      "lesson": "mm-anatomy",
+      "section": "Recognize the structure"
+    },
+    "method": {
+      "name": "Method",
+      "definition": "A named block of code that performs a task when it is called. Some methods are called automatically by the robot framework.",
+      "lesson": "mm-anatomy",
+      "section": "Recognize the structure"
+    },
+    "import": {
+      "name": "Import",
+      "definition": "Lets Java refer to a class from another package by its shorter class name.",
+      "lesson": "mm-import",
+      "section": "Add the import"
+    },
+    "variable": {
+      "name": "Variable",
+      "definition": "A named place in code that can hold a value or a reference to an object.",
+      "lesson": "mm-declare"
+    },
+    "type": {
+      "name": "Type",
+      "definition": "Specifies what kind of value or object a variable can refer to and how it can be used.",
+      "lesson": "mm-declare"
+    },
+    "identifier": {
+      "name": "Identifier",
+      "definition": "A name used in code to identify something, such as a variable, class or method.",
+      "lesson": "mm-declare"
+    },
+    "private": {
+      "name": "private",
+      "definition": "Limits direct access to the field to its declaring class.",
+      "lesson": "mm-declare",
+      "section": "Declare the variable"
+    },
+    "semicolon": {
+      "name": "Semicolon",
+      "definition": "Marks the end of many Java statements, including the field declaration in this lesson.",
+      "lesson": "mm-declare",
+      "section": "Declare the variable"
+    },
+    "controller": {
+      "name": "Motor controller",
+      "definition": "Hardware that regulates the electrical power sent to a motor. A software object can communicate with that controller.",
+      "lesson": "mm-hardware"
+    },
+    "library": {
+      "name": "Library",
+      "definition": "A collection of reusable software that a program can use instead of writing everything from scratch.",
+      "lesson": "mm-hardware",
+      "section": "Check the project's library"
+    },
+    "can": {
+      "name": "CAN bus",
+      "definition": "A communication network that allows the robot controller and connected devices to exchange messages.",
+      "lesson": "mm-init",
+      "section": "Find the device ID"
+    },
+    "canid": {
+      "name": "CAN ID",
+      "definition": "A configured identification number for a device on a CAN bus. Verify it against the actual physical hardware.",
+      "lesson": "mm-init",
+      "section": "Find the device ID"
+    },
+    "initialize": {
+      "name": "Initialization",
+      "definition": "Giving a variable its initial useful value or preparing an object for use.",
+      "lesson": "mm-init",
+      "section": "Create the object"
+    },
+    "argument": {
+      "name": "Argument",
+      "definition": "Information supplied inside the parentheses when calling a method or constructor.",
+      "lesson": "mm-init",
+      "section": "Create the object"
+    },
+    "teleop": {
+      "name": "Teleop",
+      "definition": "The robot operating mode intended for driver control.",
+      "lesson": "mm-output",
+      "section": "Find teleopPeriodic()"
+    },
+    "output": {
+      "name": "Motor output",
+      "definition": "A request for motor controller output; a normalized output value does not promise a particular measured speed.",
+      "lesson": "mm-output",
+      "section": "Understand the number"
+    },
+    "boolean": {
+      "name": "Boolean",
+      "definition": "A value that has only two possibilities: true or false.",
+      "lesson": "mc-boolean"
+    },
+    "condition": {
+      "name": "Condition",
+      "definition": "An expression that produces true or false, used to decide whether a block of code should run.",
+      "lesson": "mc-if"
+    },
+    "axis": {
+      "name": "Axis",
+      "definition": "A numeric input representing movement of one part of a controller, such as up and down on a stick.",
+      "lesson": "mc-axis"
+    },
+    "deadband": {
+      "name": "Deadband",
+      "definition": "A range around zero that is treated as zero, so small unwanted inputs do not request movement.",
+      "lesson": "mc-deadband"
+    },
+    "deploy": {
+      "name": "Deploy",
+      "definition": "Transfer the built robot program to the robot controller so it can run there.",
+      "lesson": "mm-deploy",
+      "section": "Deploy to the training roboRIO"
+    },
+    "differential": {
+      "name": "Differential drive",
+      "definition": "A drivetrain with independent left and right sides. The difference between their movement turns the robot.",
+      "lesson": "td-two-motors"
+    },
+    "inversion": {
+      "name": "Motor inversion",
+      "definition": "A motor-controller setting that changes which physical direction corresponds to a positive output request.",
+      "lesson": "td-inversion"
+    },
+    "tankdrive": {
+      "name": "Tank steering",
+      "definition": "A control scheme where each joystick input independently controls one side of a differential drivetrain.",
+      "lesson": "td-tank"
+    },
+    "arcadedrive": {
+      "name": "Arcade steering",
+      "definition": "A control scheme where the driver requests forward movement and turning, and code converts those requests into left and right outputs.",
+      "lesson": "td-arcade"
+    },
+    "normalization": {
+      "name": "Normalization",
+      "definition": "Scaling both output requests by the same factor when needed to keep them inside their allowed range while preserving their ratio.",
+      "lesson": "td-normalize"
+    },
+    "constant": {
+      "name": "Constant",
+      "definition": "A named value that stays fixed during execution. Java commonly uses static final for shared numeric constants; final prevents reassignment.",
+      "lesson": "oc-constants",
+      "section": "Declare two constants"
+    },
+    "parameter": {
+      "name": "Parameter",
+      "definition": "A named input declared by a method. A caller supplies an argument for it when calling the method.",
+      "lesson": "oc-method",
+      "section": "Define the helper"
+    },
+    "double": {
+      "name": "double",
+      "definition": "A Java numeric type that can represent values with decimal places.",
+      "lesson": "mm-declare"
+    },
+    "int": {
+      "name": "int",
+      "definition": "A Java numeric type for whole numbers (integers).",
+      "lesson": "mm-declare"
+    },
+    "return_value": {
+      "name": "Return value",
+      "definition": "The result a method gives back to its caller. Its declared return type determines what type of value it can return; void means no value.",
+      "lesson": "oc-return",
+      "section": "Write a method that calculates deadband"
+    },
+    "loop": {
+      "name": "Loop",
+      "definition": "A block of code repeated while a condition permits it.",
+      "lesson": "am-for",
+      "section": "Trace the counter"
+    },
+    "iteration": {
+      "name": "Iteration",
+      "definition": "One repetition of a loop or recurring task.",
+      "lesson": "am-for",
+      "section": "Trace the counter"
+    },
+    "periodic": {
+      "name": "Periodic method",
+      "definition": "A method called repeatedly by the robot framework at a scheduled interval.",
+      "lesson": "mm-output",
+      "section": "Find teleopPeriodic()"
+    },
+    "state": {
+      "name": "State",
+      "definition": "Information remembered by a program to describe what it is doing now.",
+      "lesson": "oc-scope",
+      "section": "Print only once"
+    },
+    "flag": {
+      "name": "Flag",
+      "definition": "A Boolean variable used to remember a yes/no condition.",
+      "lesson": "oc-scope",
+      "section": "Add a field to remember a message"
+    },
+    "timer": {
+      "name": "Timer",
+      "definition": "An object used to measure elapsed time; checking it need not block the robot loop.",
+      "lesson": "am-timer",
+      "section": "Start at program startup"
+    },
+    "trigger": {
+      "name": "Trigger",
+      "definition": "An event or condition that starts an action.",
+      "lesson": "am-trigger",
+      "section": "Trace the state"
+    },
+    "topic": {
+      "name": "Topic",
+      "definition": "A named NetworkTables data channel with an associated data type.",
+      "lesson": "bd-boolean",
+      "section": "Create a place for the value"
+    },
+    "publisher": {
+      "name": "Publisher",
+      "definition": "Code that sends values to a NetworkTables topic.",
+      "lesson": "bd-boolean",
+      "section": "Create a place for the value"
+    },
+    "networktables": {
+      "name": "NetworkTables",
+      "definition": "A network protocol and library for sharing named typed data between robot software and other devices.",
+      "lesson": "bd-topics",
+      "section": "Understand how the values travel"
+    },
+    "subscriber": {
+      "name": "Subscriber",
+      "definition": "A program or object receiving values published to a NetworkTables topic.",
+      "lesson": "bd-topics",
+      "section": "Understand how the values travel"
+    },
+    "measurement": {
+      "name": "Measurement",
+      "definition": "A numerical observation of a physical property, with a unit such as meters.",
+      "lesson": "rs-distance",
+      "section": "Recognize the unit"
+    },
+    "stale": {
+      "name": "Stale reading",
+      "definition": "An old measurement that may no longer represent the current situation.",
+      "lesson": "rs-valid",
+      "section": "Distinguish three checks"
+    },
+    "threshold": {
+      "name": "Threshold",
+      "definition": "A value used to decide when behavior should change.",
+      "lesson": "rs-threshold",
+      "section": "Decide what is allowed"
+    },
+    "hysteresis": {
+      "name": "Hysteresis",
+      "definition": "Using distinct transition thresholds so small fluctuations do not repeatedly switch state.",
+      "lesson": "rs-hysteresis",
+      "section": "Choose two thresholds"
+    },
+    "field": {
+      "name": "Field",
+      "definition": "A variable declared inside a class but outside its methods. An instance field retains its value between calls while the object exists.",
+      "lesson": "oc-scope",
+      "section": "Find where the variables live"
+    },
+    "local_variable": {
+      "name": "Local variable",
+      "definition": "A variable declared inside a method or block, available within its scope. Its declaration is executed each time the program reaches it.",
+      "lesson": "oc-scope",
+      "section": "Find where the variables live"
+    },
+    "scope": {
+      "name": "Scope",
+      "definition": "The part of a program where a declared name can be used.",
+      "lesson": "oc-scope",
+      "section": "Find where the variables live"
+    },
+    "refactoring": {
+      "name": "Refactoring",
+      "definition": "Reorganizing code without intentionally changing its observable behavior.",
+      "lesson": "oc-return",
+      "section": "Verify the refactoring"
+    }
+  }
+}

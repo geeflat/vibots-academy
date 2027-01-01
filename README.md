@@ -108,9 +108,11 @@ Instructional review: short paragraphs and flat Markdown bullets render as disti
 ### Automation and sensor branches
 
 - AM (11 lessons): print-only Java sequencing/loops, persistent fields and flags, WPILib timing, bounded button-triggered movement, cancellation, repetition and helper methods. Requires OC (which requires MC), not TD.
-- BD (6 lessons): Elastic read-only widgets and NetworkTables typed publishers, labels, live updates and topic browsing. Requires MC.
-- RS (7 lessons): stationary distance reading, telemetry, validity/freshness, threshold, proportional limiting, hysteresis, motor permission. Requires BD and OC (both require MC). The team-confirmed standard training sensor is the REV 2m Distance Sensor (REV-31-1505), as used by the 2024 robot. RS-01 and RS-03 use its 2026.0.0 SDK, I2C port, explicit millimeter-to-meter conversion, validity flag and measurement timestamp. The remaining distance/validity interface is unchanged.
-- RD (2 lessons): joins TD and RS for straight-ahead distance-limited driving and deliberate reverse escape. Supported-wheel testing first; additional approval and test planning required for any floor use. Not guaranteed collision prevention.
+- BD (3 core lessons): connect Elastic and interpret Boolean/numeric telemetry using the supplied read-only example. Requires MC.
+- RS (3 core lessons): read the REV 2m sensor, interpret distance/validity, and change a diagnostic threshold. Requires BD, OC and EI. The original full validity guard is retained in the supplied DistancePractice example; it is not taught line by line in the core route.
+- EI (5 core lessons): legacy power and signal hardware, mentor-supervised de-energized practice wiring, CAN/I2C, device identification and verified device configuration with Phoenix Tuner X, code verification. Requires MM.
+- EF (3 core lessons): Talon FX position and velocity feedback, status, direction, gearing and units; requires BD, OC and EI. All training templates are read-only and actual compilation/hardware validation is pending.
+- Earlier BD/RS/RD materials (including full publisher, validation, hysteresis and distance-assisted drive exercises) are preserved in archive/ with XX- filenames. RD is inactive until the advanced sensor route is rebuilt. AM remains an available optional subject.
 
 All are draft lessons for the 2026 legacy roboRIO environment. The site build checks links and structure, not hardware correctness or compilation of Java excerpts. Verify installed Phoenix 6/WPILib versions, real hardware, actual limits, sensor freshness/health behavior and safe cancellation before student use. The 2027 port is a separate compatibility review; the REV 2026.0.0 SDK native library is for roboRIO (linuxathena), not confirmed on Systemcore. School IT/mentors: stage the [REV 2026 SDK ZIP](https://github.com/REVrobotics/2m-Distance-Sensor/releases/tag/v2026.0.0) and install the offline vendor library and Maven files before students receive laptops, following the [official installation instructions](https://github.com/REVrobotics/2m-Distance-Sensor/tree/v2026.0.0).
 
@@ -124,3 +126,5 @@ Additional real capture requests (do not fabricate):
 OC review: explicit scope/placement illustrations, a runtime field-vs-local trace, preservation of approved settings, argument/parameter and nested-call traces, and a collapsed, non-copyable cumulative reference in OC-04. TD-07 reuses a named deadband constant. No objective dependencies or lesson IDs changed.
 
 Practical learning pattern: TD-02, AM-07 and RS-03 now follow Observe → Deconstruct → Experiment using complete working examples, functional explanations and approved adjustment exercises. Foundational concepts still use Build → Explain → Experiment. No prerequisite or lesson-ID changes; original motor and sensor guard logic retained.
+
+First-year Stage 2 follows TD → EI → BD → RS → EF as a recommendation, not a universal gate. EI, BD and EF may be taken independently as prerequisites allow. Templates in examples/stage2/ are Robot.java sources for newly created projects, not complete Gradle projects.

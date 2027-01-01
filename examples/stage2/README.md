@@ -1,0 +1,9 @@
+# Stage 2 read-only templates (2026 legacy roboRIO)
+
+Each directory contains a single Robot.java for a **new, separate** WPILib 2026 Java Timed Robot practice project with the standard frc.robot package. The files are not complete Gradle projects. Create the respective project using GS, initialize Git, install the assigned vendor library if needed, and replace only the new project's src/main/java/frc/robot/Robot.java. Never replace competition code. Verify the assigned package, controller USB slot, CAN ID and bus, I2C port, feedback configuration and actual hardware with a mentor before deployment. All three examples have no motor-output calls. Keep Driver Station Disabled throughout read-only tests.
+
+- DashboardPractice: WPILib only, Xbox controller; Training/ControllerConnected, AHeld, RequestedOutput.
+- DistancePractice: legacy roboRIO and REV 2m Distance Sensor SDK 2026.0.0 (not REVLib); Training/Distance_m, DistanceValid, ObjectNear. The complete guard is diagnostic only. A false ObjectNear is not proof of clearance.
+- EncoderPractice: Phoenix 6 26.x Talon FX; Training/Position_rot, Velocity_rps, EncoderValid. Values are configured mechanism units, not necessarily raw motor-shaft units. Mentor verifies sensor source/ratios and bus. The validity flag checks signal status and finite numbers; not safety-rated or a complete freshness guard. For moving observations, a mentor may add the same read-only telemetry to a separately validated MC-10 training program and operate the secured rig with the established safety procedure. Do not run a new motor-control program solely to obtain encoder feedback.
+
+Use Elastic read-only widgets. The templates and lesson steps are draft examples; actual WPILib compilation and hardware/firmware validation are pending. When equipment is unavailable, discuss expected observations with a mentor and mark hardware validation pending. Recheck versions and hardware when moving to the 2027 stack.
