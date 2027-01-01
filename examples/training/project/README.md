@@ -20,7 +20,7 @@ All Java paths above except the test are under `src/main/java/frc/robot/`. The n
 ## Start on a laptop, no robot needed
 
 1. Open this exact project folder in the **2026** WPILib VS Code installation (Java 17). The project pins WPILib/GradleRIO 2026.2.1, Phoenix 6 26.3.1, and REV 2m Distance Sensor 2026.0.0. Ask a mentor if the installed version differs.
-2. For REV's 2m sensor, the mentor must install the official 2026 SDK and its Maven artifacts per the [REV installation instructions](https://github.com/REVrobotics/2m-Distance-Sensor/tree/v2026.0.0). The native sensor is only used on a real roboRIO; it is never instantiated during desktop simulation.
+2. For REV's 2m sensor, the mentor must install the official 2026 SDK and its Maven artifacts per the [REV installation instructions](https://github.com/REVrobotics/2m-Distance-Sensor/tree/v2026.0.0). The native sensor is only used on a real roboRIO; it is never instantiated during desktop simulation. The official 2026.0.0 Java JAR targets Java 21 (class file 65), which cannot be compiled by the WPILib 2026 JDK 17 (class file 61). Until a compatible upstream release is available, the project compiles the unchanged BSD-licensed Java source from the v2026.0.0 tag under vendor-src/rev2m-java17, with the original 2026 JNI dependency retained. Do not replace or update the project’s modified REV2mDistanceSensor.json from the dependency manager; its Java dependency list is intentionally empty. The installed system-wide SDK files need not be changed.
 3. Use WPILib's Build Robot Code command (or run `gradlew.bat build` on Windows). Run the unit tests with `gradlew.bat test` (or `./gradlew test` on Linux/macOS). Dependency downloads may be needed on the first build.
 4. Use WPILib's Simulate Robot Code command (or `gradlew.bat simulateJava`). In the simulation GUI, configure an Xbox-compatible joystick in slot 0. Use keyboard/gamepad simulation as appropriate.
 5. Open Elastic on the local machine; connect to the local NT4 server (localhost / 127.0.0.1). Inspect the `Training` table. Do not connect to or deploy to a physical robot for this exercise.
@@ -84,7 +84,7 @@ All topics are under `/Training/`; configure read-only widgets. A mentor-exporte
 
 ## Provenance
 
-Base GradleRIO build, wrapper scripts/JAR, VS Code and Main.java scaffold adapted from the manufacturer's [2026 Phoenix6 Java ArcadeDrive example](https://github.com/CrossTheRoadElec/Phoenix6-Examples/tree/main/java/ArcadeDrive). Retained WPILib BSD license in WPILib-License.md. Phoenix vendordep is from that example (26.3.1). REV vendordep is the [official v2026.0.0 file](https://github.com/REVrobotics/2m-Distance-Sensor/blob/v2026.0.0/Source/vendordeps/REV2mDistanceSensor.json). Team number is changed to 5167; robot and training support classes are original training code. No season-specific competition source was copied. The 2026 versions are pinned intentionally for reproducibility, not automatically updated to the latest season.
+Base GradleRIO build, wrapper scripts/JAR, VS Code and Main.java scaffold adapted from the manufacturer's [2026 Phoenix6 Java ArcadeDrive example](https://github.com/CrossTheRoadElec/Phoenix6-Examples/tree/main/java/ArcadeDrive). Retained WPILib BSD license in WPILib-License.md. Phoenix vendordep is from that example (26.3.1). REV vendordep is adapted from the [official v2026.0.0 file](https://github.com/REVrobotics/2m-Distance-Sensor/blob/v2026.0.0/Source/vendordeps/REV2mDistanceSensor.json). Team number is changed to 5167; robot and training support classes are original training code. No season-specific competition source was copied. The 2026 versions are pinned intentionally for reproducibility, not automatically updated to the latest season.
 
 ## Validation status (January 1, 2027)
 
@@ -92,3 +92,7 @@ Base GradleRIO build, wrapper scripts/JAR, VS Code and Main.java scaffold adapte
 - Pure TrainingMath function compiled with local Java 21 compiler targeting Java 17 syntax/bytecode; 4,001 signed input cases and invalid/locked inputs passed an independent smoke check. JUnit tests included for the full project.
 - Full Gradle build/test could not start: the development environment cannot reach services.gradle.org to download Gradle 8.11 and does not have the FRC dependencies cached. Compile against the actual 2026 WPILib installation before using the project.
 - Desktop simulator, actual Elastic layout, hardware and robot deployment are not yet tested.
+
+### Java 17 compatibility repair (January 1, 2027)
+
+Mentor's actual WPILib build found the REV 2026.0.0 Java jar was class version 65.0 (Java 21) rather than 61.0 (Java 17). The original Java source files and both upstream license files are now included in vendor-src/rev2m-java17 and compiled with the project's existing Java 17 settings. The vendordep Java artifact is omitted; the native 2026 driver remains unchanged. This is a project-local workaround, not an official vendor-published rebuild. Retry Build Robot Code, then test simulation and real sensor operation separately. No desktop or roboRIO validation yet.

@@ -1,0 +1,3 @@
+# REV 2m Java 17 source workaround
+
+Unchanged Java sources and license files from [REVrobotics/2m-Distance-Sensor v2026.0.0](https://github.com/REVrobotics/2m-Distance-Sensor/tree/v2026.0.0/Source/src/main/java/com/revrobotics). Compiled with the project's Java 17 toolchain because the official released Java JAR is built for Java 21. No changes to the source or JNI package names. The original native dependency stays in the project's modified REV2mDistanceSensor.json. Do not replace it with the downloaded original JSON. Remove this workaround only after verifying a compatible upstream Java artifact. Real hardware validation pending.

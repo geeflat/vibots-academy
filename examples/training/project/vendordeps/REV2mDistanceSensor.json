@@ -8,13 +8,7 @@
         "https://maven.revrobotics.com/"
     ],
     "jsonUrl": "https://github.com/REVrobotics/2m-Distance-Sensor/blob/master/Source/vendordeps/REV2mDistanceSensor.json",
-    "javaDependencies": [
-        {
-            "groupId": "com.revrobotics.frc",
-            "artifactId": "DistanceSensor-java",
-            "version": "2026.0.0"
-        }
-    ],
+    "javaDependencies": [],
     "jniDependencies": [
         {
             "groupId": "com.revrobotics.frc",

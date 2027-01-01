@@ -8,6 +8,10 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
+// REV 2m 2026 release Java jar targets Java 21; compile the original licensed Java sources
+// using WPILib's Java 17 toolchain instead. Keep the 2026 roboRIO JNI vendor dependency.
+sourceSets.main.java.srcDir 'vendor-src/rev2m-java17'
+
 def ROBOT_MAIN_CLASS = "frc.robot.Main"
 
 // Define my targets (RoboRIO) and artifacts (deployable files)
@@ -91,6 +95,8 @@ jar {
     from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
     from('src') { into 'backup/src' }
     from('vendordeps') { into 'backup/vendordeps' }
+    from('vendor-src/rev2m-java17') { into 'backup/vendor-src/rev2m-java17' }
+    from('vendor-src/rev2m-java17') { include 'LICENSE*'; into 'licenses/rev2m' }
     from('build.gradle') { into 'backup' }
     manifest edu.wpi.first.gradlerio.GradleRIOPlugin.javaManifest(ROBOT_MAIN_CLASS)
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
