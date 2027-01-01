@@ -79,7 +79,8 @@ window.CURRICULUM = {
         "bg-diff",
         "bg-sync",
         "bg-history"
-      ]
+      ],
+      "optional": true
     },
     {
       "id": "dbg",
@@ -93,7 +94,8 @@ window.CURRICULUM = {
         "dbg-read",
         "dbg-syntax",
         "dbg-scope"
-      ]
+      ],
+      "optional": true
     },
     {
       "id": "mc",
@@ -211,7 +213,8 @@ window.CURRICULUM = {
         "am-phases",
         "am-repeat",
         "am-helper"
-      ]
+      ],
+      "optional": true
     },
     {
       "id": "rs",
